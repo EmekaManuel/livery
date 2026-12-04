@@ -37,9 +37,11 @@ Module refs are identical on both: CIS-8004 `0e57473715d1c2a364fa626b8783688db32
 | `check_badge {id}` | `{..., on_chain{}, checks{}, badge_valid, issues[], network, expected{}}` |
 | `get_metadata` | `null` when the key is unset (set value not yet observed) |
 | `agents_by_owner` | `{network, count, total, agents[]}` |
-| `build_set_metadata`, `build_revoke` | `{network, contract_address, receive_name, parameter_json, parameter_hex, suggested_energy: 30000, sender, notes[]}` (unsigned; nothing was submitted) |
+| `build_set_metadata`, `build_revoke` | `{network, contract_address, receive_name, parameter_json, parameter_hex, suggested_energy: 30000, sender, notes[]}` (unsigned; nothing was submitted by the probe) |
 | `build_cis8_canonical_bytes` | `{network, byte_length, bytes_hex, contract_address, genesis_hash, prefix_utf8, next_step}` |
 | bad input | `result.isError: true` with a plain-text message |
+
+Registry error codes seen in dry-runs: CIS-8004 `-7201` unauthorized, `-7204` external reference taken, `-7206` invalid external reference, `-7208` invalid metadata; CIS-8 `-7100` on a bad signature; `-2147483648` on an oversize metadata value.
 
 Key encoding: `owner_of_key` accepts compressed or uncompressed secp256k1 but **returns compressed**, while the agent's `external_reference` stores what was registered (uncompressed here). Both inputs also worked in `agent_by_external_reference`. Do not compare key hex strings byte for byte.
 
@@ -47,35 +49,47 @@ Latency from this dev machine: about 0.65 to 0.75 s per call, new connection eac
 
 REST (`/openapi.json`): only `get-badge-json`, `check-badge` / `badge-check`, `verify-agent-card`, `build-set-agent-uri` (all keyed on the badge address), plus `/healthz`. There is no REST contract-info or network-status.
 
-## Against the build plan
+## Chain rules (dry-run on the testnet node)
 
-### Contradicted
+`pnpm --filter @livery/demo check-rules` reproduces these with `invokeContract`: nothing is signed or submitted.
 
-1. **`?network=testnet`** does not work for MCP calls (see above).
-2. **REVOKED is unreachable in the planned check order.** `build_revoke` is described as: "Marks the agent as Revoked, clears its external_reference, and resets agent_wallet to None." So after a revoke, `agent_by_external_reference` should no longer return the agent, and the gate would answer BADGE_MISMATCH or NOT_BOUND. Check the presented badge's status *before* the reference lookup. (From the tool description; not yet observed on an agent we revoked.)
-3. **Registry reads take `token_id`, not the badge address.** `is_active`, `verify_agent_card`, `get_metadata`, `agent_of` need `token_id`. Use `parse_token_address` or `agent_by_token_address`, and reject any badge whose contract is not `12802,0`.
-4. **Flow 1 omits `build_register`.** That is the call that mints the agent and sets `external_reference`. `build_agent_card` / `build_agent_badge` only compose JSON. After minting, the card needs the token id, hosting at a public URL, and its hash pinned with `build_set_agent_uri`.
+| Question | Result |
+|---|---|
+| Who can `setMetadata`? | Owner accepted, another account rejected `-7201`. Operator not tested. |
+| What can a metadata value hold? | **Rejected `-7208` if it contains bytes 0-31, `"`, `&`, `'`, `<`, `>`, a backtick or DEL.** base64url is accepted. |
+| Metadata size | 472 bytes accepted under `livery.mandate`, 473 rejected |
+| Can I register an agent on someone else's key? | No, `-7206` |
+| On a key with no CIS-8 binding? | No, `-7206` |
+| Can one key back two agents? | No, `-7204` |
+| `revoke` by a non-owner | `-7201` |
+| CIS-8 `solana-ed25519` proof | A raw ed25519 signature over `bytes_hex` is accepted; a corrupted one is rejected `-7100` |
+| Sponsored transactions | Testnet is on protocol 10; `@concordium/web-sdk` 12.1.0 has `addSponsor` / `Transaction.sponsor`. Not yet submitted end to end. |
 
-### Confirmed
+## Against BUILD.md
 
-- All the reads and builders the plan names exist.
-- `external_reference` exists on `build_register` (shape `{contract_address, kind:"Cis8", key{namespace, key_type, public_key_hex}}`). The `Cis10` variant is rejected on testnet; we do not need it.
-- `build_set_metadata` takes an arbitrary `key` string with `value_hex`; only `agentWallet` is reserved. It built a payload for `handshake.mandate`.
-- No tool verifies a signature from a caller presenting a badge. The badge `verification` block holds only `service`, `verifyUrl`, `mcp`, `docs`, and the docs describe no challenge step. The proof-of-possession gap stands.
+### The server disagrees
 
-### Open (the schemas do not settle these)
+1. **The mandate cannot be stored as JSON** (flow 1 and 3): `"` is refused. An encoding is needed, or the Ledger fallback. **Awaiting a decision.**
+2. **`REVOKED` is unreachable in the listed check order** (flow 2, milestone 4). `build_revoke` is described as: "Marks the agent as Revoked, clears its external_reference, and resets agent_wallet to None." The lookup by key would then fail first. Check the presented badge's status before the reference lookup. (From the tool description; to be observed on our own agent.)
+3. **`?network=testnet` only applies to REST.** On `/mcp` it is ignored; every call needs the `network` argument. REST has no `contract-info` route.
+4. **Registry reads take `token_id`, not the badge address** (`is_active`, `verify_agent_card`, `get_metadata`). Convert with `parse_token_address` or `agent_by_token_address`, and reject badges whose contract is not `12802,0`.
+5. **Flow 1 omits `build_register`**, which mints the agent and sets `external_reference`. The card then needs the token id, public hosting, and its hash pinned with `build_set_agent_uri`.
 
-- **Who may call `setMetadata`.** The docs name no caller restriction, unlike `revoke` and `setAgentURI` (owner or approved operator). Must be tested with a non-owner account before mandates rely on it.
-- **Whether CIS-8004 checks that the registrant owns the referenced CIS-8 key, and whether one key can back several agents.** Not documented. Until tested, the gate should require `owner_of_key.owner == agent.owner_account` and CIS-8 `status == "Active"`.
-- **`external_reference` on transfer**: undocumented.
-- **Sponsored transactions.** No MCP tool builds or submits one; builders return unsigned payloads. The only mention found is "gasless via the sponsor service" for `setAgentURI` (OpenAPI and `get_badge_json`). No API for it is published there, and it may not cover `revoke` or `setMetadata`.
-- **x402.** The registry MCP has no payment or facilitator tools.
+### UNKNOWNs
+
+| # | UNKNOWN | Status |
+|---|---|---|
+| 1 | x402 settlement on Concordium testnet | Open. The registry MCP has no payment tools. |
+| 2 | `setMetadata` access rules | Resolved for owner vs stranger: owner-gated. But see the value restriction above. |
+| 3 | Sponsored transactions in the web SDK | The SDK and protocol support them. We would run the sponsor account; no registry MCP tool does it. The OpenAPI text mentions a "sponsor service" for `setAgentURI` but publishes no API for it. |
+| 4 | Existing proof-of-possession | None found: no MCP tool checks a caller signature, and the badge docs describe no challenge step. |
 
 ### Design notes for the gate
 
 - Revoking the agent does not revoke the CIS-8 binding (`build_cis8_revoke` is separate).
+- Still require `owner_of_key.owner == agent.owner_account` and CIS-8 `status == "Active"`: what `transfer` does to `external_reference` is undocumented.
 - `verify_agent_card` fetches an owner-controlled URL; treat anything other than `match === true` as failure.
-- Sequential checks would add about 3 s per request; run reads in parallel and consider short caching, which trades off against "revoked within one block".
+- Sequential checks would add about 3 s per request; run reads in parallel. Any caching trades off against "revoked within one block".
 - `agents_by_owner`, `list_agents`, history and feeds depend on the indexer; the chain reads do not.
 - `agent_history` event payloads come back undecoded (`decoded: false`).
 
