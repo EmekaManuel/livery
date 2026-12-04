@@ -2,8 +2,12 @@
 //!
 //! Sellers anchor Merkle roots of their receipts and file incidents against agents.
 //! Only the account that holds an agent's CIS-8004 token can resolve its incidents.
+//! `proveImpersonation` needs no trust in the reporter: the contract checks the offence itself.
 #![no_std]
 use concordium_std::*;
+
+mod proof;
+use proof::{check_impersonation, ImpersonationParams};
 
 type Hash = [u8; 32];
 
@@ -35,6 +39,8 @@ pub struct Incident {
     pub reporter: AccountAddress,
     pub filed_at: Timestamp,
     pub resolution: Option<Action>,
+    /// Set when the contract proved the offence: the account whose key signed it.
+    pub offender: Option<AccountAddress>,
 }
 
 #[derive(Serial, DeserialWithState)]
@@ -42,10 +48,20 @@ pub struct Incident {
 struct State<S = StateApi> {
     /// The CIS-8004 agent registry that says who owns an agent.
     registry: ContractAddress,
+    /// The CIS-8 key registry that says which account answers for a key.
+    keys: ContractAddress,
     anchors: StateMap<u64, Anchor, S>,
     anchor_count: u64,
     incidents: StateMap<u64, Incident, S>,
     incident_count: u64,
+    /// Signatures already used as proof.
+    proven: StateSet<[u8; 32], S>,
+}
+
+#[derive(Serialize, SchemaType)]
+pub struct InitParams {
+    pub registry: ContractAddress,
+    pub keys: ContractAddress,
 }
 
 #[derive(Serialize, SchemaType)]
@@ -69,6 +85,13 @@ pub enum Event {
         action: Action,
         owner: AccountAddress,
     },
+    ImpersonationProven {
+        id: u64,
+        agent: u64,
+        offender: AccountAddress,
+        evidence_hash: Hash,
+        reporter: AccountAddress,
+    },
 }
 
 #[derive(Serialize, SchemaType, Reject, PartialEq, Eq, Debug)]
@@ -87,6 +110,17 @@ pub enum Error {
     NotAgentOwner,
     /// The registry could not answer the ownership query.
     Registry,
+    /// The signed message is not a Livery handshake claiming this agent's badge.
+    NotThisBadge,
+    /// The signed message is too old or dated too far ahead.
+    OutOfTime,
+    UnsupportedKey,
+    BadSignature,
+    /// The signing key answers to no active account.
+    KeyNotBound,
+    /// The signer is entitled to the badge, so this proves nothing.
+    NotImpersonation,
+    AlreadyProven,
 }
 
 #[derive(Serialize, SchemaType)]
@@ -130,10 +164,13 @@ fn account_sender(ctx: &ReceiveContext) -> Result<AccountAddress, Error> {
     }
 }
 
-#[init(contract = "livery_ledger", parameter = "ContractAddress")]
+#[init(contract = "livery_ledger", parameter = "InitParams")]
 fn init(ctx: &InitContext, state_builder: &mut StateBuilder) -> InitResult<State> {
+    let params: InitParams = ctx.parameter_cursor().get()?;
     Ok(State {
-        registry: ctx.parameter_cursor().get()?,
+        registry: params.registry,
+        keys: params.keys,
+        proven: state_builder.new_set(),
         anchors: state_builder.new_map(),
         anchor_count: 0,
         incidents: state_builder.new_map(),
@@ -209,6 +246,7 @@ fn file_incident(
             reporter,
             filed_at: ctx.metadata().slot_time(),
             resolution: None,
+            offender: None,
         },
     );
     logger.log(&Event::IncidentFiled {
@@ -216,6 +254,51 @@ fn file_incident(
         agent: params.agent,
         evidence_hash: params.evidence_hash,
         severity: params.severity,
+        reporter,
+    })?;
+    Ok(())
+}
+
+/// Anyone holding a handshake in which a key claimed a badge it does not back can put it on record.
+#[receive(
+    contract = "livery_ledger",
+    name = "proveImpersonation",
+    parameter = "ImpersonationParams",
+    error = "Error",
+    mutable,
+    enable_logger,
+    crypto_primitives
+)]
+fn prove_impersonation(
+    ctx: &ReceiveContext,
+    host: &mut Host<State>,
+    logger: &mut Logger,
+    crypto: &impl HasCryptoPrimitives,
+) -> Result<(), Error> {
+    let params: ImpersonationParams = ctx.parameter_cursor().get()?;
+    let reporter = account_sender(ctx)?;
+    let proven = check_impersonation(host, crypto, &params, ctx.metadata().slot_time())?;
+    let state = host.state_mut();
+    ensure!(state.proven.insert(proven.signature_id), Error::AlreadyProven);
+    let id = state.incident_count;
+    state.incident_count += 1;
+    let _ = state.incidents.insert(
+        id,
+        Incident {
+            agent: params.agent,
+            evidence_hash: proven.evidence_hash,
+            severity: MAX_SEVERITY,
+            reporter,
+            filed_at: ctx.metadata().slot_time(),
+            resolution: None,
+            offender: Some(proven.offender),
+        },
+    );
+    logger.log(&Event::ImpersonationProven {
+        id,
+        agent: params.agent,
+        offender: proven.offender,
+        evidence_hash: proven.evidence_hash,
         reporter,
     })?;
     Ok(())

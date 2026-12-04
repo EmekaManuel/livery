@@ -24,7 +24,8 @@ import { loadWallet } from "./src/wallet.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env"));
-const CIS8004_INDEX = BigInt(process.env.CIS8004_INDEX ?? 12802);
+const CIS8004_INDEX = BigInt(process.env.CIS8004_INDEX || 12802);
+const CIS8_INDEX = BigInt(process.env.CIS8_INDEX || 12801);
 const wallet = loadWallet(resolve(ROOT, process.env.SELLER_WALLET_EXPORT || "demo/.keys/datadesk.export"));
 const sender = AccountAddress.fromBase58(wallet.account);
 const node = testnetNode();
@@ -38,7 +39,7 @@ const deployed = await node.getModuleSource(moduleRef).then(
 );
 console.log(`module ${moduleRef.moduleRef} (${source.source.length} bytes) ${deployed ? "is already on chain" : "is not on chain yet"}`);
 if (!process.argv.includes("--submit")) {
-  console.log(`dry run: --submit deploys it if needed and starts a new instance pointing at registry <${CIS8004_INDEX},0>.`);
+  console.log(`dry run: --submit deploys it if needed and starts a new instance reading registries <${CIS8004_INDEX},0> and <${CIS8_INDEX},0>.`);
   process.exit(0);
 }
 
@@ -58,14 +59,15 @@ if (!deployed) {
   await send((metadata) => Transaction.deployModule({ version: source.version, source: source.source }).addMetadata(metadata).build());
 }
 
-// The init parameter is the registry's contract address: index then subindex, little-endian.
-const registry = Buffer.alloc(16);
-registry.writeBigUInt64LE(CIS8004_INDEX, 0);
+// The init parameter is the two registry addresses (CIS-8004, then CIS-8), each index then subindex, little-endian.
+const registries = Buffer.alloc(32);
+registries.writeBigUInt64LE(CIS8004_INDEX, 0);
+registries.writeBigUInt64LE(CIS8_INDEX, 16);
 const init = {
   amount: CcdAmount.zero(),
   moduleRef,
   initName: ContractName.fromString(LEDGER),
-  param: Parameter.fromHexString(registry.toString("hex")),
+  param: Parameter.fromHexString(registries.toString("hex")),
 };
 const summary = await send((metadata) => Transaction.initContract(init, Energy.create(10_000)).addMetadata(metadata).build());
 const instance = summary.type === "accountTransaction" && isKnown(summary) ? affectedContracts(summary)[0] : undefined;
