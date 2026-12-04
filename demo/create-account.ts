@@ -1,7 +1,8 @@
-// Creates a Concordium TESTNET owner account with the public test identity provider,
+// Creates a Concordium TESTNET account with the public test identity provider,
 // which issues identities from fictional attributes. Safe to re-run: it resumes.
-//   pnpm --filter @livery/demo create-account
-// Secrets go to demo/.keys/ (gitignored): the 24-word seed and a wallet file for setup-scout.
+//   pnpm --filter @livery/demo create-account             the owner account
+//   pnpm --filter @livery/demo create-account mallory     the impostor's own account
+// Secrets go to demo/.keys/ (gitignored): the 24-word seed and a wallet file for the setup scripts.
 import { resolve } from "node:path";
 import {
   AccountAddress,
@@ -22,8 +23,15 @@ import { explorer, testnetNode } from "./src/chain.ts";
 import { readJson, writeSecretJson } from "./src/state.ts";
 
 const KEYS = resolve(import.meta.dirname, ".keys");
-const STATE = resolve(KEYS, "owner-seed.json");
-const WALLET = resolve(KEYS, "owner.export");
+const PROFILES = {
+  owner: { files: "owner", firstName: "Livery", lastName: "Testowner", document: "TEST0000001" },
+  mallory: { files: "mallory-account", firstName: "Mallory", lastName: "Testimpostor", document: "TEST0000002" },
+};
+const name = process.argv[2] ?? "owner";
+if (name !== "owner" && name !== "mallory") throw new Error(`unknown account "${name}": use owner or mallory`);
+const profile = PROFILES[name];
+const STATE = resolve(KEYS, `${profile.files}-seed.json`);
+const WALLET = resolve(KEYS, `${profile.files}.export`);
 const ID_PROVIDER = 0; // "Concordium testnet IP"
 const ISSUANCE = "https://id-service.testnet.concordium.com/api/v1/identity";
 const VERIFIER_SUBMIT = "https://id-verifier.testnet.concordium.com/api/submit";
@@ -33,19 +41,19 @@ const REDIRECT = "concordiumwallet-example://identity-issuer/callback";
 
 // Deliberately fictional. The test provider asks for made-up attributes, never real ones.
 const TEST_ATTRIBUTES = {
-  firstName: "Livery",
-  lastName: "Testowner",
+  firstName: profile.firstName,
+  lastName: profile.lastName,
   sex: "0",
   dob: "19900101",
   countryOfResidence: "DK",
   nationality: "DK",
   idDocType: "1",
-  idDocNo: "TEST0000001",
+  idDocNo: profile.document,
   idDocIssuer: "DK",
   idDocIssuedAt: "20250101",
   idDocExpiresAt: "20301231",
-  nationalIdNo: "TEST0000001",
-  taxIdNo: "TEST0000001",
+  nationalIdNo: profile.document,
+  taxIdNo: profile.document,
   expiry: "2027-12",
 };
 
@@ -209,7 +217,7 @@ if (ccd === 0) {
     ccd = await balance();
   }
 }
-console.log(`owner account  ${state.address}`);
+console.log(`${name} account  ${state.address}`);
 console.log(`balance        ${ccd} test CCD`);
 console.log(`explorer       ${explorer.account(state.address)}`);
 console.log(`wallet file    ${WALLET}`);

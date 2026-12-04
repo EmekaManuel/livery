@@ -2,12 +2,13 @@
 //   pnpm --filter @livery/demo setup-scout            dry run (simulates the next step)
 //   pnpm --filter @livery/demo setup-scout --submit   signs with the owner wallet and submits
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { buildAccountSigner, parseWallet } from "@concordium/web-sdk";
 import { createRegistry, decodeMandate, encodeMandate, MANDATE_KEY, type Mandate } from "@livery/gate";
+import { buildBinding } from "./src/bind.ts";
 import { describeReason, explorer, simulate, submit, testnetNode, type BuiltCall } from "./src/chain.ts";
 import { loadOrCreateAgentKey } from "./src/keys.ts";
+import { loadWallet } from "./src/wallet.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env"));
@@ -44,9 +45,7 @@ function loadOwner() {
     }
     return { account, signer: undefined };
   }
-  const wallet = parseWallet(readFileSync(resolve(ROOT, walletPath), "utf8"));
-  if (wallet.environment !== "testnet") throw new Error(`refusing a ${wallet.environment} wallet export`);
-  return { account: wallet.value.address, signer: buildAccountSigner(wallet) };
+  return loadWallet(resolve(ROOT, walletPath));
 }
 
 const registry = createRegistry({ url: process.env.MCP_URL });
@@ -87,22 +86,7 @@ console.log(`owner   ${owner.account}\nscout   ${key.address} (Solana devnet key
 console.log("1. Bind scout's key to the owner account in CIS-8");
 let bound = await binding();
 if (!bound) {
-  const canonical = await registry.call<{ bytes_hex: string }>("build_cis8_canonical_bytes", {
-    concordium_account: owner.account,
-    external_namespace: key.externalKey.namespace,
-    external_key_namespace: key.externalKey.namespace,
-    external_key_type: key.externalKey.key_type,
-    external_public_key_hex: key.externalKey.public_key_hex,
-    proof_scheme: "solana-ed25519",
-  });
-  const signature = Buffer.from(key.sign(Buffer.from(canonical.bytes_hex, "hex"))).toString("hex");
-  await apply(
-    await registry.call<BuiltCall>("build_cis8_register", {
-      external_key: key.externalKey,
-      proof: { scheme: "solana-ed25519", signature_hex: signature },
-      sender: owner.account,
-    }),
-  );
+  await apply(await buildBinding(registry, key, owner.account));
   bound = await eventually(binding);
 }
 if (bound.owner !== owner.account || bound.status !== "Active") {

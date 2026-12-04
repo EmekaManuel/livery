@@ -51,3 +51,5 @@ pnpm --filter @livery/demo datadesk   # terminal 1
 pnpm --filter @livery/demo scout      # terminal 2
 pnpm --filter @livery/demo mallory
 ```
+
+mallory needs its own account once: `create-account mallory`, then `setup-mallory --submit`.

@@ -10,7 +10,8 @@
     "create-account": "tsx create-account.ts",
     "datadesk": "tsx datadesk.ts",
     "scout": "tsx scout.ts",
-    "mallory": "tsx mallory.ts"
+    "mallory": "tsx mallory.ts",
+    "setup-mallory": "tsx setup-mallory.ts"
   },
   "dependencies": {
     "@concordium/web-sdk": "^12.1.0",

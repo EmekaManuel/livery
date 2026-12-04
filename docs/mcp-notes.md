@@ -79,7 +79,7 @@ REST (`/openapi.json`): only `get-badge-json`, `check-badge` / `badge-check`, `v
 
 | # | UNKNOWN | Status |
 |---|---|---|
-| 1 | x402 settlement on Concordium testnet | Open. The registry MCP has no payment tools. |
+| 1 | x402 settlement on Concordium testnet | Researched: see [x402-notes.md](x402-notes.md). **Facilitator choice awaiting a decision.** |
 | 2 | `setMetadata` access rules | Resolved for owner vs stranger: owner-gated. But see the value restriction above. |
 | 3 | Sponsored transactions in the web SDK | The SDK and protocol support them. We would run the sponsor account; no registry MCP tool does it. The OpenAPI text mentions a "sponsor service" for `setAgentURI` but publishes no API for it. |
 | 4 | Existing proof-of-possession | None found: no MCP tool checks a caller signature, and the badge docs describe no challenge step. |
