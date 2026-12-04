@@ -20,6 +20,8 @@ const MANDATE: Mandate = {
   maxPerCall: "0.50",
   maxPerDay: "5.00",
   allow: ["api.datadesk.dev"],
+  // The only account scout's guard will co-sign a payment to.
+  payTo: [loadWallet(resolve(ROOT, process.env.SELLER_WALLET_EXPORT || "demo/.keys/datadesk.export")).account],
   expires: "2026-12-31",
   paused: false,
 };

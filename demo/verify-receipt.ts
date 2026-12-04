@@ -10,7 +10,7 @@ import { explorer, testnetNode } from "./src/chain.ts";
 const env = resolve(import.meta.dirname, "..", ".env");
 if (existsSync(env)) process.loadEnvFile(env);
 /** The Ledger the reader trusts. It is never taken from the seller. */
-const ledger = BigInt(process.env.LEDGER_INDEX || 13247);
+const ledger = BigInt(process.env.LEDGER_INDEX || 13248);
 
 const id = Number(process.argv[2] ?? 1);
 const response = await fetch(`http://127.0.0.1:${PORT}/admin/receipts/${id}/proof`);

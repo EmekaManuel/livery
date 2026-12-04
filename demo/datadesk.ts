@@ -14,7 +14,7 @@ import {
 } from "@livery/gate";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import express from "express";
-import { ledgerAnchorer } from "./src/ledger.ts";
+import { ledgerAnchorer, ledgerProofs } from "./src/ledger.ts";
 import { explorer } from "./src/chain.ts";
 import { loadWallet } from "./src/wallet.ts";
 
@@ -47,6 +47,9 @@ function main() {
   mkdirSync(data, { recursive: true });
   const receipts = createReceiptStore(resolve(data, "receipts.sqlite"));
   const anchorer = ledgerAnchorer(receipts, seller);
+  const proofs = ledgerProofs(seller, (evidence, tx) => {
+    console.log(`proved impersonation by ${evidence.offender}\n    ${explorer.transaction(tx)}`);
+  });
   const facilitator = process.env.FACILITATOR_URL
     ? new HTTPFacilitatorClient({ url: process.env.FACILITATOR_URL })
     : localFacilitator(wallet("FACILITATOR_WALLET_EXPORT", "facilitator"));
@@ -57,6 +60,7 @@ function main() {
     receipts,
     spending: createSpendStore(resolve(data, "spending.sqlite")),
     anchorer,
+    onImpersonation: proofs?.report,
     onReceipt: (r) => {
       console.log(`#${r.id} ${r.verdict.padEnd(16)} ${r.route}  badge ${r.badge}`);
       if (r.tx) console.log(`    paid ${explorer.transaction(r.tx)}`);
