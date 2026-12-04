@@ -63,7 +63,10 @@ REST (`/openapi.json`): only `get-badge-json`, `check-badge` / `badge-check`, `v
 | Can one key back two agents? | No, `-7204` |
 | `revoke` by a non-owner | `-7201` |
 | CIS-8 `solana-ed25519` proof | A raw ed25519 signature over `bytes_hex` is accepted; a corrupted one is rejected `-7100` |
-| Sponsored transactions | Testnet is on protocol 10; `@concordium/web-sdk` 12.1.0 has `addSponsor` / `Transaction.sponsor`. Not yet submitted end to end. |
+| `setAgentWallet` | The new wallet signs the 162-byte message with plain ed25519; the owner submits. Done on testnet |
+| `get_agent_wallet` | Returns `{agent_wallet}` |
+| `balanceOf` (CIS-2, on the node) | Token id is 8 bytes; returns 1 for the owning account, 0 for others. The Ledger relies on this |
+| Sponsored transactions | Settled end to end on testnet as x402 CCD transfers. Not yet tried for contract calls such as revoke |
 
 ## Against BUILD.md
 

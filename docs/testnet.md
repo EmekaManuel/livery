@@ -42,3 +42,18 @@ Live on 4 Dec: scout `200`, mallory presenting scout's badge `403 BADGE_MISMATCH
 
 The three receipts under that root: the paid call (`ALLOW`), the 2 CCD report (`MANDATE_EXCEEDED`) and mallory
 (`BADGE_MISMATCH`).
+| Card re-pinned with scout's wallet | [`fdf34639…`](https://ccdexplorer.io/testnet/transaction/fdf34639eb505717ea1767627fd45f2ed0b35bc7ccffbf930650d1e69ec48b02) |
+| Latest paid call | [`5e25928c…`](https://ccdexplorer.io/testnet/transaction/5e25928c1a92860afada35d73aed1d0eaecd6f2c397c1cfad00f4ada4663a548) |
+| Latest anchored root (receipts 4–6) | [`4a53dc19…`](https://ccdexplorer.io/testnet/transaction/4a53dc1996541b87e13c6ff25594ab1df413aee035a707c65cf03e6de933943c) |
+
+## Ledger permission check
+
+One incident was filed to test the contract and then closed. It does not describe anything scout did.
+
+| | |
+|---|---|
+| Test incident 0 filed by datadesk (severity 1) | [`9ae52f7e…`](https://ccdexplorer.io/testnet/transaction/9ae52f7eec8b0e855030fc8fa4a05cd4c5b3e77cfcb049d351531123249457e9) |
+| Dismissed by scout's owner | [`2b63bc0a…`](https://ccdexplorer.io/testnet/transaction/2b63bc0a51fc45cf922379b71b60fda7dc0e10f8faafc933ff510f45a7c6d45d) |
+
+Dry runs of `resolveIncident` before it was closed: the owner was accepted; mallory and datadesk were rejected
+`-8` (`NotAgentOwner`). Severity 4 was rejected.

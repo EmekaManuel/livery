@@ -77,6 +77,9 @@ const buy = liveryFetch({ badge, signer, audience: "api.datadesk.dev", pay: conc
 Only then is the payment verified, the handler run and the payment settled. If the registry cannot be reached the gate
 answers `503` and serves nothing.
 
+Daily totals are kept by each seller's gate, so `maxPerDay` limits what an agent spends per seller, not across all
+sellers. The balance of the agent's own wallet is the overall ceiling.
+
 ## Receipts
 
 Every signed attempt on a paid route, allowed or refused, becomes a receipt: badge, owner, route, price, verdict, time,

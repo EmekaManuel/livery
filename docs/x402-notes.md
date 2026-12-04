@@ -47,5 +47,16 @@ describes an older flow (client broadcasts, sends `X-PAYMENT` with a transaction
 | `concordium-x402-guard` | The buyer's side: checks the seller's agent before paying |
 | `concordium-agentgate` | Registered, Active, card hash; optionally payer = `agentWallet` or owner. Its README lists a signed badge challenge as not done |
 
-So binding an agent to its *paying* account already exists in community code. What we have not seen elsewhere is a
-signed challenge with the agent's CIS-8 key, owner-set spending limits, and recall. (Based on READMEs only.)
+So binding an agent to its *paying* account already exists in community code.
+
+Public hackathon repositories searched later the same day show that **none of Livery's headline features is unique on
+its own** (their READMEs only; we ran none of them):
+
+| Entry | Overlap |
+|---|---|
+| [TrustGate](https://github.com/Shijas786/trustgate) | Express paywall: badge, card hash, payer = agent wallet, operator-set daily cap |
+| [VeriGate](https://github.com/ztc3660507/verigate-concordium) | Requests signed with the caller's CIS-8 key |
+| [Herald](https://github.com/levithefirst/herald) | Payer = agent wallet, owner ZK proof, receipts |
+| [Kuasa Cover](https://github.com/PugarHuda/kuasa) | On-chain owner mandates and incidents, pause, insurance |
+| [Coin](https://github.com/Demiladepy/Coin) | Owner-set, revocable per-shop limits checked by the shop |
+| [Mandate](https://github.com/linmu115/mandate) | Buyer-side agent wallets with caps, pause and kill switch |
