@@ -185,6 +185,24 @@ describe("paid routes", () => {
     expect((await fetch(`${base}/admin/receipts`)).status).toBe(200);
   });
 
+  it("never lets an OPTIONS request through to a paid handler, signed or not", async () => {
+    const gate = createPaywall({ audience: AUDIENCE, payTo: "datadesk-account", facilitator: money.client, registry: chain.registry, receipts, now: () => now });
+    const app = express();
+    let served = 0;
+    app.all("/any", gate.paid({ price: "0.10" }), (_req, res) => void res.json({ served: ++served }));
+    const open = app.listen(0, "127.0.0.1");
+    await new Promise((done) => open.once("listening", done));
+    const url = `http://127.0.0.1:${(open.address() as AddressInfo).port}/any`;
+    const signed = { badge: agent.badge, signer: scout, audience: AUDIENCE, now: () => now, pay: fakePayer("scout-wallet") };
+    expect((await fetch(url, { method: "OPTIONS" })).status).toBe(405);
+    expect((await fetch(url, { method: "OPTIONS", headers: { "x-agent-nonce": "a", "x-agent-signature": "b" } })).status).toBe(405);
+    expect((await liveryFetch(signed)(url, { method: "OPTIONS" })).status).toBe(405);
+    expect((await liveryFetch(signed)(url, { method: "POST" })).status).toBe(200);
+    open.close();
+    expect(served).toBe(1);
+    expect(money.state.settled).toEqual(["100000"]);
+  });
+
   it("settles nothing when the seller's handler fails", async () => {
     const gate = createPaywall({ audience: AUDIENCE, payTo: "datadesk-account", facilitator: money.client, registry: chain.registry, receipts, now: () => now });
     const app = express();

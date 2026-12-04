@@ -80,6 +80,8 @@ export function createPaywall(options: PaywallOptions) {
     );
 
     return async (req, res, next) => {
+      // x402 never charges OPTIONS, so it must not reach a paid handler (mount CORS before the gate).
+      if (req.method === "OPTIONS") return void res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
       const nonce = req.get(HEADERS.nonce);
       const signature = req.get(HEADERS.signature);
       if (nonce === undefined && signature === undefined) {

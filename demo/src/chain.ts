@@ -3,7 +3,7 @@ import type { ConcordiumGRPCNodeClient } from "@concordium/web-sdk/nodejs";
 import { NODE_HOST, sendUpdate, testnetNode } from "@livery/gate";
 
 export { NODE_HOST, testnetNode };
-export const EXPLORER = "https://testnet.ccdscan.io";
+export const EXPLORER = "https://ccdexplorer.io/testnet";
 
 /** Unsigned contract call as returned by the registry's `build_*` tools. */
 export interface BuiltCall {
@@ -54,7 +54,7 @@ export function describeReason(reason: unknown): string {
 }
 
 export const explorer = {
-  transaction: (hash: string) => `${EXPLORER}/?dcount=1&dentity=transaction&dhash=${hash}`,
-  account: (address: string) => `${EXPLORER}/?dcount=1&dentity=account&daddress=${address}`,
-  contract: (index: number) => `${EXPLORER}/?dcount=1&dentity=contract&dcontractaddressindex=${index}&dcontractaddresssubindex=0`,
+  transaction: (hash: string) => `${EXPLORER}/transaction/${hash}`,
+  account: (address: string) => `${EXPLORER}/account/${address}`,
+  contract: (index: number) => `${EXPLORER}/instance/${index}/0`,
 };

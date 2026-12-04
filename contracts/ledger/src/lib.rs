@@ -2,6 +2,7 @@
 //!
 //! Sellers anchor Merkle roots of their receipts and file incidents against agents.
 //! Only the account that holds an agent's CIS-8004 token can resolve its incidents.
+#![no_std]
 use concordium_std::*;
 
 type Hash = [u8; 32];
@@ -276,7 +277,7 @@ fn holds_agent(host: &Host<State>, agent: u64, account: AccountAddress) -> Resul
             EntrypointName::new_unchecked("balanceOf"),
             Amount::zero(),
         )
-        .map_err(|_: CallContractError<()>| Error::Registry)?;
+        .map_err(|_| Error::Registry)?;
     let balances: Balances = response
         .ok_or(Error::Registry)?
         .get()

@@ -40,7 +40,7 @@ export function createDatadesk(options: Omit<PaywallOptions, "audience"> & { anc
 function main() {
   const root = resolve(import.meta.dirname, "..");
   if (existsSync(resolve(root, ".env"))) process.loadEnvFile(resolve(root, ".env"));
-  const wallet = (variable: string, file: string) => loadWallet(resolve(root, process.env[variable] ?? `demo/.keys/${file}.export`));
+  const wallet = (variable: string, file: string) => loadWallet(resolve(root, process.env[variable] || `demo/.keys/${file}.export`));
   const seller = wallet("SELLER_WALLET_EXPORT", "datadesk");
 
   const data = resolve(root, "demo/out");

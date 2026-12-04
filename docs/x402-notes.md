@@ -1,6 +1,17 @@
 # x402 settlement on Concordium testnet (BUILD.md UNKNOWN 1)
 
-Researched 4 Dec 2026. Nothing here has been settled on-chain by us yet.
+Researched 4 Dec 2026. **Decided and working:** our own in-process facilitator, paying in native test CCD.
+
+## What we saw settling (testnet, 4 Dec)
+
+- A 0.10 CCD call settled as a sponsored transfer: buyer as sender, facilitator as sponsor
+  ([transaction](https://ccdexplorer.io/testnet/transaction/3b4d2529868abcd444b5fc4dca800c7ca6e1d39079cea9cb3520ef142a380de6)).
+- The sponsor paid **5.33 test CCD** in fees for that one transfer, far more than the price. Sellers running their
+  own facilitator carry this cost.
+- The paying account is read from the signed transaction header. The gate compares it with the agent's registered
+  wallet before the facilitator sees the payment.
+- The package's preflight expects the buyer's next on-chain nonce, so one wallet cannot have two payments in flight.
+- x402 client spend controls refuse non-default assets, so `concordiumPayer` allows `CCD` explicitly.
 
 ## What exists
 

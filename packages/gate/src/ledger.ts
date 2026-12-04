@@ -17,6 +17,14 @@ export function anchorRootParameter(root: string, count: number): Buffer {
   return parameter;
 }
 
+/** Reads a `RootAnchored` event as logged by the contract, or null for any other event. */
+export function parseRootAnchored(event: string): { id: bigint; root: string; count: number } | null {
+  const bytes = Buffer.from(event, "hex");
+  // Tag 0, u64 id, 32-byte root, u32 count, 32-byte sender.
+  if (bytes.length !== 77 || bytes[0] !== 0) return null;
+  return { id: bytes.readBigUInt64LE(1), root: bytes.subarray(9, 41).toString("hex"), count: bytes.readUInt32LE(41) };
+}
+
 /** Prices a Ledger call by running it on the node first. Throws if the contract would reject it. */
 export async function ledgerCall(
   node: ConcordiumGRPCNodeClient,

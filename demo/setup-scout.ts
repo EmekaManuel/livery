@@ -51,6 +51,7 @@ function loadOwner() {
 const registry = createRegistry({ url: process.env.MCP_URL });
 const node = testnetNode();
 const owner = loadOwner();
+const scoutWallet = loadWallet(resolve(ROOT, process.env.SCOUT_WALLET_EXPORT || "demo/.keys/scout-wallet.export"));
 const key = loadOrCreateAgentKey(resolve(ROOT, "demo/.keys/scout.json"));
 const externalReference = { contract_address: CIS8, kind: "Cis8", key: key.externalKey };
 
@@ -113,6 +114,7 @@ const card = await registry.call<{ agent_card_json: string; metadata_hash_hex: s
   description: "Livery demo buyer agent. Pays for services over x402.",
   agent_uri: cardUrl,
   owner_account: owner.account,
+  agent_wallet: scoutWallet.account,
   token_id: agent.token_id_u64,
   external_reference: { kind: "Cis8", namespace: key.externalKey.namespace, identifier: key.address },
 });
@@ -158,20 +160,19 @@ if ((await stored())?.value_hex !== wanted) {
 console.log(`  ${JSON.stringify(decodeMandate(wanted))}`);
 
 console.log("5. Register scout's own wallet, the only account it may pay from");
-const wallet = loadWallet(resolve(ROOT, process.env.SCOUT_WALLET_EXPORT ?? "demo/.keys/scout-wallet.export"));
 const registered = () => registry.call<{ agent_wallet: string | null }>("get_agent_wallet", { token_id: agent.token_id_u64 });
-if ((await registered()).agent_wallet !== wallet.account) {
+if ((await registered()).agent_wallet !== scoutWallet.account) {
   const deadline = Date.now() + 10 * 60_000;
-  const wanted = { token_id: agent.token_id_u64, new_wallet: wallet.account, deadline_unix_ms: deadline };
+  const wanted = { token_id: agent.token_id_u64, new_wallet: scoutWallet.account, deadline_unix_ms: deadline };
   // The wallet signs to say it agrees to act for this agent; the owner submits.
   const canonical = await registry.call<{ bytes_hex: string }>("set_agent_wallet_canonical_bytes", wanted);
-  const signature = await wallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer);
+  const signature = await scoutWallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer);
   const signatureHex = signature[0]?.[0];
   if (!signatureHex) throw new Error("the wallet did not sign");
   await apply(await registry.call<BuiltCall>("build_set_agent_wallet", { ...wanted, signature_hex: signatureHex, sender: owner.account }));
-  await eventually(async () => ((await registered()).agent_wallet === wallet.account ? true : null));
+  await eventually(async () => ((await registered()).agent_wallet === scoutWallet.account ? true : null));
 }
-console.log(`  ${wallet.account}`);
+console.log(`  ${scoutWallet.account}`);
 
 const status = await registry.call<{ active: boolean; status: string }>("is_active", { token_id: agent.token_id_u64 });
 console.log(`\nscout is ${status.status}; key bound to ${bound.owner}`);
