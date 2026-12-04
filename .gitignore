@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.next/
+target/
+*.sqlite
+.env
+.env.*
+!.env.example
+.DS_Store
+*.docx
+.keys/
+demo/out/
+*.export

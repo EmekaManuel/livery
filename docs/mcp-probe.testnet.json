@@ -1,0 +1,66 @@
+{
+  "probedAt": "2026-12-04T12:46:13.509Z",
+  "initialize": {
+    "protocolVersion": "2024-11-05",
+    "serverInfo": {
+      "name": "concordium-agent-registry-mcp",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    }
+  },
+  "urlParamOnly": {
+    "contract_info": {
+      "network": "mainnet",
+      "network_name": "Concordium Mainnet",
+      "cis8004_contract": {
+        "index": 10082,
+        "subindex": 0
+      },
+      "cis8004_module_ref": "0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb",
+      "cis8004_admin": "3z9dkoTnLi2HEZvjnmKrMec2Gk2NKcEhdi4PugDWzP4GQtZiFa",
+      "cis8_contract": {
+        "index": 10081,
+        "subindex": 0
+      },
+      "cis8_module_ref": "3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd",
+      "supported_standards": [
+        "CIS-0",
+        "CIS-2",
+        "CIS-8004"
+      ],
+      "explorer_base": "https://ccdscan.io"
+    }
+  },
+  "contract_info": {
+    "network": "testnet",
+    "network_name": "Concordium TestNet",
+    "cis8004_contract": {
+      "index": 12802,
+      "subindex": 0
+    },
+    "cis8004_module_ref": "0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb",
+    "cis8004_admin": "3whdieGHx43KKRwQYbC5pAUdmWZ61B7yreNRU9i36MtdCvajR8",
+    "cis8_contract": {
+      "index": 12801,
+      "subindex": 0
+    },
+    "cis8_module_ref": "3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd",
+    "supported_standards": [
+      "CIS-0",
+      "CIS-2",
+      "CIS-8004"
+    ],
+    "explorer_base": "https://testnet.ccdscan.io"
+  },
+  "network_status": {
+    "network": "testnet",
+    "node_url": "https://grpc.testnet.concordium.com:20000",
+    "latest_block_height": 51664624,
+    "latest_block_hash": "fe75292f15be4811b2d91059e0c73b879d7e6705eab58038b17bda5775a93fdb",
+    "indexer_url": "http://127.0.0.1:4400"
+  }
+}
