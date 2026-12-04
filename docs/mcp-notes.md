@@ -69,7 +69,7 @@ REST (`/openapi.json`): only `get-badge-json`, `check-badge` / `badge-check`, `v
 
 ### The server disagrees
 
-1. **The mandate cannot be stored as JSON** (flow 1 and 3): `"` is refused. An encoding is needed, or the Ledger fallback. **Awaiting a decision.**
+1. **The mandate cannot be stored as JSON** (flow 1 and 3): `"` is refused. **Decided (4 Dec):** the metadata value is base64url of the mandate JSON.
 2. **`REVOKED` is unreachable in the listed check order** (flow 2, milestone 4). `build_revoke` is described as: "Marks the agent as Revoked, clears its external_reference, and resets agent_wallet to None." The lookup by key would then fail first. Check the presented badge's status before the reference lookup. (From the tool description; to be observed on our own agent.)
 3. **`?network=testnet` only applies to REST.** On `/mcp` it is ignored; every call needs the `network` argument. REST has no `contract-info` route.
 4. **Registry reads take `token_id`, not the badge address** (`is_active`, `verify_agent_card`, `get_metadata`). Convert with `parse_token_address` or `agent_by_token_address`, and reject badges whose contract is not `12802,0`.

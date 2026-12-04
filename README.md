@@ -3,7 +3,7 @@
 Every agent answers to someone. A gate for x402 APIs that checks a calling agent holds the key behind its
 Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it. See [BUILD.md](BUILD.md).
 
-Status: scout is registered on testnet ([docs/testnet.md](docs/testnet.md)); Agent Card and mandate pending. Registry findings: [docs/mcp-notes.md](docs/mcp-notes.md).
+Status: owner setup done on testnet ([docs/testnet.md](docs/testnet.md)). Registry findings: [docs/mcp-notes.md](docs/mcp-notes.md).
 
 ```sh
 pnpm install

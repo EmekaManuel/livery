@@ -1,0 +1,48 @@
+/** Metadata key under which the owner's spending limits are stored in CIS-8004. */
+export const MANDATE_KEY = "livery.mandate";
+
+/** The contract refuses metadata values longer than this (observed on testnet). */
+export const MANDATE_MAX_BYTES = 472;
+
+export interface Mandate {
+  maxPerCall: string;
+  maxPerDay: string;
+  allow: string[];
+  /** Last valid day, UTC, as YYYY-MM-DD. */
+  expires: string;
+  paused: boolean;
+}
+
+const AMOUNT = /^\d+(\.\d{1,6})?$/;
+
+function parseMandate(value: unknown): Mandate {
+  const m = value as Partial<Mandate> | null;
+  const ok =
+    !!m &&
+    typeof m.maxPerCall === "string" &&
+    AMOUNT.test(m.maxPerCall) &&
+    typeof m.maxPerDay === "string" &&
+    AMOUNT.test(m.maxPerDay) &&
+    Array.isArray(m.allow) &&
+    m.allow.every((host) => typeof host === "string") &&
+    typeof m.expires === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(m.expires) &&
+    typeof m.paused === "boolean";
+  if (!ok) throw new Error("not a valid mandate");
+  return { maxPerCall: m.maxPerCall!, maxPerDay: m.maxPerDay!, allow: m.allow!, expires: m.expires!, paused: m.paused! };
+}
+
+/**
+ * CIS-8004 rejects metadata containing quotes and other characters JSON needs,
+ * so the mandate is stored as base64url of its JSON. Returns the `value_hex` to write.
+ */
+export function encodeMandate(mandate: Mandate): string {
+  const text = Buffer.from(JSON.stringify(parseMandate(mandate))).toString("base64url");
+  if (text.length > MANDATE_MAX_BYTES) throw new Error(`mandate is ${text.length} bytes; the limit is ${MANDATE_MAX_BYTES}`);
+  return Buffer.from(text).toString("hex");
+}
+
+export function decodeMandate(valueHex: string): Mandate {
+  const text = Buffer.from(valueHex, "hex").toString("utf8");
+  return parseMandate(JSON.parse(Buffer.from(text, "base64url").toString("utf8")));
+}

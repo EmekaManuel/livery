@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { buildAccountSigner, parseWallet } from "@concordium/web-sdk";
-import { createRegistry } from "@livery/gate";
+import { createRegistry, decodeMandate, encodeMandate, MANDATE_KEY, type Mandate } from "@livery/gate";
 import { describeReason, explorer, simulate, submit, testnetNode, type BuiltCall } from "./src/chain.ts";
 import { loadOrCreateAgentKey } from "./src/keys.ts";
 
@@ -15,6 +15,13 @@ if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env")
 const CIS8 = { index: Number(process.env.CIS8_INDEX ?? 12801), subindex: 0 };
 const CIS8004_INDEX = Number(process.env.CIS8004_INDEX ?? 12802);
 const submitting = process.argv.includes("--submit");
+const MANDATE: Mandate = {
+  maxPerCall: "0.50",
+  maxPerDay: "5.00",
+  allow: ["api.datadesk.dev"],
+  expires: "2026-12-31",
+  paused: false,
+};
 
 interface Agent {
   token_id_u64: number;
@@ -150,7 +157,21 @@ if (verdict.match !== true || verdict.on_chain_uri !== cardUrl) {
 }
 console.log("  card pinned and matching");
 
-console.log("4. Mandate: not set. Waiting on the encoding decision (see docs/mcp-notes.md).");
+console.log(`4. Set the mandate in metadata under ${MANDATE_KEY}`);
+const wanted = encodeMandate(MANDATE);
+const stored = () => registry.call<{ value_hex: string } | null>("get_metadata", { token_id: agent.token_id_u64, key: MANDATE_KEY });
+if ((await stored())?.value_hex !== wanted) {
+  await apply(
+    await registry.call<BuiltCall>("build_set_metadata", {
+      token_id: agent.token_id_u64,
+      key: MANDATE_KEY,
+      value_hex: wanted,
+      sender: owner.account,
+    }),
+  );
+  await eventually(async () => ((await stored())?.value_hex === wanted ? true : null));
+}
+console.log(`  ${JSON.stringify(decodeMandate(wanted))}`);
 
 const status = await registry.call<{ active: boolean; status: string }>("is_active", { token_id: agent.token_id_u64 });
 console.log(`\nscout is ${status.status}; key bound to ${bound.owner}`);
