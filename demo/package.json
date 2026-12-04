@@ -19,6 +19,7 @@
     "@concordium/web-sdk": "^12.1.0",
     "@livery/client": "workspace:*",
     "@livery/gate": "workspace:*",
+    "@livery/guard": "workspace:*",
     "@scure/bip39": "^2.4.0",
     "@x402/concordium": "~2.33.0",
     "@x402/core": "~2.33.0",

@@ -35,6 +35,10 @@ export function fakeRegistry() {
             const agent = agents.find((a) => a.key?.public_key_hex === wanted);
             return agent ? { token_address: agent.badge, token_id_u64: agent.tokenId, owner_account: agent.owner } : null;
           }
+          case "agent_of": {
+            const agent = byId();
+            return agent ? { owner_account: agent.owner } : null;
+          }
           case "verify_agent_card":
             return { match: byId()?.cardMatches ?? null };
           case "get_agent_wallet":

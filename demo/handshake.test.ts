@@ -2,7 +2,7 @@
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 import { ed25519Signer, HandshakeRefused, liveryFetch, type AgentSigner } from "@livery/client";
-import { HEADERS } from "@livery/gate";
+import { HEADERS, verifySignature, type Impersonation } from "@livery/gate";
 import nacl from "tweetnacl";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AUDIENCE, createDatadesk } from "./datadesk.ts";
@@ -20,6 +20,7 @@ describe("handshake", () => {
   let url: string;
   let now: number;
   let verdicts: string[];
+  let evidence: Impersonation[];
 
   beforeEach(async () => {
     chain = fakeRegistry();
@@ -39,12 +40,14 @@ describe("handshake", () => {
     });
     now = 1_800_000_000;
     verdicts = [];
+    evidence = [];
     server = createDatadesk({
       registry: chain.registry,
       now: () => now,
       payTo: "datadesk-account",
       facilitator: fakeFacilitator().client,
       onReceipt: (r) => verdicts.push(r.verdict),
+      onImpersonation: (e) => evidence.push(e),
     }).listen(0, "127.0.0.1");
     await new Promise((done) => server.once("listening", done));
     url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1/market-brief`;
@@ -119,6 +122,21 @@ describe("handshake", () => {
       throw new Error("offline");
     };
     expect(await outcome(await as(scout)(url))).toEqual([503, "REGISTRY_UNAVAILABLE"]);
+  });
+
+  it("keeps what the impostor signed, which names the badge it claimed", async () => {
+    await as(mallory)(url);
+    expect(evidence).toHaveLength(1);
+    const [proof] = evidence as [Impersonation];
+    expect(proof).toMatchObject({ agent: scoutAgent.tokenId, offender: "mallory-account", key: mallory.key });
+    expect(new TextDecoder().decode(proof.message)).toMatch(/^livery-handshake\/v2\|badge-scout\|/);
+    expect(await verifySignature(proof.key, proof.message, proof.signature)).toBe(true);
+  });
+
+  it("accuses nobody when the badge is nonsense or the buyer is genuine", async () => {
+    await as(scout, "nonsense")(url);
+    await as(scout)(url);
+    expect(evidence).toEqual([]);
   });
 
   it("will not sign a challenge meant for another seller", async () => {

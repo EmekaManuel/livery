@@ -25,7 +25,20 @@ export interface VerifiedAgent {
   owner: string;
 }
 
-export type Verdict = { ok: true; agent: VerifiedAgent } | { ok: false; code: ReasonCode; detail: string };
+/** A signature in which one account's key claimed another owner's badge. The Ledger can check it itself. */
+export interface Impersonation {
+  /** CIS-8004 token id of the agent whose badge was claimed. */
+  agent: number;
+  key: ExternalKey;
+  message: Uint8Array;
+  signature: string;
+  /** The account the signing key is bound to. */
+  offender: string;
+}
+
+export type Verdict =
+  | { ok: true; agent: VerifiedAgent }
+  | { ok: false; code: ReasonCode; detail: string; impersonation?: Impersonation };
 
 export interface VerifyContext {
   audience: string;
@@ -60,7 +73,7 @@ export async function verifyHandshake(request: HandshakeRequest, context: Verify
   if (!key) return reject("BAD_SIGNATURE", "X-Agent-Key is missing or malformed");
   const expiry = nonces.expiryOf(nonce);
   if (expiry === undefined) return reject("NONCE_REUSED", "unknown nonce; request a new challenge");
-  const message = challengeMessage({ nonce, audience, method: request.method, path: request.path, expiry });
+  const message = challengeMessage({ nonce, audience, method: request.method, path: request.path, expiry }, badge);
   if (!(await verifySignature(key, message, request.signature))) {
     return reject("BAD_SIGNATURE", "signature does not match this key and request");
   }
@@ -83,7 +96,17 @@ export async function verifyHandshake(request: HandshakeRequest, context: Verify
 
   // 4. The agent this key backs is the one whose badge was presented.
   if (!agent || agent.token_address !== badge || agent.owner_account !== binding.owner) {
-    return reject("BADGE_MISMATCH", "this key does not back the presented badge");
+    const claimed = await registry.call<{ owner_account: string } | null>("agent_of", { token_id: presented.tokenId });
+    // Only what the Ledger will accept: an ed25519 key answering to someone other than the agent's owner.
+    const provable = key.key_type === "ed25519" && !!claimed && claimed.owner_account !== binding.owner;
+    return {
+      ok: false,
+      code: "BADGE_MISMATCH",
+      detail: "this key does not back the presented badge",
+      impersonation: provable
+        ? { agent: presented.tokenId, key, message, signature: request.signature.replace(/^0x/, ""), offender: binding.owner }
+        : undefined,
+    };
   }
 
   // 5. The Agent Card still matches its on-chain hash. Anything but `true` fails.
@@ -104,5 +127,5 @@ async function presentedBadge(registry: Registry, badge: string, contracts: Cont
   }
   if (token.contract_index !== contracts.cis8004 || token.contract_subindex !== 0) return null;
   const status = await registry.call<{ exists: boolean; active: boolean }>("is_active", { token_id: token.token_id_u64 });
-  return status.exists ? { active: status.active } : null;
+  return status.exists ? { active: status.active, tokenId: token.token_id_u64 } : null;
 }

@@ -1,5 +1,5 @@
 // The wire format shared by the gate and buyer clients.
-export const PROTOCOL = "livery-handshake/v1";
+export const PROTOCOL = "livery-handshake/v2";
 
 export const HEADERS = {
   badge: "x-agent-badge",
@@ -35,8 +35,12 @@ export type ReasonCode =
   | "PAUSED"
   | "MANDATE_EXCEEDED";
 
-export function challengeMessage(c: Challenge): Uint8Array {
-  return new TextEncoder().encode([PROTOCOL, c.nonce, c.audience, c.method, c.path, c.expiry].join("|"));
+/**
+ * The bytes a buyer signs. The badge is part of them, so claiming someone else's badge leaves proof
+ * the Ledger can check: it reads the badge after the first `|` and the expiry after the last.
+ */
+export function challengeMessage(c: Challenge, badge: string): Uint8Array {
+  return new TextEncoder().encode([PROTOCOL, badge, c.nonce, c.audience, c.method, c.path, c.expiry].join("|"));
 }
 
 /** `X-Agent-Key: <namespace>;<key_type>;<public_key_hex>` */

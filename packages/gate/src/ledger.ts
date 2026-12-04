@@ -1,6 +1,7 @@
 import { AccountAddress, ContractAddress, Energy, Parameter, ReceiveName } from "@concordium/web-sdk";
 import type { ConcordiumGRPCNodeClient } from "@concordium/web-sdk/nodejs";
 import { sendUpdate, type ContractCall } from "./chain.ts";
+import type { Impersonation } from "./verify.ts";
 
 /** Contract name of contracts/ledger. */
 export const LEDGER = "livery_ledger";
@@ -15,6 +16,33 @@ export function anchorRootParameter(root: string, count: number): Buffer {
   parameter.write(root, 0, "hex");
   parameter.writeUInt32LE(count, 32);
   return parameter;
+}
+
+/** `proveImpersonation`: token id, the CIS-8 key, the signed message and the signature. */
+export function proveImpersonationParameter(evidence: Impersonation): Buffer {
+  const sized = (bytes: Buffer, width: 2 | 4) => {
+    const length = Buffer.alloc(width);
+    length.writeUIntLE(bytes.length, 0, width);
+    return Buffer.concat([length, bytes]);
+  };
+  const agent = Buffer.alloc(8);
+  agent.writeBigUInt64LE(BigInt(evidence.agent));
+  const signature = Buffer.from(evidence.signature, "hex");
+  if (signature.length !== 64) throw new Error("an ed25519 signature is 64 bytes");
+  return Buffer.concat([
+    agent,
+    sized(Buffer.from(evidence.key.namespace), 4),
+    sized(Buffer.from(evidence.key.key_type), 4),
+    sized(Buffer.from(evidence.key.public_key_hex, "hex"), 4),
+    sized(Buffer.from(evidence.message), 2),
+    signature,
+  ]);
+}
+
+/** Files impersonation proofs from one account, for `createProofReporter`. */
+export function ledgerProver(node: ConcordiumGRPCNodeClient, from: Parameters<typeof sendUpdate>[1], index: bigint) {
+  return async (evidence: Impersonation) =>
+    sendUpdate(node, from, await ledgerCall(node, index, "proveImpersonation", proveImpersonationParameter(evidence), from.account));
 }
 
 /** Reads a `RootAnchored` event as logged by the contract, or null for any other event. */

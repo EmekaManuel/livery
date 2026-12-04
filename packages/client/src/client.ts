@@ -1,5 +1,5 @@
 import { challengeMessage, formatKeyHeader, HEADERS, type Challenge } from "@livery/gate/protocol";
-import type { Payer } from "./payer.ts";
+import { PaymentRefused, type Payer } from "./payer.ts";
 import type { AgentSigner } from "./signers.ts";
 
 export interface LiveryClientOptions {
@@ -60,10 +60,19 @@ export function liveryFetch(options: LiveryClientOptions) {
     if (!/^[A-Za-z0-9_-]{8,128}$/.test(challenge.nonce)) throw new HandshakeRefused("challenge nonce is malformed");
 
     headers.set(HEADERS.nonce, challenge.nonce);
-    headers.set(HEADERS.signature, await options.signer.sign(challengeMessage(challenge)));
+    headers.set(HEADERS.signature, await options.signer.sign(challengeMessage(challenge, options.badge)));
+    let refused: PaymentRefused | undefined;
     if (options.pay && first.headers.has("payment-required")) {
-      for (const [name, value] of Object.entries(await options.pay(first))) headers.set(name, value);
+      try {
+        for (const [name, value] of Object.entries(await options.pay(first))) headers.set(name, value);
+      } catch (error) {
+        if (!(error instanceof PaymentRefused)) throw error;
+        refused = error;
+      }
     }
-    return doFetch(url, { ...init, method, headers, redirect: "manual" });
+    // If our guard would not pay, still send the handshake: the seller's own refusal says why, with a receipt.
+    const second = await doFetch(url, { ...init, method, headers, redirect: "manual" });
+    if (refused && second.status === 402) throw refused;
+    return second;
   };
 }

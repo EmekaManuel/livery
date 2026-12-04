@@ -5,11 +5,12 @@ import { challengeMessage, formatKeyHeader, parseKeyHeader, type ExternalKey } f
 import { verifySignature } from "./signature.ts";
 
 const challenge = { nonce: "abc", audience: "api.datadesk.dev", method: "GET", path: "/v1/market-brief", expiry: 1_800_000_000 };
-const message = challengeMessage(challenge);
+const badge = "JyP9XmttDjE6wuFaoSvNd";
+const message = challengeMessage(challenge, badge);
 
 describe("challenge message", () => {
-  it("is the pipe-joined string from the brief", () => {
-    expect(new TextDecoder().decode(message)).toBe("livery-handshake/v1|abc|api.datadesk.dev|GET|/v1/market-brief|1800000000");
+  it("is the pipe-joined string, naming the badge", () => {
+    expect(new TextDecoder().decode(message)).toBe("livery-handshake/v2|JyP9XmttDjE6wuFaoSvNd|abc|api.datadesk.dev|GET|/v1/market-brief|1800000000");
   });
 
   it("round trips the key header", () => {
@@ -26,7 +27,7 @@ describe("verifySignature", () => {
     const key: ExternalKey = { namespace: "solana:x", key_type: "ed25519", public_key_hex: Buffer.from(pair.publicKey).toString("hex") };
     const signature = Buffer.from(nacl.sign.detached(message, pair.secretKey)).toString("hex");
     expect(await verifySignature(key, message, signature)).toBe(true);
-    expect(await verifySignature(key, challengeMessage({ ...challenge, path: "/v1/other" }), signature)).toBe(false);
+    expect(await verifySignature(key, challengeMessage({ ...challenge, path: "/v1/other" }, badge), signature)).toBe(false);
     expect(await verifySignature(key, message, "00")).toBe(false);
   });
 

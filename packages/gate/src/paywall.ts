@@ -13,7 +13,7 @@ import { checkMandate } from "./policy.ts";
 import { HEADERS, parseKeyHeader, type ReasonCode } from "./protocol.ts";
 import { createReceiptStore, type ReceiptStore, type ReceiptVerdict } from "./receipts.ts";
 import { createSpendStore, type SpendStore } from "./spending.ts";
-import { TESTNET_CONTRACTS, verifyHandshake, type Contracts, type VerifiedAgent } from "./verify.ts";
+import { TESTNET_CONTRACTS, verifyHandshake, type Contracts, type Impersonation, type VerifiedAgent } from "./verify.ts";
 
 const PAYMENT_HEADERS = ["payment-signature", "x-payment"] as const;
 const MAX_BADGE = 100;
@@ -31,6 +31,8 @@ export interface PaywallOptions {
   contracts?: Contracts;
   ttlSeconds?: number;
   onReceipt?: (receipt: { id: number; verdict: ReceiptVerdict; badge: string; route: string; tx: string }) => void;
+  /** Called with proof when someone claims a badge that is not theirs, see `createProofReporter`. */
+  onImpersonation?: (evidence: Impersonation) => void;
   /** Unix time in seconds. */
   now?: () => number;
 }
@@ -105,24 +107,27 @@ export function createPaywall(options: PaywallOptions) {
           { ...request, nonce: nonce ?? "", signature: signature ?? "" },
           { audience: options.audience, registry, nonces, contracts, now: clock() },
         );
-        if (!verdict.ok) return refuse(verdict.code, verdict.detail);
+        if (!verdict.ok) {
+          if (verdict.impersonation) options.onImpersonation?.(verdict.impersonation);
+          return refuse(verdict.code, verdict.detail);
+        }
         agent = verdict.agent;
         record.identified(agent);
+
+        // The mandate comes first: a buyer whose guard will not co-sign an over-limit
+        // payment still gets the refusal, and the receipt, from us.
+        const mandate = await readMandate(registry, agent.tokenId);
+        const now = clock();
+        const refusal = checkMandate(mandate, { amount: price, audience: options.audience, payTo: options.payTo, now });
+        if (refusal) return refuse(refusal.code, refusal.detail);
 
         const payer = paymentSender(req);
         if (!payer) {
           record.rejected("PAYMENT_FAILED");
           return void res.status(402).json({ error: "PAYMENT_REQUIRED", detail: "no readable payment was attached" });
         }
-        const [wallet, mandate] = await Promise.all([
-          registry.call<string | { agent_wallet?: string; wallet?: string } | null>("get_agent_wallet", { token_id: agent.tokenId }),
-          readMandate(registry, agent.tokenId),
-        ]);
-        if (payer !== walletAddress(wallet)) return refuse("PAYER_MISMATCH", "payment is not from this agent's registered wallet");
-
-        const now = clock();
-        const refusal = checkMandate(mandate, { amount: price, audience: options.audience, now });
-        if (refusal) return refuse(refusal.code, refusal.detail);
+        const wallet = await registry.call<{ agent_wallet: string | null }>("get_agent_wallet", { token_id: agent.tokenId });
+        if (payer !== wallet.agent_wallet) return refuse("PAYER_MISMATCH", "payment is not from this agent's registered wallet");
         const reservation = spending.reserve(badge, price, toMicroCcd(mandate!.maxPerDay), now);
         if (reservation === null) return refuse("MANDATE_EXCEEDED", `this call would pass the daily cap of ${mandate!.maxPerDay} CCD`);
         record.onUnpaid(() => spending.release(reservation));
@@ -210,12 +215,7 @@ function readSettlement(res: Response) {
   }
 }
 
-function walletAddress(value: string | { agent_wallet?: string; wallet?: string } | null) {
-  if (typeof value === "string" || value === null) return value;
-  return value.agent_wallet ?? value.wallet ?? null;
-}
-
-async function readMandate(registry: Registry, tokenId: number): Promise<Mandate | null> {
+export async function readMandate(registry: Registry, tokenId: number): Promise<Mandate | null> {
   const stored = await registry.call<{ value_hex: string } | null>("get_metadata", { token_id: tokenId, key: MANDATE_KEY });
   if (!stored) return null;
   try {

@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import { createRegistry, type Registry } from "./mcp.ts";
 import { createNonceStore, type NonceStore } from "./nonces.ts";
 import { HEADERS, parseKeyHeader, type ExternalKey, type ReasonCode } from "./protocol.ts";
-import { TESTNET_CONTRACTS, verifyHandshake, type Contracts, type VerifiedAgent } from "./verify.ts";
+import { TESTNET_CONTRACTS, verifyHandshake, type Contracts, type Impersonation, type VerifiedAgent } from "./verify.ts";
 
 export interface VerdictEvent {
   verdict: "ALLOW" | ReasonCode;
@@ -22,6 +22,8 @@ export interface LiveryOptions {
   contracts?: Contracts;
   ttlSeconds?: number;
   onVerdict?: (event: VerdictEvent) => void;
+  /** Called with proof when someone claims a badge that is not theirs, see `createProofReporter`. */
+  onImpersonation?: (evidence: Impersonation) => void;
   /** Unix time in seconds. */
   now?: () => number;
 }
@@ -63,6 +65,7 @@ export function livery(options: LiveryOptions): RequestHandler {
 
     if (!verdict.ok) {
       options.onVerdict?.({ ...event, verdict: verdict.code });
+      if (verdict.impersonation) options.onImpersonation?.(verdict.impersonation);
       res.status(403).json({ error: verdict.code, detail: verdict.detail });
       return;
     }

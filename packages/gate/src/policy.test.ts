@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatCcd, toMicroCcd } from "./amount.ts";
 import type { Mandate } from "./mandate.ts";
-import { checkMandate } from "./policy.ts";
+import { checkMandate, checkTransfer } from "./policy.ts";
 import { createSpendStore } from "./spending.ts";
 
 const mandate: Mandate = { maxPerCall: "0.50", maxPerDay: "5.00", allow: ["api.datadesk.dev"], expires: "2026-12-31", paused: false };
@@ -21,6 +21,19 @@ describe("mandate policy", () => {
   it("refuses one microCCD over the cap, and the day after expiry", () => {
     expect(checkMandate(mandate, { ...call, amount: 500_001n })?.code).toBe("MANDATE_EXCEEDED");
     expect(checkMandate(mandate, { ...call, now: call.now + 60 })?.code).toBe("MANDATE_EXCEEDED");
+  });
+
+  it("lets a wallet pay listed accounts only", () => {
+    const payee = "4TfdTgBCV7C2EqnNLjdSrymYqGGJiFULupRNxbrLncE64T65Bx";
+    const stranger = "2xHBMRDBaB4smU2iRZGc5suztTYo2Go4n25q2VwMtJRPjb7mK3";
+    const transfer = { amount: 500_000n, payTo: payee, now: call.now };
+    expect(checkTransfer({ ...mandate, payTo: [payee] }, transfer)).toBeNull();
+    expect(checkTransfer({ ...mandate, payTo: [payee] }, { ...transfer, payTo: stranger })?.code).toBe("MANDATE_EXCEEDED");
+    expect(checkTransfer(mandate, transfer)?.code).toBe("MANDATE_EXCEEDED");
+    expect(checkTransfer({ ...mandate, payTo: [payee], paused: true }, transfer)?.code).toBe("PAUSED");
+    expect(checkTransfer(null, transfer)?.code).toBe("MANDATE_EXCEEDED");
+    // A seller that is not a listed payee is refused at the gate too.
+    expect(checkMandate({ ...mandate, payTo: [payee] }, { ...call, payTo: stranger })?.code).toBe("MANDATE_EXCEEDED");
   });
 
   it("holds the daily total per agent", () => {

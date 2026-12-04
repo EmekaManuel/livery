@@ -11,9 +11,12 @@ export interface Mandate {
   /** Last valid day, UTC, as YYYY-MM-DD. */
   expires: string;
   paused: boolean;
+  /** Accounts the agent's wallet may pay. Its guard co-signs transfers to these and no others. */
+  payTo?: string[];
 }
 
 const AMOUNT = /^\d+(\.\d{1,6})?$/;
+const ACCOUNT = /^[1-9A-HJ-NP-Za-km-z]{50}$/;
 
 function parseMandate(value: unknown): Mandate {
   const m = value as Partial<Mandate> | null;
@@ -27,9 +30,11 @@ function parseMandate(value: unknown): Mandate {
     m.allow.every((host) => typeof host === "string") &&
     typeof m.expires === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(m.expires) &&
-    typeof m.paused === "boolean";
+    typeof m.paused === "boolean" &&
+    (m.payTo === undefined || (Array.isArray(m.payTo) && m.payTo.every((a) => typeof a === "string" && ACCOUNT.test(a))));
   if (!ok) throw new Error("not a valid mandate");
-  return { maxPerCall: m.maxPerCall!, maxPerDay: m.maxPerDay!, allow: m.allow!, expires: m.expires!, paused: m.paused! };
+  const mandate = { maxPerCall: m.maxPerCall!, maxPerDay: m.maxPerDay!, allow: m.allow!, expires: m.expires!, paused: m.paused! };
+  return m.payTo ? { ...mandate, payTo: m.payTo } : mandate;
 }
 
 /**
