@@ -9,6 +9,8 @@ export interface RegistryOptions {
 export const DEFAULT_MCP_URL = "https://agent-registry-mcp.concordium.com/mcp";
 
 export class RegistryError extends Error {}
+/** The service ran the tool and refused the input, as opposed to being unreachable or wrong. */
+export class RegistryToolError extends RegistryError {}
 
 /**
  * Minimal JSON-RPC client for the Agent Registry MCP service.
@@ -40,7 +42,8 @@ export function createRegistry(options: RegistryOptions = {}) {
       result?: { isError?: boolean; content?: { text?: string }[] };
     };
     const text = body.result?.content?.[0]?.text;
-    if (body.error || body.result?.isError || text === undefined) {
+    if (body.result?.isError) throw new RegistryToolError(`${name}: ${text ?? "tool error"}`);
+    if (body.error || text === undefined) {
       throw new RegistryError(`${name}: ${text ?? JSON.stringify(body.error ?? body)}`);
     }
 
@@ -54,4 +57,6 @@ export function createRegistry(options: RegistryOptions = {}) {
   return { call, network };
 }
 
-export type Registry = ReturnType<typeof createRegistry>;
+export interface Registry {
+  call<T>(name: string, args?: Record<string, unknown>): Promise<T>;
+}
