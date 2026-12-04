@@ -1,4 +1,14 @@
-import { AccountAddress, ContractAddress, Energy, Parameter, ReceiveName } from "@concordium/web-sdk";
+import {
+  AccountAddress,
+  CcdAmount,
+  ContractAddress,
+  Energy,
+  isRejectTransaction,
+  Parameter,
+  ReceiveName,
+  Transaction,
+  type AccountSigner,
+} from "@concordium/web-sdk";
 import { ConcordiumGRPCNodeClient, credentials } from "@concordium/web-sdk/nodejs";
 
 export const NODE_HOST = "grpc.testnet.concordium.com";
@@ -39,3 +49,38 @@ export function simulate(node: ConcordiumGRPCNodeClient, built: BuiltCall, invok
     energy: call.energy,
   });
 }
+
+/** Signs a built call with the owner's account, submits it and waits for finalization. */
+export async function submit(node: ConcordiumGRPCNodeClient, signer: AccountSigner, built: BuiltCall) {
+  const preview = await simulate(node, built);
+  if (preview.tag !== "success") throw new Error(`${built.receive_name} would be rejected: ${describeReason(preview.reason)}`);
+
+  const call = toContractCall(built);
+  const sender = AccountAddress.fromBase58(built.sender);
+  const { nonce } = await node.getNextAccountNonce(sender);
+  const signable = Transaction.updateContract(
+    { amount: CcdAmount.zero(), address: call.address, receiveName: call.receiveName, message: call.parameter },
+    call.energy,
+  )
+    .addMetadata({ sender, nonce })
+    .build();
+  const hash = await node.sendTransaction(await Transaction.signAndFinalize(signable, signer));
+  const { summary } = await node.waitForTransactionFinalization(hash, 90_000);
+  if (!summary) throw new Error(`cannot read the outcome of ${String(hash)}; check the explorer`);
+  if (isRejectTransaction(summary)) throw new Error(`${built.receive_name} was rejected on chain (${String(hash)})`);
+  return String(hash);
+}
+
+export function describeReason(reason: unknown): string {
+  if (reason && typeof reason === "object") {
+    if ("rejectReason" in reason) return `code ${String(reason.rejectReason)}`;
+    if ("tag" in reason) return String(reason.tag);
+  }
+  return "unknown reason";
+}
+
+export const explorer = {
+  transaction: (hash: string) => `${EXPLORER}/?dcount=1&dentity=transaction&dhash=${hash}`,
+  account: (address: string) => `${EXPLORER}/?dcount=1&dentity=account&daddress=${address}`,
+  contract: (index: number) => `${EXPLORER}/?dcount=1&dentity=contract&dcontractaddressindex=${index}&dcontractaddresssubindex=0`,
+};

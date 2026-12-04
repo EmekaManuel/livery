@@ -1,0 +1,160 @@
+// Flow 1, owner setup for the demo agent "scout". Safe to re-run: finished steps are skipped.
+//   pnpm --filter @livery/demo setup-scout            dry run (simulates the next step)
+//   pnpm --filter @livery/demo setup-scout --submit   signs with the owner wallet and submits
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { buildAccountSigner, parseWallet } from "@concordium/web-sdk";
+import { createRegistry } from "@livery/gate";
+import { describeReason, explorer, simulate, submit, testnetNode, type BuiltCall } from "./src/chain.ts";
+import { loadOrCreateAgentKey } from "./src/keys.ts";
+
+const ROOT = resolve(import.meta.dirname, "..");
+if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env"));
+
+const CIS8 = { index: Number(process.env.CIS8_INDEX ?? 12801), subindex: 0 };
+const CIS8004_INDEX = Number(process.env.CIS8004_INDEX ?? 12802);
+const submitting = process.argv.includes("--submit");
+
+interface Agent {
+  token_id_u64: number;
+  token_address: string;
+  owner_account: string;
+  agent_uri: string | null;
+  status: string;
+}
+interface Binding {
+  owner: string;
+  status: string;
+}
+
+function loadOwner() {
+  const walletPath = process.env.OWNER_WALLET_EXPORT;
+  if (!walletPath) {
+    const account = process.env.OWNER_ACCOUNT;
+    if (submitting || !account) {
+      throw new Error("Set OWNER_WALLET_EXPORT in .env (or OWNER_ACCOUNT for a dry run). See .env.example.");
+    }
+    return { account, signer: undefined };
+  }
+  const wallet = parseWallet(readFileSync(resolve(ROOT, walletPath), "utf8"));
+  if (wallet.environment !== "testnet") throw new Error(`refusing a ${wallet.environment} wallet export`);
+  return { account: wallet.value.address, signer: buildAccountSigner(wallet) };
+}
+
+const registry = createRegistry({ url: process.env.MCP_URL });
+const node = testnetNode();
+const owner = loadOwner();
+const key = loadOrCreateAgentKey(resolve(ROOT, "demo/.keys/scout.json"));
+const externalReference = { contract_address: CIS8, kind: "Cis8", key: key.externalKey };
+
+const binding = () => registry.call<Binding | null>("owner_of_key", { external_key: key.externalKey });
+const lookup = () => registry.call<Agent | null>("agent_by_external_reference", { external_reference: externalReference });
+
+/** Submits the call, or only simulates it and stops the run. */
+async function apply(built: BuiltCall) {
+  if (!submitting || !owner.signer) {
+    const result = await simulate(node, built);
+    console.log(
+      result.tag === "success"
+        ? "  dry run: the node accepts this call. Re-run with --submit to send it."
+        : `  dry run: the node REJECTS this call (${describeReason(result.reason)})`,
+    );
+    process.exit(result.tag === "success" ? 0 : 1);
+  }
+  console.log(`  tx ${explorer.transaction(await submit(node, owner.signer, built))}`);
+}
+
+/** The registry service can trail finalization by a moment. */
+async function eventually<T>(read: () => Promise<T | null>): Promise<T> {
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const value = await read();
+    if (value) return value;
+    await new Promise((done) => setTimeout(done, 2000));
+  }
+  throw new Error("the registry did not show the change after 30s; re-run to continue");
+}
+
+console.log(`owner   ${owner.account}\nscout   ${key.address} (Solana devnet key)\n`);
+
+console.log("1. Bind scout's key to the owner account in CIS-8");
+let bound = await binding();
+if (!bound) {
+  const canonical = await registry.call<{ bytes_hex: string }>("build_cis8_canonical_bytes", {
+    concordium_account: owner.account,
+    external_namespace: key.externalKey.namespace,
+    external_key_namespace: key.externalKey.namespace,
+    external_key_type: key.externalKey.key_type,
+    external_public_key_hex: key.externalKey.public_key_hex,
+    proof_scheme: "solana-ed25519",
+  });
+  const signature = Buffer.from(key.sign(Buffer.from(canonical.bytes_hex, "hex"))).toString("hex");
+  await apply(
+    await registry.call<BuiltCall>("build_cis8_register", {
+      external_key: key.externalKey,
+      proof: { scheme: "solana-ed25519", signature_hex: signature },
+      sender: owner.account,
+    }),
+  );
+  bound = await eventually(binding);
+}
+if (bound.owner !== owner.account || bound.status !== "Active") {
+  throw new Error(`scout's key is ${bound.status} under ${bound.owner}, not this owner`);
+}
+console.log("  bound");
+
+console.log("2. Register scout in CIS-8004 with that binding as external_reference");
+let agent = await lookup();
+if (!agent) {
+  await apply(await registry.call<BuiltCall>("build_register", { external_reference: externalReference, sender: owner.account }));
+  agent = await eventually(lookup);
+}
+console.log(`  token_id ${agent.token_id_u64}, badge ${agent.token_address}`);
+
+console.log("3. Publish the Agent Card and pin its hash");
+const cardUrl = process.env.AGENT_CARD_URL;
+if (!cardUrl) {
+  console.log("  waiting: set AGENT_CARD_URL in .env to the public URL the card will be served from, then re-run.");
+  process.exit(2);
+}
+const card = await registry.call<{ agent_card_json: string; metadata_hash_hex: string }>("build_agent_card", {
+  name: "scout",
+  description: "Livery demo buyer agent. Pays for services over x402.",
+  agent_uri: cardUrl,
+  owner_account: owner.account,
+  token_id: agent.token_id_u64,
+  external_reference: { kind: "Cis8", namespace: key.externalKey.namespace, identifier: key.address },
+});
+const cardFile = resolve(ROOT, "demo/out/agent-card.json");
+mkdirSync(resolve(cardFile, ".."), { recursive: true });
+writeFileSync(cardFile, card.agent_card_json);
+
+const served = await fetch(cardUrl, { signal: AbortSignal.timeout(20_000) });
+const servedHash = served.ok ? createHash("sha256").update(Buffer.from(await served.arrayBuffer())).digest("hex") : null;
+if (servedHash !== card.metadata_hash_hex) {
+  console.log(`  waiting: host ${cardFile} byte for byte at ${cardUrl}, then re-run.`);
+  process.exit(2);
+}
+const verify = () => registry.call<{ match: boolean | null; on_chain_uri: string | null }>("verify_agent_card", { token_id: agent.token_id_u64 });
+const verdict = await verify();
+if (verdict.match !== true || verdict.on_chain_uri !== cardUrl) {
+  await apply(
+    await registry.call<BuiltCall>("build_set_agent_uri", {
+      token_id: agent.token_id_u64,
+      agent_uri: cardUrl,
+      metadata_hash_hex: card.metadata_hash_hex,
+      sender: owner.account,
+    }),
+  );
+  await eventually(async () => ((await verify()).match === true ? true : null));
+}
+console.log("  card pinned and matching");
+
+console.log("4. Mandate: not set. Waiting on the encoding decision (see docs/mcp-notes.md).");
+
+const status = await registry.call<{ active: boolean; status: string }>("is_active", { token_id: agent.token_id_u64 });
+console.log(`\nscout is ${status.status}; key bound to ${bound.owner}`);
+console.log(`owner     ${explorer.account(owner.account)}`);
+console.log(`CIS-8004  ${explorer.contract(CIS8004_INDEX)}`);
+console.log(`CIS-8     ${explorer.contract(CIS8.index)}`);
+process.exit(status.active ? 0 : 1);
