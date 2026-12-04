@@ -6,11 +6,13 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check-rules": "tsx check-registry-rules.ts",
-    "setup-scout": "tsx setup-scout.ts"
+    "setup-scout": "tsx setup-scout.ts",
+    "create-account": "tsx create-account.ts"
   },
   "dependencies": {
     "@concordium/web-sdk": "^12.1.0",
     "@livery/gate": "workspace:*",
+    "@scure/bip39": "^2.4.0",
     "bs58": "^6.0.0",
     "tweetnacl": "^1.0.3"
   }
