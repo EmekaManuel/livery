@@ -1,5 +1,5 @@
 // An in-memory stand-in for the registry tools the gate calls, mirroring behaviour seen on testnet.
-import { RegistryToolError, type ExternalKey, type Registry } from "@livery/gate";
+import { encodeMandate, RegistryToolError, type ExternalKey, type Mandate, type Registry } from "@livery/gate";
 
 export interface FakeAgent {
   tokenId: number;
@@ -8,6 +8,8 @@ export interface FakeAgent {
   key: ExternalKey | null;
   active: boolean;
   cardMatches: boolean | null;
+  wallet?: string | null;
+  mandate?: Mandate | null;
 }
 
 export function fakeRegistry() {
@@ -35,6 +37,12 @@ export function fakeRegistry() {
           }
           case "verify_agent_card":
             return { match: byId()?.cardMatches ?? null };
+          case "get_agent_wallet":
+            return { agent_wallet: byId()?.wallet ?? null };
+          case "get_metadata": {
+            const mandate = byId()?.mandate;
+            return mandate ? { value_hex: encodeMandate(mandate) } : null;
+          }
           default:
             throw new Error(`unexpected tool ${name}`);
         }
@@ -52,11 +60,12 @@ export function fakeRegistry() {
       agents.push(agent);
       return agent;
     },
-    /** Revoking clears the external reference, as the contract does. */
+    /** Revoking clears the external reference and the wallet, as the contract does. */
     revoke(agent: FakeAgent) {
       agent.active = false;
       agent.key = null;
       agent.cardMatches = null;
+      agent.wallet = null;
     },
   };
 }

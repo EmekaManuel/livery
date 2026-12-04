@@ -1,22 +1,9 @@
-import {
-  AccountAddress,
-  CcdAmount,
-  ContractAddress,
-  Energy,
-  isRejectTransaction,
-  Parameter,
-  ReceiveName,
-  Transaction,
-  type AccountSigner,
-} from "@concordium/web-sdk";
-import { ConcordiumGRPCNodeClient, credentials } from "@concordium/web-sdk/nodejs";
+import { AccountAddress, ContractAddress, Energy, Parameter, ReceiveName, type AccountSigner } from "@concordium/web-sdk";
+import type { ConcordiumGRPCNodeClient } from "@concordium/web-sdk/nodejs";
+import { NODE_HOST, sendUpdate, testnetNode } from "@livery/gate";
 
-export const NODE_HOST = "grpc.testnet.concordium.com";
+export { NODE_HOST, testnetNode };
 export const EXPLORER = "https://testnet.ccdscan.io";
-
-export function testnetNode() {
-  return new ConcordiumGRPCNodeClient(NODE_HOST, 20000, credentials.createSsl());
-}
 
 /** Unsigned contract call as returned by the registry's `build_*` tools. */
 export interface BuiltCall {
@@ -55,20 +42,7 @@ export async function submit(node: ConcordiumGRPCNodeClient, signer: AccountSign
   const preview = await simulate(node, built);
   if (preview.tag !== "success") throw new Error(`${built.receive_name} would be rejected: ${describeReason(preview.reason)}`);
 
-  const call = toContractCall(built);
-  const sender = AccountAddress.fromBase58(built.sender);
-  const { nonce } = await node.getNextAccountNonce(sender);
-  const signable = Transaction.updateContract(
-    { amount: CcdAmount.zero(), address: call.address, receiveName: call.receiveName, message: call.parameter },
-    call.energy,
-  )
-    .addMetadata({ sender, nonce })
-    .build();
-  const hash = await node.sendTransaction(await Transaction.signAndFinalize(signable, signer));
-  const { summary } = await node.waitForTransactionFinalization(hash, 90_000);
-  if (!summary) throw new Error(`cannot read the outcome of ${String(hash)}; check the explorer`);
-  if (isRejectTransaction(summary)) throw new Error(`${built.receive_name} was rejected on chain (${String(hash)})`);
-  return String(hash);
+  return sendUpdate(node, { account: built.sender, signer }, toContractCall(built));
 }
 
 export function describeReason(reason: unknown): string {

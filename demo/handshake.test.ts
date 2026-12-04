@@ -1,11 +1,12 @@
-// Milestone 2 integration test: a real datadesk server and real client, against an in-memory registry.
+// Handshake integration test: a real datadesk server and real client, against an in-memory registry.
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 import { ed25519Signer, HandshakeRefused, liveryFetch, type AgentSigner } from "@livery/client";
-import { HEADERS, type VerdictEvent } from "@livery/gate";
+import { HEADERS } from "@livery/gate";
 import nacl from "tweetnacl";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AUDIENCE, createDatadesk } from "./datadesk.ts";
+import { fakeFacilitator, fakePayer } from "./test/fake-payments.ts";
 import { fakeRegistry, type FakeAgent } from "./test/fake-registry.ts";
 
 const newSigner = () => ed25519Signer(nacl.sign.keyPair().secretKey, "solana:test");
@@ -18,7 +19,7 @@ describe("handshake", () => {
   let server: Server;
   let url: string;
   let now: number;
-  let verdicts: VerdictEvent[];
+  let verdicts: string[];
 
   beforeEach(async () => {
     chain = fakeRegistry();
@@ -26,10 +27,25 @@ describe("handshake", () => {
     mallory = newSigner();
     chain.bind(scout.key, "alice");
     chain.bind(mallory.key, "mallory-account");
-    scoutAgent = chain.addAgent({ tokenId: 1, badge: "badge-scout", owner: "alice", key: scout.key, active: true, cardMatches: true });
+    scoutAgent = chain.addAgent({
+      tokenId: 1,
+      badge: "badge-scout",
+      owner: "alice",
+      key: scout.key,
+      active: true,
+      cardMatches: true,
+      wallet: "scout-wallet",
+      mandate: { maxPerCall: "0.50", maxPerDay: "5.00", allow: [AUDIENCE], expires: "2027-12-31", paused: false },
+    });
     now = 1_800_000_000;
     verdicts = [];
-    server = createDatadesk({ registry: chain.registry, now: () => now, onVerdict: (e) => verdicts.push(e) }).listen(0, "127.0.0.1");
+    server = createDatadesk({
+      registry: chain.registry,
+      now: () => now,
+      payTo: "datadesk-account",
+      facilitator: fakeFacilitator().client,
+      onReceipt: (r) => verdicts.push(r.verdict),
+    }).listen(0, "127.0.0.1");
     await new Promise((done) => server.once("listening", done));
     url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1/market-brief`;
   });
@@ -37,7 +53,7 @@ describe("handshake", () => {
   afterEach(() => void server.close());
 
   const as = (signer: AgentSigner, badge = scoutAgent.badge, fetchImpl?: typeof fetch) =>
-    liveryFetch({ badge, signer, audience: AUDIENCE, now: () => now, fetch: fetchImpl });
+    liveryFetch({ badge, signer, audience: AUDIENCE, now: () => now, fetch: fetchImpl, pay: fakePayer("scout-wallet") });
   const outcome = async (response: Response) => [response.status, ((await response.json()) as { error?: string }).error];
 
   it("challenges an unsigned request", async () => {
@@ -50,12 +66,12 @@ describe("handshake", () => {
     const response = await as(scout)(url);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ servedTo: "badge-scout" });
-    expect(verdicts.map((v) => v.verdict)).toEqual(["ALLOW"]);
+    expect(verdicts).toEqual(["ALLOW"]);
   });
 
   it("rejects mallory replaying scout's badge with a bound key of its own", async () => {
     expect(await outcome(await as(mallory)(url))).toEqual([403, "BADGE_MISMATCH"]);
-    expect(verdicts.map((v) => v.verdict)).toEqual(["BADGE_MISMATCH"]);
+    expect(verdicts).toEqual(["BADGE_MISMATCH"]);
   });
 
   it("rejects an impostor whose key is bound to nothing", async () => {

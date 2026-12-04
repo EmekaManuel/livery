@@ -10,7 +10,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
     "@livery/gate": "workspace:*",
+    "@x402/concordium": "~2.33.0",
+    "@x402/core": "~2.33.0",
     "tweetnacl": "^1.0.3",
     "viem": "^2.58.10"
   }

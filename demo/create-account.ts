@@ -2,6 +2,7 @@
 // which issues identities from fictional attributes. Safe to re-run: it resumes.
 //   pnpm --filter @livery/demo create-account             the owner account
 //   pnpm --filter @livery/demo create-account mallory     the impostor's own account
+//   also: scout-wallet (pays), datadesk (is paid, anchors receipts), facilitator (sponsors fees)
 // Secrets go to demo/.keys/ (gitignored): the 24-word seed and a wallet file for the setup scripts.
 import { resolve } from "node:path";
 import {
@@ -26,10 +27,13 @@ const KEYS = resolve(import.meta.dirname, ".keys");
 const PROFILES = {
   owner: { files: "owner", firstName: "Livery", lastName: "Testowner", document: "TEST0000001" },
   mallory: { files: "mallory-account", firstName: "Mallory", lastName: "Testimpostor", document: "TEST0000002" },
+  "scout-wallet": { files: "scout-wallet", firstName: "Scout", lastName: "Testwallet", document: "TEST0000003" },
+  datadesk: { files: "datadesk", firstName: "Datadesk", lastName: "Testseller", document: "TEST0000004" },
+  facilitator: { files: "facilitator", firstName: "Livery", lastName: "Testfacilitator", document: "TEST0000005" },
 };
 const name = process.argv[2] ?? "owner";
-if (name !== "owner" && name !== "mallory") throw new Error(`unknown account "${name}": use owner or mallory`);
-const profile = PROFILES[name];
+const profile = PROFILES[name as keyof typeof PROFILES];
+if (!profile) throw new Error(`unknown account "${name}": use one of ${Object.keys(PROFILES).join(", ")}`);
 const STATE = resolve(KEYS, `${profile.files}-seed.json`);
 const WALLET = resolve(KEYS, `${profile.files}.export`);
 const ID_PROVIDER = 0; // "Concordium testnet IP"

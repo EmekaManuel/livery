@@ -1,10 +1,13 @@
 import { challengeMessage, formatKeyHeader, HEADERS, type Challenge } from "@livery/gate/protocol";
+import type { Payer } from "./payer.ts";
 import type { AgentSigner } from "./signers.ts";
 
 export interface LiveryClientOptions {
   /** The agent's Concordium badge (Base58 token address). */
   badge: string;
   signer: AgentSigner;
+  /** Pays priced routes, see `concordiumPayer`. Without it a priced route answers PAYMENT_REQUIRED. */
+  pay?: Payer;
   /** The audience expected for a URL. Defaults to the URL's host. */
   audience?: string;
   fetch?: typeof fetch;
@@ -18,7 +21,7 @@ export class HandshakeRefused extends Error {}
 const MAX_LIFETIME = 120;
 
 /**
- * `fetch` for buyer agents: answers a Livery challenge and retries once.
+ * `fetch` for buyer agents: answers a Livery challenge, pays if asked to, and retries once.
  * The request body must be re-sendable (a string or bytes, not a stream).
  */
 export function liveryFetch(options: LiveryClientOptions) {
@@ -58,6 +61,9 @@ export function liveryFetch(options: LiveryClientOptions) {
 
     headers.set(HEADERS.nonce, challenge.nonce);
     headers.set(HEADERS.signature, await options.signer.sign(challengeMessage(challenge)));
+    if (options.pay && first.headers.has("payment-required")) {
+      for (const [name, value] of Object.entries(await options.pay(first))) headers.set(name, value);
+    }
     return doFetch(url, { ...init, method, headers, redirect: "manual" });
   };
 }

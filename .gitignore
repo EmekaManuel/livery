@@ -11,3 +11,4 @@ target/
 .keys/
 demo/out/
 *.export
+.tools/

@@ -157,6 +157,22 @@ if ((await stored())?.value_hex !== wanted) {
 }
 console.log(`  ${JSON.stringify(decodeMandate(wanted))}`);
 
+console.log("5. Register scout's own wallet, the only account it may pay from");
+const wallet = loadWallet(resolve(ROOT, process.env.SCOUT_WALLET_EXPORT ?? "demo/.keys/scout-wallet.export"));
+const registered = () => registry.call<{ agent_wallet: string | null }>("get_agent_wallet", { token_id: agent.token_id_u64 });
+if ((await registered()).agent_wallet !== wallet.account) {
+  const deadline = Date.now() + 10 * 60_000;
+  const wanted = { token_id: agent.token_id_u64, new_wallet: wallet.account, deadline_unix_ms: deadline };
+  // The wallet signs to say it agrees to act for this agent; the owner submits.
+  const canonical = await registry.call<{ bytes_hex: string }>("set_agent_wallet_canonical_bytes", wanted);
+  const signature = await wallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer);
+  const signatureHex = signature[0]?.[0];
+  if (!signatureHex) throw new Error("the wallet did not sign");
+  await apply(await registry.call<BuiltCall>("build_set_agent_wallet", { ...wanted, signature_hex: signatureHex, sender: owner.account }));
+  await eventually(async () => ((await registered()).agent_wallet === wallet.account ? true : null));
+}
+console.log(`  ${wallet.account}`);
+
 const status = await registry.call<{ active: boolean; status: string }>("is_active", { token_id: agent.token_id_u64 });
 console.log(`\nscout is ${status.status}; key bound to ${bound.owner}`);
 console.log(`owner     ${explorer.account(owner.account)}`);

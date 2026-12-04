@@ -1,11 +1,15 @@
 import { resolve } from "node:path";
-import { ed25519Signer, liveryFetch } from "@livery/client";
+import { concordiumPayer, ed25519Signer, liveryFetch, type Payer } from "@livery/client";
 import { createRegistry } from "@livery/gate";
 import { loadOrCreateAgentKey, SOLANA_DEVNET } from "./keys.ts";
+import { loadWallet } from "./wallet.ts";
 
-const keyFile = (name: string) => resolve(import.meta.dirname, "..", ".keys", `${name}.json`);
+const keyFile = (file: string) => resolve(import.meta.dirname, "..", ".keys", file);
 
-export const demoKey = (name: "scout" | "mallory") => loadOrCreateAgentKey(keyFile(name));
+export const demoKey = (name: "scout" | "mallory") => loadOrCreateAgentKey(keyFile(`${name}.json`));
+
+/** scout pays from its own wallet. It never holds the owner's key, so it cannot raise its own limits. */
+export const scoutPayer = (): Payer => concordiumPayer(loadWallet(keyFile("scout-wallet.export")));
 
 /** scout's badge, looked up from the registry by its key. */
 export async function scoutBadge(): Promise<string> {
@@ -18,7 +22,7 @@ export async function scoutBadge(): Promise<string> {
 }
 
 /** A buyer that signs with `name`'s key while presenting `badge`. */
-export function buyer(name: "scout" | "mallory", badge: string, audience: string) {
+export function buyer(name: "scout" | "mallory", badge: string, audience: string, pay?: Payer) {
   const { secretKey } = demoKey(name);
-  return liveryFetch({ badge, audience, signer: ed25519Signer(secretKey, SOLANA_DEVNET) });
+  return liveryFetch({ badge, audience, pay, signer: ed25519Signer(secretKey, SOLANA_DEVNET) });
 }

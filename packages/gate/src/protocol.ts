@@ -24,7 +24,16 @@ export interface Challenge {
   expiry: number;
 }
 
-export type ReasonCode = "BAD_SIGNATURE" | "NONCE_REUSED" | "NOT_BOUND" | "BADGE_MISMATCH" | "REVOKED" | "CARD_TAMPERED";
+export type ReasonCode =
+  | "BAD_SIGNATURE"
+  | "NONCE_REUSED"
+  | "NOT_BOUND"
+  | "BADGE_MISMATCH"
+  | "REVOKED"
+  | "CARD_TAMPERED"
+  | "PAYER_MISMATCH"
+  | "PAUSED"
+  | "MANDATE_EXCEEDED";
 
 export function challengeMessage(c: Challenge): Uint8Array {
   return new TextEncoder().encode([PROTOCOL, c.nonce, c.audience, c.method, c.path, c.expiry].join("|"));
