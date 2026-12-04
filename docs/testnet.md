@@ -34,7 +34,7 @@ Live on 4 Dec: scout `200`, mallory presenting scout's badge `403 BADGE_MISMATCH
 | facilitator (sponsors fees) | [`37KkaqvppzH3ZwJ39sh19zAfPFGUGUSqEPYm2XeTfaEMuP23zH`](https://ccdexplorer.io/testnet/account/37KkaqvppzH3ZwJ39sh19zAfPFGUGUSqEPYm2XeTfaEMuP23zH) |
 | scout's wallet registered as agent wallet | [`2e26cb0e…`](https://ccdexplorer.io/testnet/transaction/2e26cb0e206c153f8a0aa973d796e0cfaf76deece88b18d150cb725dd062839e) |
 | First paid call, 0.10 CCD | [`3b4d2529…`](https://ccdexplorer.io/testnet/transaction/3b4d2529868abcd444b5fc4dca800c7ca6e1d39079cea9cb3520ef142a380de6) |
-| Ledger contract | [`<13247,0>`](https://ccdexplorer.io/testnet/instance/13247/0) |
+| First Ledger, replaced on 4 Dec by `<13248,0>` below | [`<13247,0>`](https://ccdexplorer.io/testnet/instance/13247/0) |
 | Ledger module reference | `087c057dc9528d37291bb027a71e902a7849b87033388fd2b6b212d26fb8d314` |
 | Module deploy tx | [`8585ee29…`](https://ccdexplorer.io/testnet/transaction/8585ee292f97a40371714ec5c6841c5f32989ace55f9ac1ea12f4144ea5a579b) |
 | Instance init tx | [`b5f98543…`](https://ccdexplorer.io/testnet/transaction/b5f985435be886fd415e0fa9063c65f1dd0f346a93f4317ba93e81f56d1c059e) |
@@ -45,6 +45,26 @@ The three receipts under that root: the paid call (`ALLOW`), the 2 CCD report (`
 | Card re-pinned with scout's wallet | [`fdf34639…`](https://ccdexplorer.io/testnet/transaction/fdf34639eb505717ea1767627fd45f2ed0b35bc7ccffbf930650d1e69ec48b02) |
 | Latest paid call | [`5e25928c…`](https://ccdexplorer.io/testnet/transaction/5e25928c1a92860afada35d73aed1d0eaecd6f2c397c1cfad00f4ada4663a548) |
 | Latest anchored root (receipts 4–6) | [`4a53dc19…`](https://ccdexplorer.io/testnet/transaction/4a53dc1996541b87e13c6ff25594ab1df413aee035a707c65cf03e6de933943c) |
+
+## The leash and the judge, live
+
+| | |
+|---|---|
+| Ledger contract in use | [`<13248,0>`](https://ccdexplorer.io/testnet/instance/13248/0) |
+| Ledger module reference | `a7a9927d7ac3f6cfad82a8b3a9b99f42690ad70a239eabb06315d7488e5c87a3` |
+| Module deploy tx | [`4480f2d5…`](https://ccdexplorer.io/testnet/transaction/4480f2d58834948b6caf14e4ecba36a38dcb44df715fbe3f417fcb48a8f73ddb) |
+| Instance init tx | [`840f6f30…`](https://ccdexplorer.io/testnet/transaction/840f6f30888726f08ecb8f4089270c2579ed6a6aa35814ae8e35fefff3500b25) |
+| Mandate now names datadesk as the only payee | [`a24d15a0…`](https://ccdexplorer.io/testnet/transaction/a24d15a052f63145565f81d31d891f507a801ddf94e152818d794f723687821f) |
+| scout's wallet changed to two of three keys | [`8edc5957…`](https://ccdexplorer.io/testnet/transaction/8edc5957c1f15a4fa4183c00a94dac19854b61fba2902e645878481d74aec444) |
+| Paid call signed by agent and guard, 0.10 CCD | [`e7864377…`](https://ccdexplorer.io/testnet/transaction/e786437733ab2dd6f940895ff248324769f7f6ad1b1b0afe3770656dcecb0281) |
+| mallory's impersonation, proven automatically (incident 1) | [`38664a5b…`](https://ccdexplorer.io/testnet/transaction/38664a5b6ac068c34ba435049e8ab54a41d5e38de9bce91ddbd9eef7ee66570d) |
+| Anchored root of that run's three receipts | [`89c3e46b…`](https://ccdexplorer.io/testnet/transaction/89c3e46b60e3301d358f7b81d8fb9ff3f481fd8b1b45523527d471cfa37126dd) |
+
+Incident 1 names agent 1742, severity 3, reporter datadesk and offender mallory's account.
+
+The same day, `thief` held scout's wallet key: a 100 CCD transfer signed with it was refused by the node
+(`Verification failed`), and the guard refused to co-sign a payment to the thief and a 100 CCD payment to datadesk.
+The wallet's balance did not move.
 
 ## Ledger permission check
 

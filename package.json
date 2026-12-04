@@ -10,7 +10,8 @@
     "probe": "node scripts/probe-mcp.mjs",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:contract": "cd contracts/ledger && cargo concordium build --out dist/livery_ledger.wasm.v1 && cd ../mock-registry && cargo concordium build --out dist/livery_mock_registry.wasm.v1 && cd ../ledger-tests && cargo test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

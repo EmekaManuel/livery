@@ -1,7 +1,7 @@
 # The leash and the judge: testnet tests
 
-Both ideas were tried on testnet on 4 Dec 2026, on a separate wallet and a separate Ledger instance.
-Neither is wired into the gate or the client yet.
+Both ideas were first tried on testnet on 4 Dec 2026 on a separate wallet, and the same day wired into the gate, the
+client and a guard service. The runs with scout's own wallet are in [testnet.md](testnet.md).
 
 ## The leash: a wallet one key cannot spend from
 
@@ -43,6 +43,14 @@ agent it is, and records an incident naming the signer's account.
 Incident 0 on that instance names mallory's account `2xHBMR…7mK3` as offender, and its evidence hash equals the
 SHA-256 of the signed message.
 
-Limits: ed25519 keys only so far; a proof must be filed within 10 minutes of signing; nothing can be proven about
-an agent already revoked. The signed message must include the badge (`livery-handshake/v2`), which the gate and
-client do not send yet.
+## Limits
+
+- Proofs: ed25519 keys only; a proof must be filed within 10 minutes of signing; nothing can be proven about an agent
+  already revoked. A seller pays a fee for each one, so the gate files at most one per key and agent each hour, and 20
+  in all.
+- A thief with the agent's wallet key can still have the guard pay listed payees, up to the daily cap. The thief
+  gains nothing from it, but the money is spent.
+- The guard must be running for the agent to pay, and it must run apart from the agent. The demo keeps all the keys in
+  one folder on one machine, which shows the behaviour, not the separation.
+- The registry's `build_set_agent_wallet` takes a single signature, so a wallet has to be registered to its agent
+  before it is leashed. Registering it again after a revocation needs a fresh wallet or a lowered threshold.

@@ -1,0 +1,3 @@
+# The contract testing library needs a newer compiler than the contracts are built with.
+[toolchain]
+channel = "1.93.0"
