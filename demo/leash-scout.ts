@@ -27,7 +27,7 @@ const scout = await registry.call<{ token_id_u64: number } | null>("agent_by_ext
 });
 if (!scout) throw new Error("scout is not registered; run setup-scout first");
 const { agent_wallet } = await registry.call<{ agent_wallet: string | null }>("get_agent_wallet", { token_id: scout.token_id_u64 });
-// The registry accepts a wallet's consent as one signature, so this has to happen while one key is enough.
+// The guard pays from the registered wallet only, so register it first.
 if (agent_wallet !== agent.account) throw new Error("register this wallet as scout's first: run setup-scout");
 
 async function onChain() {

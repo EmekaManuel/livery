@@ -25,7 +25,7 @@ holds the key that could raise its own limits), **datadesk** sells, anchors rece
 3. `pnpm --filter @livery/demo setup-scout` simulates the next step; add `--submit` to send it.
 4. When it asks, host `demo/out/agent-card.json` at a public URL, set `AGENT_CARD_URL`, and re-run.
 5. `pnpm --filter @livery/demo leash-scout`, then with `--submit`: scout's wallet now needs two of three keys (agent,
-   guard, owner). Run it after setup is complete, because the registry only accepts a wallet's consent as one signature.
+   guard, owner). Run it after setup is complete.
 
 Keys are created in `demo/.keys/` and are never committed.
 

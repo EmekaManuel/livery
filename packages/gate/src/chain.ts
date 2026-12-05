@@ -5,9 +5,11 @@ import {
   Transaction,
   type AccountSigner,
   ContractAddress,
+  DataBlob,
   Energy,
   Parameter,
   ReceiveName,
+  type SequenceNumber,
   type TransactionHash,
 } from "@concordium/web-sdk";
 import { ConcordiumGRPCNodeClient, credentials } from "@concordium/web-sdk/nodejs";
@@ -78,21 +80,35 @@ async function finalized(node: ConcordiumGRPCNodeClient, hash: TransactionHash.T
 
 type Party = { account: string; signer: AccountSigner };
 
-/** Like `sendUpdate`, with the fee paid by a sponsor, so the sender needs no CCD. */
-export async function sendSponsoredUpdate(node: ConcordiumGRPCNodeClient, from: Party, sponsor: Party, call: ContractCall) {
-  const hash = await inTurn(from.account, async () => {
+/** Signs with the sender and the sponsor and submits, one transaction per sender at a time. */
+function sponsored(
+  node: ConcordiumGRPCNodeClient,
+  from: Party,
+  sponsor: Party,
+  build: (metadata: { sender: AccountAddress.Type; nonce: SequenceNumber.Type }, sponsor: AccountAddress.Type) => Transaction.Signable,
+) {
+  return inTurn(from.account, async () => {
     const sender = AccountAddress.fromBase58(from.account);
     const { nonce } = await node.getNextAccountNonce(sender);
-    const signable = Transaction.updateContract(
-      { amount: CcdAmount.zero(), address: call.address, receiveName: call.receiveName, message: call.parameter },
-      call.energy,
-    )
-      .addMetadata({ sender, nonce })
-      .addSponsor(AccountAddress.fromBase58(sponsor.account))
-      .build();
+    const signable = build({ sender, nonce }, AccountAddress.fromBase58(sponsor.account));
     const mine = await Transaction.sign(signable, from.signer);
     const signed = await Transaction.sponsor(mine as Parameters<typeof Transaction.sponsor>[0], sponsor.signer);
     return node.sendTransaction(Transaction.finalize(signed as Parameters<typeof Transaction.finalize>[0]));
   });
+}
+
+/** Like `sendUpdate`, with the fee paid by a sponsor, so the sender needs no CCD. */
+export async function sendSponsoredUpdate(node: ConcordiumGRPCNodeClient, from: Party, sponsor: Party, call: ContractCall) {
+  const update = { amount: CcdAmount.zero(), address: call.address, receiveName: call.receiveName, message: call.parameter };
+  const hash = await sponsored(node, from, sponsor, (metadata, payer) =>
+    Transaction.updateContract(update, call.energy).addMetadata(metadata).addSponsor(payer).build(),
+  );
   return finalized(node, hash, String(call.receiveName));
+}
+
+/** Records bytes on chain under the sender's signature, with the fee paid by a sponsor. */
+export async function sendSponsoredData(node: ConcordiumGRPCNodeClient, from: Party, sponsor: Party, data: Uint8Array) {
+  const blob = { data: new DataBlob(Uint8Array.from(data).buffer) };
+  const hash = await sponsored(node, from, sponsor, (metadata, payer) => Transaction.registerData(blob).addMetadata(metadata).addSponsor(payer).build());
+  return finalized(node, hash, "the note");
 }

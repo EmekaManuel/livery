@@ -1,3 +1,5 @@
+import type { Registry } from "./mcp.ts";
+
 /** Metadata key under which the owner's spending limits are stored in CIS-8004. */
 export const MANDATE_KEY = "livery.mandate";
 
@@ -50,4 +52,15 @@ export function encodeMandate(mandate: Mandate): string {
 export function decodeMandate(valueHex: string): Mandate {
   const text = Buffer.from(valueHex, "hex").toString("utf8");
   return parseMandate(JSON.parse(Buffer.from(text, "base64url").toString("utf8")));
+}
+
+/** The agent's current mandate, or null if the owner has not set a readable one. */
+export async function readMandate(registry: Registry, tokenId: number): Promise<Mandate | null> {
+  const stored = await registry.call<{ value_hex: string } | null>("get_metadata", { token_id: tokenId, key: MANDATE_KEY });
+  if (!stored) return null;
+  try {
+    return decodeMandate(stored.value_hex);
+  } catch {
+    return null;
+  }
 }

@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./protocol": "./src/protocol.ts",
-    "./wire": "./src/wire.ts"
+    "./wire": "./src/wire.ts",
+    "./console": "./src/console.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit"

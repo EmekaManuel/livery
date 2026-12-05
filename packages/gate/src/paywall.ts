@@ -6,7 +6,7 @@ import { x402ResourceServer, type FacilitatorClient } from "@x402/core/server";
 import { paymentMiddleware } from "@x402/express";
 import type { Request, RequestHandler, Response } from "express";
 import { toMicroCcd } from "./amount.ts";
-import { decodeMandate, MANDATE_KEY, type Mandate } from "./mandate.ts";
+import { readMandate } from "./mandate.ts";
 import { createRegistry, type Registry } from "./mcp.ts";
 import { createNonceStore, type NonceStore } from "./nonces.ts";
 import { checkMandate } from "./policy.ts";
@@ -210,16 +210,6 @@ function readSettlement(res: Response) {
   if (typeof header !== "string") return null;
   try {
     return decodePaymentResponseHeader(header);
-  } catch {
-    return null;
-  }
-}
-
-export async function readMandate(registry: Registry, tokenId: number): Promise<Mandate | null> {
-  const stored = await registry.call<{ value_hex: string } | null>("get_metadata", { token_id: tokenId, key: MANDATE_KEY });
-  if (!stored) return null;
-  try {
-    return decodeMandate(stored.value_hex);
   } catch {
     return null;
   }

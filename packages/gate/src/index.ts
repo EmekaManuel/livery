@@ -10,6 +10,7 @@ export * from "./mcp.ts";
 export * from "./merkle.ts";
 export * from "./middleware.ts";
 export * from "./nonces.ts";
+export * from "./owner.ts";
 export * from "./paywall.ts";
 export * from "./policy.ts";
 export * from "./proofs.ts";

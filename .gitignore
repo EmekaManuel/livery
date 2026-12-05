@@ -12,3 +12,4 @@ target/
 demo/out/
 *.export
 .tools/
+next-env.d.ts

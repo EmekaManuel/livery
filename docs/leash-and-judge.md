@@ -52,5 +52,6 @@ SHA-256 of the signed message.
   gains nothing from it, but the money is spent.
 - The guard must be running for the agent to pay, and it must run apart from the agent. The demo keeps all the keys in
   one folder on one machine, which shows the behaviour, not the separation.
-- The registry's `build_set_agent_wallet` takes a single signature, so a wallet has to be registered to its agent
-  before it is leashed. Registering it again after a revocation needs a fresh wallet or a lowered threshold.
+- Registering a leashed wallet to an agent (needed again after a revocation) takes two signatures. The registry's
+  `build_set_agent_wallet` accepts them as a serialized signature map; a dry run on 5 Dec showed the node rejecting
+  the agent's signature alone (`-7212`) and accepting agent and guard together.

@@ -8,7 +8,9 @@ import { createRegistry, decodeMandate, encodeMandate, MANDATE_KEY, type Mandate
 import { buildBinding } from "./src/bind.ts";
 import { describeReason, explorer, simulate, submit, testnetNode, type BuiltCall } from "./src/chain.ts";
 import { loadOrCreateAgentKey } from "./src/keys.ts";
-import { loadWallet } from "./src/wallet.ts";
+import { GUARD_FILE, leashedConsent, SCOUT_WALLET, type GuardFile } from "./src/leash.ts";
+import { readJson, writeSecretJson } from "./src/state.ts";
+import { loadWallet, loadWalletKey } from "./src/wallet.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env"));
@@ -104,6 +106,12 @@ if (!agent) {
   agent = await eventually(lookup);
 }
 console.log(`  token_id ${agent.token_id_u64}, badge ${agent.token_address}`);
+// Registering again after a revocation gives scout a new token, which its guard has to follow.
+const guardFile = readJson<GuardFile>(GUARD_FILE);
+if (guardFile && guardFile.tokenId !== agent.token_id_u64 && submitting) {
+  writeSecretJson(GUARD_FILE, { ...guardFile, tokenId: agent.token_id_u64 });
+  console.log("  guard key file updated; restart the guard");
+}
 
 console.log("3. Publish the Agent Card and pin its hash");
 const cardUrl = process.env.AGENT_CARD_URL;
@@ -168,8 +176,12 @@ if ((await registered()).agent_wallet !== scoutWallet.account) {
   const wanted = { token_id: agent.token_id_u64, new_wallet: scoutWallet.account, deadline_unix_ms: deadline };
   // The wallet signs to say it agrees to act for this agent; the owner submits.
   const canonical = await registry.call<{ bytes_hex: string }>("set_agent_wallet_canonical_bytes", wanted);
-  const signature = await scoutWallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer);
-  const signatureHex = signature[0]?.[0];
+  let signatureHex: string | undefined;
+  if (guardFile) {
+    signatureHex = await leashedConsent(canonical.bytes_hex, loadWalletKey(SCOUT_WALLET()).signKey, guardFile.signKey);
+  } else {
+    signatureHex = (await scoutWallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer))[0]?.[0];
+  }
   if (!signatureHex) throw new Error("the wallet did not sign");
   await apply(await registry.call<BuiltCall>("build_set_agent_wallet", { ...wanted, signature_hex: signatureHex, sender: owner.account }));
   await eventually(async () => ((await registered()).agent_wallet === scoutWallet.account ? true : null));
