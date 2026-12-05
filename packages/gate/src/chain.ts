@@ -17,7 +17,43 @@ import { ConcordiumGRPCNodeClient, credentials } from "@concordium/web-sdk/nodej
 export const NODE_HOST = "grpc.testnet.concordium.com";
 export const NODE_PORT = 20000;
 
-export const testnetNode = () => new ConcordiumGRPCNodeClient(NODE_HOST, NODE_PORT, credentials.createSsl());
+export const testnetNode = () => retryingReads(new ConcordiumGRPCNodeClient(NODE_HOST, NODE_PORT, credentials.createSsl()));
+
+/** Runs a read again if the connection failed underneath it, as happens to one that has sat idle. */
+export async function retrying<T>(read: () => Promise<T>, attempts = 3, pauseMs = 300): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await read();
+    } catch (error) {
+      if (attempt >= attempts || (error as { code?: unknown }).code !== "UNAVAILABLE") throw error;
+      await new Promise((done) => setTimeout(done, pauseMs * attempt));
+    }
+  }
+}
+
+/** Calls that only look, and so are safe to repeat. Submitting is never one of them. */
+const READ = /^(get|invoke|waitFor)/;
+
+function retryingReads(node: ConcordiumGRPCNodeClient): ConcordiumGRPCNodeClient {
+  return new Proxy(node, {
+    get(target, name) {
+      const value = Reflect.get(target, name) as unknown;
+      if (typeof value !== "function") return value;
+      if (typeof name !== "string" || !READ.test(name)) return value.bind(target) as unknown;
+      return (...args: unknown[]) => {
+        const first = Reflect.apply(value, target, args) as unknown;
+        // Streams are returned as they are; only a single answer can be asked for again.
+        if (!(first instanceof Promise)) return first;
+        let pending: Promise<unknown> | null = first;
+        return retrying(() => {
+          const call = pending ?? (Reflect.apply(value, target, args) as Promise<unknown>);
+          pending = null;
+          return call;
+        });
+      };
+    },
+  });
+}
 
 export interface ContractCall {
   address: ContractAddress.Type;

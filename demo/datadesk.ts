@@ -61,7 +61,7 @@ function main() {
   const incidents = ledgerIncidents(seller, {
     receipts,
     path: resolve(data, "incidents.sqlite"),
-    onFiled: (i) => console.log(`filed a ${i.source} incident against agent ${i.agent}: ${i.reason}\n    ${explorer.transaction(i.tx)}`),
+    onFiled: (i) => console.log(`incident filed (${i.source === "auto" ? "automatically" : "by hand"}) against agent ${i.agent}: ${i.reason}\n    ${explorer.transaction(i.tx)}`),
   });
   const facilitator = process.env.FACILITATOR_URL
     ? new HTTPFacilitatorClient({ url: process.env.FACILITATOR_URL })

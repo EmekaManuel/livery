@@ -1,5 +1,5 @@
 import { AccountAddress, CcdAmount, SequenceNumber, Transaction, TransactionExpiry } from "@concordium/web-sdk";
-import { ConcordiumGRPCNodeClient, credentials } from "@concordium/web-sdk/nodejs";
+import { testnetNode } from "@livery/gate/chain";
 import { LEASH_KEYS, LEASH_THRESHOLD, signatureFor, toWire, withSignatures } from "@livery/gate/wire";
 import { PaymentRefused, payWith, type Payer } from "./payer.ts";
 
@@ -33,11 +33,11 @@ export interface LeashedPayerOptions {
 export function leashedPayer(options: LeashedPayerOptions): Payer {
   const clock = options.now ?? (() => Math.floor(Date.now() / 1000));
   const sender = AccountAddress.fromBase58(options.wallet.account);
-  let node: ConcordiumGRPCNodeClient | undefined;
+  let node: ReturnType<typeof testnetNode> | undefined;
   const nextNonce =
     options.nextNonce ??
     (async (account) => {
-      node ??= new ConcordiumGRPCNodeClient("grpc.testnet.concordium.com", 20000, credentials.createSsl());
+      node ??= testnetNode();
       return (await node.getNextAccountNonce(account)).nonce;
     });
 

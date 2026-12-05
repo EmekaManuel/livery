@@ -3,9 +3,8 @@
 Every agent answers to someone. A gate for x402 APIs that checks a calling agent holds the key behind its
 Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it. See [BUILD.md](BUILD.md).
 
-Status: handshake, mandate limits, payment in test CCD, anchored receipts, the two-key wallet and on-chain
-impersonation proofs work against testnet. The owner console and recall from it are not built yet. See
-[docs/testnet.md](docs/testnet.md). Registry findings: [docs/mcp-notes.md](docs/mcp-notes.md).
+Status: handshake, mandate limits, payment in test CCD, anchored receipts, the two-key wallet, on-chain
+impersonation proofs, incidents and the console work against testnet. See [docs/testnet.md](docs/testnet.md). Registry findings: [docs/mcp-notes.md](docs/mcp-notes.md).
 
 ```sh
 pnpm install
@@ -43,6 +42,25 @@ pnpm --filter @livery/demo verify-receipt 1         # checks a receipt against t
 ```
 
 mallory needs its own account once: `create-account mallory`, then `setup-mallory --submit`.
+
+## The console
+
+```sh
+pnpm --filter @livery/console build && pnpm --filter @livery/console start    # http://127.0.0.1:4023
+```
+
+**My agents** is the owner's view: each agent's badge, wallet and mandate, with pause, revoke, and the incidents on
+the Ledger about it. The owner can dismiss one, mark it remediated, or answer with a public note signed by their
+account. These go out as sponsored transactions, so the owner pays no fee. **Selling** shows the gate's verdicts as
+they happen and files incidents about chosen requests; the gate also files them itself after three failed handshakes
+on one badge in ten minutes, or any mandate breach.
+
+The console signs with the owner's wallet file, so it listens only on this machine and refuses other host names.
+In production the owner would sign in their own Concordium wallet.
+
+Revoking is permanent. To bring scout back, run `setup-scout --submit` again: it registers a new agent with a new
+badge, which needs the new Agent Card hosted, and records the two-key wallet with both signatures. Restart the guard
+afterwards.
 
 ## Selling through the gate
 

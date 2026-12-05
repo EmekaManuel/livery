@@ -66,6 +66,22 @@ The same day, `thief` held scout's wallet key: a 100 CCD transfer signed with it
 (`Verification failed`), and the guard refused to co-sign a payment to the thief and a 100 CCD payment to datadesk.
 The wallet's balance did not move.
 
+## The console, live
+
+5 Dec 2026. Owner actions were clicked in the console; the facilitator paid their fees (28.2 test CCD for the pause)
+and the owner paid nothing.
+
+| | |
+|---|---|
+| Incident filed automatically after scout asked for the 2 CCD report | incident 2 |
+| Owner pauses scout; its next request gets `403 PAUSED` | [`bac88050…`](https://ccdexplorer.io/testnet/transaction/bac88050c7ab84825a30dbe7b6f5d88e9ee51d09c4099d7112c128ad77dd8b05) |
+| Owner resumes scout; the next request pays and is served | [`19b3ee2f…`](https://ccdexplorer.io/testnet/transaction/19b3ee2ffe1811971cd984acb9d62d95f0d2581dbf6f2278354c53653ee11137), [`7b165c16…`](https://ccdexplorer.io/testnet/transaction/7b165c16ad7bdf13a6de8000413fa0747054268e77624f820fb895624143a0de) |
+| Owner's signed note on incident 2 | [`8b65107b…`](https://ccdexplorer.io/testnet/transaction/8b65107b09b705bb6c5140852a7063ef03314a0db5c56c8ddd41c1606f9bf608) |
+| Incident 2 marked remediated | [`37fdf97a…`](https://ccdexplorer.io/testnet/transaction/37fdf97a8079d376cdd14daa5a4b5f348278e8217d9a2d8d80294c2b67686213) |
+| Incident 3 filed by hand from the seller's view, as a test | [`b9b5a917…`](https://ccdexplorer.io/testnet/transaction/b9b5a91771b43a53cda0def9aebd889581b0ab75f532df6907cf11dbd30ae161) |
+
+Revocation is covered by an automated test (the next request gets `403 REVOKED`) and has not been run on scout.
+
 ## Ledger permission check
 
 One incident was filed to test the contract and then closed. It does not describe anything scout did.
