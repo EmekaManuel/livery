@@ -1,7 +1,7 @@
-import express from "express";
+import express, { type Express } from "express";
 import type { Guard } from "./guard.ts";
 
-export function guardApp(guard: Guard, onAnswer?: (code: string, detail: string) => void) {
+export function guardApp(guard: Guard, onAnswer?: (code: string, detail: string) => void): Express {
   const app = express();
   app.post("/cosign", express.json({ limit: "8kb" }), async (req, res) => {
     try {

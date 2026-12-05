@@ -1,10 +1,12 @@
 {
   "name": "@livery/client",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
   },
   "exports": {
     ".": "./src/index.ts"
@@ -16,5 +18,26 @@
     "@x402/core": "~2.33.0",
     "tweetnacl": "^1.0.3",
     "viem": "^2.58.10"
+  },
+  "description": "Buyer side of Livery: a fetch wrapper that signs the gate's challenge and pays over x402. Testnet only.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EmekaManuel/livery.git",
+    "directory": "packages/client"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
   }
 }

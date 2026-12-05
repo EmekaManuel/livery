@@ -25,7 +25,7 @@ export function createNonceStore(path = ":memory:") {
     spend(nonce: string, now: number): boolean {
       return spend.run(nonce, now).changes === 1;
     },
-    close: () => db.close(),
+    close: () => void db.close(),
   };
 }
 

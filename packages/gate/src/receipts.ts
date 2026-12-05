@@ -74,7 +74,7 @@ export function createReceiptStore(path = ":memory:") {
       const leaf = receiptLeaf(receipt);
       return { receipt, leaf, proof: merkleProof(leaves, leaves.indexOf(leaf)), batch };
     },
-    close: () => db.close(),
+    close: () => void db.close(),
   };
 }
 

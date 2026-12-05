@@ -21,7 +21,7 @@ export function createSpendStore(path = ":memory:") {
     reserve: (agent: string, amount: bigint, cap: bigint, now: number) => reserve(agent, amount, cap, now),
     /** Gives a reservation back, for a payment that certainly did not happen. */
     release: (id: number) => void remove.run(id),
-    close: () => db.close(),
+    close: () => void db.close(),
   };
 }
 

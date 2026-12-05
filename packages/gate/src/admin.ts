@@ -8,7 +8,7 @@ const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
 
 /** Operator routes. Only direct connections from this machine are answered. */
-export function adminRoutes(options: { receipts: ReceiptStore; anchorer?: Anchorer; incidents?: IncidentDesk }) {
+export function adminRoutes(options: { receipts: ReceiptStore; anchorer?: Anchorer; incidents?: IncidentDesk }): Router {
   const router = Router();
   router.use((req, res, next) => {
     const direct = LOOPBACK.has(req.socket.remoteAddress ?? "") && !req.get("x-forwarded-for") && !req.get("forwarded");

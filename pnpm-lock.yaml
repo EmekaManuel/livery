@@ -133,6 +133,9 @@ importers:
       '@concordium/web-sdk':
         specifier: ^12.1.0
         version: 12.1.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
+      '@types/express':
+        specifier: ^5.0.6
+        version: 5.0.6
       '@x402/concordium':
         specifier: ~2.33.0
         version: 2.33.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
@@ -158,9 +161,6 @@ importers:
       '@types/better-sqlite3':
         specifier: ^9.6.0
         version: 9.6.0
-      '@types/express':
-        specifier: ^5.0.6
-        version: 5.0.6
 
   packages/guard:
     dependencies:
@@ -170,16 +170,15 @@ importers:
       '@livery/gate':
         specifier: workspace:*
         version: link:../gate
+      '@types/express':
+        specifier: ^5.0.6
+        version: 5.0.6
       express:
         specifier: ^5.3.0
         version: 5.3.0
       tweetnacl:
         specifier: ^1.0.3
         version: 1.0.3
-    devDependencies:
-      '@types/express':
-        specifier: ^5.0.6
-        version: 5.0.6
 
 packages:
 

@@ -145,7 +145,7 @@ export function createIncidentDesk(options: IncidentDeskOptions) {
     file,
     observe,
     recent: (limit = 100) => recent.all(limit) as IncidentRecord[],
-    close: () => db.close(),
+    close: () => void db.close(),
   };
 }
 
