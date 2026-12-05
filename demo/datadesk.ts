@@ -9,12 +9,13 @@ import {
   createSpendStore,
   localFacilitator,
   type Anchorer,
+  type IncidentDesk,
   type PaywallOptions,
   type VerifiedAgent,
 } from "@livery/gate";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import express from "express";
-import { ledgerAnchorer, ledgerProofs } from "./src/ledger.ts";
+import { ledgerAnchorer, ledgerIncidents, ledgerProofs } from "./src/ledger.ts";
 import { explorer } from "./src/chain.ts";
 import { loadWallet } from "./src/wallet.ts";
 
@@ -23,8 +24,15 @@ export const PORT = Number(process.env.DATADESK_PORT ?? 4021);
 export const PRICES = { brief: "0.10", report: "2.00" };
 const NOTICE = "Demo content: nothing here is real market data.";
 
-export function createDatadesk(options: Omit<PaywallOptions, "audience"> & { anchorer?: Anchorer }) {
-  const gate = createPaywall({ audience: AUDIENCE, ...options });
+export function createDatadesk(options: Omit<PaywallOptions, "audience"> & { anchorer?: Anchorer; incidents?: IncidentDesk }) {
+  const gate = createPaywall({
+    audience: AUDIENCE,
+    ...options,
+    onReceipt: (receipt) => {
+      options.onReceipt?.(receipt);
+      void options.incidents?.observe(receipt);
+    },
+  });
   const served = (res: express.Response) => (res.locals.livery as VerifiedAgent).badge;
   const app = express();
   app.get("/v1/market-brief", gate.paid({ price: PRICES.brief, description: "Market brief" }), (_req, res) => {
@@ -33,7 +41,7 @@ export function createDatadesk(options: Omit<PaywallOptions, "audience"> & { anc
   app.get("/v1/full-report", gate.paid({ price: PRICES.report, description: "Full report" }), (_req, res) => {
     res.json({ report: NOTICE, servedTo: served(res) });
   });
-  app.use("/admin", adminRoutes({ receipts: gate.receipts, anchorer: options.anchorer }));
+  app.use("/admin", adminRoutes({ receipts: gate.receipts, anchorer: options.anchorer, incidents: options.incidents }));
   return app;
 }
 
@@ -50,6 +58,11 @@ function main() {
   const proofs = ledgerProofs(seller, (evidence, tx) => {
     console.log(`proved impersonation by ${evidence.offender}\n    ${explorer.transaction(tx)}`);
   });
+  const incidents = ledgerIncidents(seller, {
+    receipts,
+    path: resolve(data, "incidents.sqlite"),
+    onFiled: (i) => console.log(`filed a ${i.source} incident against agent ${i.agent}: ${i.reason}\n    ${explorer.transaction(i.tx)}`),
+  });
   const facilitator = process.env.FACILITATOR_URL
     ? new HTTPFacilitatorClient({ url: process.env.FACILITATOR_URL })
     : localFacilitator(wallet("FACILITATOR_WALLET_EXPORT", "facilitator"));
@@ -60,6 +73,7 @@ function main() {
     receipts,
     spending: createSpendStore(resolve(data, "spending.sqlite")),
     anchorer,
+    incidents,
     onImpersonation: proofs?.report,
     onReceipt: (r) => {
       console.log(`#${r.id} ${r.verdict.padEnd(16)} ${r.route}  badge ${r.badge}`);

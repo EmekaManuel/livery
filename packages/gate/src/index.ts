@@ -3,6 +3,7 @@ export * from "./amount.ts";
 export * from "./anchor.ts";
 export * from "./chain.ts";
 export * from "./facilitator.ts";
+export * from "./incidents.ts";
 export * from "./ledger.ts";
 export * from "./mandate.ts";
 export * from "./mcp.ts";

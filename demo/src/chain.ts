@@ -1,29 +1,9 @@
-import { AccountAddress, ContractAddress, Energy, Parameter, ReceiveName, type AccountSigner } from "@concordium/web-sdk";
+import { AccountAddress, type AccountSigner } from "@concordium/web-sdk";
 import type { ConcordiumGRPCNodeClient } from "@concordium/web-sdk/nodejs";
-import { NODE_HOST, sendUpdate, testnetNode } from "@livery/gate";
+import { NODE_HOST, sendUpdate, testnetNode, toContractCall, type BuiltCall } from "@livery/gate";
 
-export { NODE_HOST, testnetNode };
+export { NODE_HOST, testnetNode, toContractCall, type BuiltCall };
 export const EXPLORER = "https://ccdexplorer.io/testnet";
-
-/** Unsigned contract call as returned by the registry's `build_*` tools. */
-export interface BuiltCall {
-  network: string;
-  contract_address: { index: number; subindex: number };
-  receive_name: string;
-  parameter_hex: string;
-  suggested_energy: number;
-  sender: string;
-}
-
-export function toContractCall(built: BuiltCall) {
-  if (built.network !== "testnet") throw new Error(`refusing a ${built.network} payload`);
-  return {
-    address: ContractAddress.create(built.contract_address.index, built.contract_address.subindex),
-    receiveName: ReceiveName.fromString(built.receive_name),
-    parameter: Parameter.fromHexString(built.parameter_hex),
-    energy: Energy.create(built.suggested_energy),
-  };
-}
 
 /** Runs a call on the node without signing or submitting it. */
 export function simulate(node: ConcordiumGRPCNodeClient, built: BuiltCall, invoker = built.sender) {
