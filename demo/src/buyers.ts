@@ -3,6 +3,7 @@ import { ed25519Signer, httpGuard, leashedPayer, liveryFetch, type Payer } from 
 import { createRegistry } from "@livery/gate";
 import { loadOrCreateAgentKey, SOLANA_DEVNET } from "./keys.ts";
 import { GUARD_URL, SCOUT_WALLET } from "./leash.ts";
+import { readJson, writeSecretJson } from "./state.ts";
 import { loadWalletKey } from "./wallet.ts";
 
 const keyFile = (file: string) => resolve(import.meta.dirname, "..", ".keys", file);
@@ -15,14 +16,20 @@ export function scoutPayer(): Payer {
   return leashedPayer({ wallet: { account, agentKey: signKey }, guard: httpGuard(GUARD_URL) });
 }
 
-/** scout's badge, looked up from the registry by its key. */
+/** scout's badge. It is remembered, because a revoked agent still holds its badge but can no longer be found by key. */
 export async function scoutBadge(): Promise<string> {
   const key = demoKey("scout").externalKey;
   const agent = await createRegistry().call<{ token_address: string } | null>("agent_by_external_reference", {
     external_reference: { contract_address: { index: 12801, subindex: 0 }, kind: "Cis8", key },
   });
-  if (!agent) throw new Error("scout is not registered; run setup-scout first");
-  return agent.token_address;
+  const remembered = keyFile("scout-badge.json");
+  if (agent) {
+    writeSecretJson(remembered, { badge: agent.token_address });
+    return agent.token_address;
+  }
+  const last = readJson<{ badge: string }>(remembered);
+  if (!last) throw new Error("scout is not registered; run setup-scout first");
+  return last.badge;
 }
 
 /** A buyer that signs with `name`'s key while presenting `badge`. */

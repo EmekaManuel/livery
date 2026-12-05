@@ -59,8 +59,8 @@ The console signs with the owner's wallet file, so it listens only on this machi
 In production the owner would sign in their own Concordium wallet.
 
 Revoking is permanent. To bring scout back, run `setup-scout --submit` again: it registers a new agent with a new
-badge, which needs the new Agent Card hosted, and records the two-key wallet with both signatures. Restart the guard
-afterwards.
+badge and stops until the new Agent Card is hosted (a gist takes a few minutes to serve it). Run it again to pin the
+card, set the mandate and record the two-key wallet with both signatures. Then restart the guard.
 
 ## Selling through the gate
 

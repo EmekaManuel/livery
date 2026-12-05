@@ -64,12 +64,11 @@ export function fakeRegistry() {
       agents.push(agent);
       return agent;
     },
-    /** Revoking clears the external reference and the wallet, as the contract does. */
+    /** Revoking clears the external reference. On testnet the wallet stayed on the revoked token. */
     revoke(agent: FakeAgent) {
       agent.active = false;
       agent.key = null;
       agent.cardMatches = null;
-      agent.wallet = null;
     },
   };
 }

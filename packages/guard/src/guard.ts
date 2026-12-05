@@ -121,7 +121,7 @@ export function createGuard(options: GuardOptions) {
       readMandate(options.registry, wallet.tokenId),
     ]);
     if (!status.active) return refuse("REVOKED", "the agent has been revoked");
-    // Revoking and re-registering clear the wallet, so check it is still this agent's.
+    // The owner can register a different wallet at any time, so check it is still this agent's.
     if (registered.agent_wallet !== transfer.sender) return refuse("PAYER_MISMATCH", "this is no longer the agent's registered wallet");
     const refusal = checkTransfer(mandate, { amount: transfer.amount, payTo: transfer.payTo, now });
     if (refusal) return refuse(refusal.code, refusal.detail);

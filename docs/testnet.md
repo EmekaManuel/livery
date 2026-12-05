@@ -80,7 +80,23 @@ and the owner paid nothing.
 | Incident 2 marked remediated | [`37fdf97a…`](https://ccdexplorer.io/testnet/transaction/37fdf97a8079d376cdd14daa5a4b5f348278e8217d9a2d8d80294c2b67686213) |
 | Incident 3 filed by hand from the seller's view, as a test | [`b9b5a917…`](https://ccdexplorer.io/testnet/transaction/b9b5a91771b43a53cda0def9aebd889581b0ab75f532df6907cf11dbd30ae161) |
 
-Revocation is covered by an automated test (the next request gets `403 REVOKED`) and has not been run on scout.
+## Revoke and restore, live
+
+5 Dec 2026. scout was revoked from the console and registered again. **scout is now agent `1771`, badge
+`JyP9YKdrEUh21X9FKbKgP`.** Records above that name `1742` / `JyP9XmttDjE6wuFaoSvNd` belong to the retired badge.
+
+| | |
+|---|---|
+| Last paid call on the old badge | [`523ffe5f…`](https://ccdexplorer.io/testnet/transaction/523ffe5f78a4bae60edb4b9c8b7824c49b2e810554e5a6566ddbfee010467908) |
+| Owner revokes agent 1742; scout's next request gets `403 REVOKED` and its guard refuses to sign | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
+| Registered again as agent 1771 | [`8d4fca03…`](https://ccdexplorer.io/testnet/transaction/8d4fca039b17189ebfaeb7fb5806617839f97ac5a4ca19be42ad187e5bafc8ca) |
+| New Agent Card pinned (same gist, new badge) | [`96e99658…`](https://ccdexplorer.io/testnet/transaction/96e9965876cb694a007b6921f6c7575cb6da2b4ff2aac1429afee8345955d3fc) |
+| Mandate set | [`5a30853f…`](https://ccdexplorer.io/testnet/transaction/5a30853f95d2fb6e39a4ddf30fe563d10f83c9192280ef9251a6b9cd6a555ad5) |
+| The same two-key wallet registered with the agent's and guard's signatures | [`301bf867…`](https://ccdexplorer.io/testnet/transaction/301bf867ccddadc91a42ba1819e98a3beca0c79fac2be61519fe27c7b61cd342) |
+| First paid call on the new badge | [`3f070497…`](https://ccdexplorer.io/testnet/transaction/3f07049703aa1d685e7e3cb505c3f51e2c98569050781dcf9f408b7c0c39df0c) |
+| mallory tries the new badge; proven automatically | [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) |
+
+The old badge, presented again after the restore, still gets `403 REVOKED`.
 
 ## Ledger permission check
 

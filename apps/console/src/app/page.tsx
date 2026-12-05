@@ -57,7 +57,7 @@ function Agent({ agent, balance }: { agent: OwnerAgent; balance?: string }) {
       <p className="muted">
         {agent.wallet ? (
           <>
-            Pays from <Account address={agent.wallet} />, holding {balance ?? "?"} test CCD
+            {active ? "Pays from" : "Wallet still on record:"} <Account address={agent.wallet} />, holding {balance ?? "?"} test CCD
           </>
         ) : (
           "No wallet registered"
