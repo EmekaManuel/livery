@@ -52,9 +52,10 @@ function step(script: string, ...args: string[]) {
   });
 }
 
-async function createAccount(name: string) {
-  const { stdout } = await run(process.execPath, ["--import", "tsx", "create-account.ts", name], { cwd: import.meta.dirname, timeout: 480_000 });
-  console.log(stdout.split("\n").filter((l) => /account |balance |keeping /.test(l)).join("\n"));
+async function createAccount(name: string, ...flags: string[]) {
+  const command = ["--import", "tsx", "create-account.ts", name, ...flags];
+  const { stdout } = await run(process.execPath, command, { cwd: import.meta.dirname, timeout: 480_000 });
+  return stdout.split("\n").filter((l) => /account |balance |keeping /.test(l)).join("\n");
 }
 
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
@@ -88,18 +89,23 @@ async function cardUrl(): Promise<string> {
   return url;
 }
 
+type Gist = { files: Record<string, { content: string } | undefined> };
+
 /** Gets the card file to the URL, and waits until the URL really serves it. */
 async function publish(url: string) {
   const wanted = hash(readFileSync(CARD));
-  if ((await served(url)) === wanted) return;
   const gist = GIST.exec(url);
   if (gist && (await hasGh())) {
-    await agree(`Publish demo/out/agent-card.json to ${url}?`);
-    await run("gh", ["gist", "edit", gist[1]!, "--filename", gist[2]!, CARD]);
-  } else if (yes) {
-    console.log(`upload ${CARD} byte for byte to ${url}`);
+    // Asking a gist's URL before updating it would leave the old file cached there for five minutes, so ask GitHub.
+    const current = await run("gh", ["api", `gists/${gist[1]}`]).then((r) => (JSON.parse(r.stdout) as Gist).files[gist[2]!]?.content, () => undefined);
+    if (current === undefined || hash(Buffer.from(current)) !== wanted) {
+      await agree(`Publish demo/out/agent-card.json to ${url}?`);
+      await run("gh", ["gist", "edit", gist[1]!, "--filename", gist[2]!, CARD]);
+    }
   } else {
-    await ask(`Upload ${CARD} byte for byte to ${url}, then press Enter.`);
+    if ((await served(url)) === wanted) return;
+    if (yes) console.log(`upload ${CARD} byte for byte to ${url}`);
+    else await ask(`Upload ${CARD} byte for byte to ${url}, then press Enter.`);
   }
   console.log("waiting for the URL to serve the new card (a gist can take five minutes)...");
   for (let waited = 0; waited < 600; waited += 10) {
@@ -119,7 +125,11 @@ await agree("Continue?");
 heading("Testnet accounts: owner, scout-wallet, datadesk, facilitator, mallory");
 // An owner wallet of your own, named in .env, is used instead of a new one.
 const given = setting("OWNER_WALLET_EXPORT");
-await Promise.all(ACCOUNTS.filter((name) => name !== "owner" || !given || given === "demo/.keys/owner.export").map(createAccount));
+const names = ACCOUNTS.filter((name) => name !== "owner" || !given || given === "demo/.keys/owner.export");
+// Identities take minutes, so accounts are created together. Funding goes one at a time: asked for all five at
+// once, the faucet left two unfunded.
+await Promise.all(names.map((name) => createAccount(name, "--no-drop")));
+for (const name of names) console.log(await createAccount(name));
 if (!setting("OWNER_WALLET_EXPORT")) set("OWNER_WALLET_EXPORT", "demo/.keys/owner.export");
 
 heading("mallory: a real user with a key of its own");

@@ -220,13 +220,21 @@ if (!state.address) {
 const address = AccountAddress.fromBase58(state.address);
 const balance = async () => Number((await node.getAccountInfo(address)).accountAmount.microCcdAmount) / 1e6;
 let ccd = await balance();
-if (ccd === 0) {
+// --no-drop only creates the account, for a caller that asks the faucet one account at a time.
+if (ccd === 0 && !process.argv.includes("--no-drop")) {
   console.log("requesting test CCD (one drop per account)...");
-  const drop = await fetch(`${FAUCET}/${state.address}`, { method: "PUT", signal: AbortSignal.timeout(60_000) });
-  if (!drop.ok) throw new Error(`faucet: HTTP ${drop.status} ${(await drop.text()).slice(0, 300)}`);
-  for (let attempt = 0; attempt < 30 && ccd === 0; attempt++) {
-    await new Promise((done) => setTimeout(done, 3000));
-    ccd = await balance();
+  let problem = "";
+  for (let attempt = 0; attempt < 3 && ccd === 0; attempt++) {
+    const drop = await fetch(`${FAUCET}/${state.address}`, { method: "PUT", signal: AbortSignal.timeout(60_000) });
+    problem = drop.ok ? "it accepted the request but nothing arrived" : `HTTP ${drop.status} ${(await drop.text()).slice(0, 200)}`;
+    for (let waited = 0; waited < 20 && ccd === 0; waited++) {
+      await new Promise((done) => setTimeout(done, 3000));
+      ccd = await balance();
+    }
+  }
+  if (ccd === 0) {
+    console.error(`the faucet did not fund ${name} (${state.address}): ${problem}\nRun this again later, or send that account test CCD from another testnet wallet.`);
+    process.exit(1);
   }
 }
 console.log(`${name} account  ${state.address}`);
