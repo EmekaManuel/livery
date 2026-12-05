@@ -1,6 +1,7 @@
 // Flow 1, owner setup for the demo agent "scout". Safe to re-run: finished steps are skipped.
 //   pnpm --filter @livery/demo setup-scout            dry run (simulates the next step)
 //   pnpm --filter @livery/demo setup-scout --submit   signs with the owner wallet and submits
+//   add --card to stop once the Agent Card file is written, before anything fetches its URL
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -131,6 +132,11 @@ const card = await registry.call<{ agent_card_json: string; metadata_hash_hex: s
 const cardFile = resolve(ROOT, "demo/out/agent-card.json");
 mkdirSync(resolve(cardFile, ".."), { recursive: true });
 writeFileSync(cardFile, card.agent_card_json);
+// Hosts cache what they are first asked for, so the quickstart uploads the card before anyone reads the URL.
+if (process.argv.includes("--card")) {
+  console.log(`  card written to ${cardFile}`);
+  process.exit(0);
+}
 
 const served = await fetch(cardUrl, { signal: AbortSignal.timeout(20_000) });
 const servedHash = served.ok ? createHash("sha256").update(Buffer.from(await served.arrayBuffer())).digest("hex") : null;

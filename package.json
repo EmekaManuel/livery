@@ -8,6 +8,8 @@
   },
   "scripts": {
     "probe": "node scripts/probe-mcp.mjs",
+    "quickstart": "tsx demo/quickstart.ts",
+    "demo": "bash demo/run-demo.sh",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",

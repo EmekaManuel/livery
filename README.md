@@ -4,31 +4,66 @@ Every agent answers to someone. A gate for x402 APIs that checks a calling agent
 Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it. See [BUILD.md](BUILD.md).
 
 Status: handshake, mandate limits, payment in test CCD, anchored receipts, the two-key wallet, on-chain
-impersonation proofs, incidents and the console work against testnet. See [docs/testnet.md](docs/testnet.md). Registry findings: [docs/mcp-notes.md](docs/mcp-notes.md).
+impersonation proofs, incidents and the console work against testnet ([records](docs/testnet.md),
+[registry findings](docs/mcp-notes.md), [path to mainnet](docs/PRODUCTION.md)).
+
+## Quickstart
+
+Under ten minutes, on Concordium testnet. You need [Node](https://nodejs.org) 22 or later and pnpm 10
+(`corepack enable`). No Rust: the demo uses the deployed [Ledger](contracts/ledger/README.md). Your scout's Agent Card
+needs a public URL: the quickstart can make an unlisted gist with the GitHub CLI (`gh auth login`), or you can host the
+file anywhere and paste its address.
 
 ```sh
 pnpm install
-pnpm lint && pnpm typecheck && pnpm test
-pnpm probe       # read-only calls against the Agent Registry MCP, testnet
+pnpm quickstart    # accounts, test CCD, scout's registration, the two-key wallet, the console build
+pnpm demo          # the three-minute demo, one scene per Enter
 ```
 
-## Set up the demo
+`pnpm quickstart` asks before it creates anything. It makes five testnet accounts with fictional identities (owner,
+scout's wallet, datadesk the seller, facilitator the fee sponsor, mallory the impostor), keeps their keys in
+`demo/.keys/` (never committed), and can be run again: finished steps are skipped.
 
-Four testnet accounts, kept apart on purpose: the **owner** sets limits, **scout-wallet** pays (so the agent never
-holds the key that could raise its own limits), **datadesk** sells, anchors receipts and files proofs, and
-**facilitator** sponsors the payment fee.
+## The demo
+
+`pnpm demo` starts the guard, the seller and the owner's console (http://127.0.0.1:4023), then:
+
+| Scene | What happens |
+|---|---|
+| 1 | scout, a buyer agent, pays 0.10 CCD for a market brief |
+| 2 | scout asks for a 2.00 CCD report against a 0.50 cap: refused, and an incident goes on chain |
+| 3 | mallory presents scout's badge with a key of its own: refused, and the Ledger contract verifies the proof |
+| 4 | a thief with scout's wallet key tries to take the money: the chain and the guard refuse |
+| 5 | the owner pauses scout, its next request fails, the owner resumes it |
+| 6 | the seller anchors its receipts and one is checked against the chain |
+| 7 | the owner reads the incidents about their agent |
+| 8 | with `--revoke`: the owner revokes scout for good, and its next request fails |
+
+`pnpm demo --auto` runs without pausing. After `--revoke`, run `pnpm quickstart` to register scout again under a new
+badge.
+
+## Checks
+
+```sh
+pnpm lint && pnpm typecheck && pnpm test
+pnpm test:contract   # the Ledger contract; needs Rust and cargo-concordium
+pnpm probe           # read-only calls against the Agent Registry MCP, testnet
+```
+
+## One step at a time
+
+What the quickstart does, if you would rather do it yourself:
 
 1. `cp .env.example .env`.
-2. `pnpm --filter @livery/demo create-account <name>` for `owner`, `scout-wallet`, `datadesk` and `facilitator`
-   (fictional identity from the test provider, plus faucet CCD). Set `OWNER_WALLET_EXPORT=demo/.keys/owner.export`.
-3. `pnpm --filter @livery/demo setup-scout` simulates the next step; add `--submit` to send it.
-4. When it asks, host `demo/out/agent-card.json` at a public URL, set `AGENT_CARD_URL`, and re-run.
+2. `pnpm --filter @livery/demo create-account <name>` for `owner`, `scout-wallet`, `datadesk`, `facilitator` and
+   `mallory`. Set `OWNER_WALLET_EXPORT=demo/.keys/owner.export`.
+3. `pnpm --filter @livery/demo setup-mallory --submit`.
+4. `pnpm --filter @livery/demo setup-scout` simulates; add `--submit` to send. When it asks, host
+   `demo/out/agent-card.json` at a public URL, set `AGENT_CARD_URL`, and run it again.
 5. `pnpm --filter @livery/demo leash-scout`, then with `--submit`: scout's wallet now needs two of three keys (agent,
-   guard, owner). Run it after setup is complete.
+   guard, owner).
 
-Keys are created in `demo/.keys/` and are never committed.
-
-## Run the demo cast
+And each part of the demo on its own:
 
 ```sh
 pnpm --filter @livery/demo datadesk                 # terminal 1
@@ -38,10 +73,9 @@ pnpm --filter @livery/demo scout report             # 403 MANDATE_EXCEEDED: 2.00
 pnpm --filter @livery/demo mallory                  # 403 BADGE_MISMATCH, then datadesk proves it on chain
 pnpm --filter @livery/demo thief                    # holds scout's stolen wallet key, and gets nothing
 curl -X POST http://127.0.0.1:4021/admin/anchor     # or wait 5 minutes
-pnpm --filter @livery/demo verify-receipt 1         # checks a receipt against the root on chain
+pnpm --filter @livery/demo verify-receipt <number>  # checks a receipt against the root on chain
+pnpm --filter @livery/demo owner incidents          # or: agents, pause, resume, revoke --yes
 ```
-
-mallory needs its own account once: `create-account mallory`, then `setup-mallory --submit`.
 
 ## The console
 
@@ -58,9 +92,10 @@ on one badge in ten minutes, or any mandate breach.
 The console signs with the owner's wallet file, so it listens only on this machine and refuses other host names.
 In production the owner would sign in their own Concordium wallet.
 
-Revoking is permanent. To bring scout back, run `setup-scout --submit` again: it registers a new agent with a new
-badge and stops until the new Agent Card is hosted (a gist takes a few minutes to serve it). Run it again to pin the
-card, set the mandate and record the two-key wallet with both signatures. Then restart the guard.
+Revoking is permanent. To bring scout back, run `pnpm quickstart`: it registers a new agent with a new badge, waits
+for the new Agent Card to be served (a gist takes a few minutes), then pins the card, sets the mandate and records the
+two-key wallet with both signatures. By hand: `setup-scout --submit`, host the card, and run it again. Restart the guard
+afterwards.
 
 ## Selling through the gate
 

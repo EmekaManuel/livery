@@ -4,6 +4,7 @@
 //   pnpm --filter @livery/demo create-account mallory     the impostor's own account
 //   also: scout-wallet (pays), datadesk (is paid, anchors receipts), facilitator (sponsors fees), leash-test
 // Secrets go to demo/.keys/ (gitignored): the 24-word seed and a wallet file for the setup scripts.
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   AccountAddress,
@@ -66,6 +67,12 @@ interface State {
   mnemonic: string;
   codeUri?: string;
   address?: string;
+}
+
+// A wallet file without our seed beside it was put there by someone else: never write over it.
+if (existsSync(WALLET) && !existsSync(STATE)) {
+  console.log(`${name}: keeping the wallet already at ${WALLET}`);
+  process.exit(0);
 }
 
 const node = testnetNode();

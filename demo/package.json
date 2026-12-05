@@ -13,6 +13,8 @@
     "mallory": "tsx mallory.ts",
     "setup-mallory": "tsx setup-mallory.ts",
     "leash-scout": "tsx leash-scout.ts",
+    "quickstart": "tsx quickstart.ts",
+    "owner": "tsx owner.ts",
     "guard": "tsx guard.ts",
     "thief": "tsx thief.ts",
     "deploy-ledger": "tsx deploy-ledger.ts",
