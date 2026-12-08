@@ -1,6 +1,6 @@
 import { AccountAddress, type AccountSigner } from "@concordium/web-sdk";
 import type { ConcordiumGRPCNodeClient } from "@concordium/web-sdk/nodejs";
-import { NODE_HOST, sendUpdate, testnetNode, toContractCall, type BuiltCall } from "@livery/gate";
+import { NODE_HOST, sendUpdate, testnetNode, toContractCall, type BuiltCall } from "@manuelofthenorth/livery-gate";
 
 export { NODE_HOST, testnetNode, toContractCall, type BuiltCall };
 export const EXPLORER = "https://ccdexplorer.io/testnet";

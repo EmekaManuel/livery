@@ -8,8 +8,8 @@ mainnet. This is what it would take.
 | Party | Runs | Holds | If it is lost or stolen |
 |---|---|---|---|
 | Owner | Console, or their own Concordium wallet | Account that owns the agent; third key of the agent's wallet | A thief could raise limits and add payees. Protect it like a treasury key |
-| Agent | The buyer code with `@livery/client` | Its CIS-8 key; first key of its wallet | Cannot spend alone. Revoke, or replace the key with owner and guard |
-| Guard | `@livery/guard` | Second key of the agent's wallet | Cannot spend alone. Replace the key with owner and agent |
+| Agent | The buyer code with `@manuelofthenorth/livery-client` | Its CIS-8 key; first key of its wallet | Cannot spend alone. Revoke, or replace the key with owner and guard |
+| Guard | `@manuelofthenorth/livery-guard` | Second key of the agent's wallet | Cannot spend alone. Replace the key with owner and agent |
 | Seller | The gate in its API | Receiving account; an account that anchors and files | Cannot touch any buyer's money |
 | Sponsor | x402 facilitator | An account that pays fees | Loses its own fee balance |
 

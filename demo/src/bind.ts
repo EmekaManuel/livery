@@ -1,4 +1,4 @@
-import type { Registry } from "@livery/gate";
+import type { Registry } from "@manuelofthenorth/livery-gate";
 import type { BuiltCall } from "./chain.ts";
 import type { AgentKey } from "./keys.ts";
 

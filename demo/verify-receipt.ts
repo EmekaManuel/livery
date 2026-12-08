@@ -3,7 +3,7 @@
 import { resolve } from "node:path";
 import { existsSync } from "node:fs";
 import { isKnown, TransactionHash } from "@concordium/web-sdk";
-import { parseRootAnchored, receiptLeaf, verifyProof, type Batch, type ProofStep, type Receipt } from "@livery/gate";
+import { parseRootAnchored, receiptLeaf, verifyProof, type Batch, type ProofStep, type Receipt } from "@manuelofthenorth/livery-gate";
 import { PORT } from "./datadesk.ts";
 import { explorer, testnetNode } from "./src/chain.ts";
 

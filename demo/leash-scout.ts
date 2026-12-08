@@ -4,8 +4,8 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { AccountAddress, AccountTransactionType, buildAccountSigner, CredentialRegistrationId, signTransaction, TransactionExpiry } from "@concordium/web-sdk";
-import { createRegistry } from "@livery/gate";
-import { LEASH_KEYS, LEASH_THRESHOLD } from "@livery/gate/wire";
+import { createRegistry } from "@manuelofthenorth/livery-gate";
+import { LEASH_KEYS, LEASH_THRESHOLD } from "@manuelofthenorth/livery-gate/wire";
 import { explorer, testnetNode } from "./src/chain.ts";
 import { loadOrCreateAgentKey } from "./src/keys.ts";
 import { GUARD_FILE, keepKey, newKey, RECOVERY_FILE, SCOUT_WALLET, type GuardFile, type WalletKey } from "./src/leash.ts";

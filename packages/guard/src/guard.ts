@@ -9,7 +9,7 @@ import {
   toMicroCcd,
   type Registry,
   type SpendStore,
-} from "@livery/gate";
+} from "@manuelofthenorth/livery-gate";
 
 /** Longest a co-signed payment may stay valid, in seconds. */
 const MAX_LIFETIME = 180;

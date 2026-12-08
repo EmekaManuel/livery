@@ -1,7 +1,7 @@
 // scout: the demo buyer, paying datadesk with its own key, badge and wallet. Needs `pnpm guard` running.
 //   pnpm --filter @livery/demo scout            the 0.10 CCD market brief, inside the mandate
 //   pnpm --filter @livery/demo scout report     the 2.00 CCD report, over the 0.50 per-call cap
-import { PaymentRefused } from "@livery/client";
+import { PaymentRefused } from "@manuelofthenorth/livery-client";
 import { decodePaymentResponseHeader } from "@x402/core/http";
 import { AUDIENCE, PORT } from "./datadesk.ts";
 import { buyer, scoutBadge, scoutPayer } from "./src/buyers.ts";

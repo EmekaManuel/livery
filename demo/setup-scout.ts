@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createRegistry, decodeMandate, encodeMandate, MANDATE_KEY, type Mandate } from "@livery/gate";
+import { createRegistry, decodeMandate, encodeMandate, MANDATE_KEY, type Mandate } from "@manuelofthenorth/livery-gate";
 import { buildBinding } from "./src/bind.ts";
 import { describeReason, explorer, simulate, submit, testnetNode, type BuiltCall } from "./src/chain.ts";
 import { loadOrCreateAgentKey } from "./src/keys.ts";

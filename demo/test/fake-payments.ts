@@ -1,5 +1,5 @@
 // Stand-ins for the x402 facilitator and the paying wallet: same protocol, no chain.
-import type { Payer } from "@livery/client";
+import type { Payer } from "@manuelofthenorth/livery-client";
 import { CONCORDIUM_TESTNET_CAIP2 } from "@x402/concordium";
 import { decodePaymentRequiredHeader, encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";

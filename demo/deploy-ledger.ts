@@ -18,7 +18,7 @@ import {
   type SequenceNumber,
   versionedModuleSourceFromBuffer,
 } from "@concordium/web-sdk";
-import { LEDGER } from "@livery/gate";
+import { LEDGER } from "@manuelofthenorth/livery-gate";
 import { explorer, testnetNode } from "./src/chain.ts";
 import { loadWallet } from "./src/wallet.ts";
 

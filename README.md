@@ -112,7 +112,7 @@ app.get("/v1/market-brief", gate.paid({ price: "0.10" }), handler);
    `X-Agent-Signature` and the x402 payment. `ed25519` keys sign the raw bytes; `secp256k1` keys use Ethereum
    personal-sign.
 
-`liveryFetch` from `@livery/client` does all of this:
+`liveryFetch` from `@manuelofthenorth/livery-client` does all of this:
 
 ```ts
 const pay = leashedPayer({ wallet: { account, agentKey }, guard: httpGuard(guardUrl) }); // or concordiumPayer(wallet)

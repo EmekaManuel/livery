@@ -1,4 +1,4 @@
-import { challengeMessage, formatKeyHeader, HEADERS, type Challenge } from "@livery/gate/protocol";
+import { challengeMessage, formatKeyHeader, HEADERS, type Challenge } from "@manuelofthenorth/livery-gate/protocol";
 import { PaymentRefused, type Payer } from "./payer.ts";
 import type { AgentSigner } from "./signers.ts";
 

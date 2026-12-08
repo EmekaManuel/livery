@@ -1,8 +1,8 @@
 // Recall end to end: the owner acts, and the agent's very next request fails. Only the chain is faked.
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { ed25519Signer, liveryFetch } from "@livery/client";
-import { createOwnerDesk, encodeMandate, OwnerRefused, type Mandate, type Registry } from "@livery/gate";
+import { ed25519Signer, liveryFetch } from "@manuelofthenorth/livery-client";
+import { createOwnerDesk, encodeMandate, OwnerRefused, type Mandate, type Registry } from "@manuelofthenorth/livery-gate";
 import nacl from "tweetnacl";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AUDIENCE, createDatadesk } from "./datadesk.ts";

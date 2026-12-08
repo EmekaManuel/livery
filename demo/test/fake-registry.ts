@@ -1,5 +1,5 @@
 // An in-memory stand-in for the registry tools the gate calls, mirroring behaviour seen on testnet.
-import { encodeMandate, RegistryToolError, type ExternalKey, type Mandate, type Registry } from "@livery/gate";
+import { encodeMandate, RegistryToolError, type ExternalKey, type Mandate, type Registry } from "@manuelofthenorth/livery-gate";
 
 export interface FakeAgent {
   tokenId: number;

@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
-import { ed25519Signer, httpGuard, leashedPayer, liveryFetch, type Payer } from "@livery/client";
-import { createRegistry } from "@livery/gate";
+import { ed25519Signer, httpGuard, leashedPayer, liveryFetch, type Payer } from "@manuelofthenorth/livery-client";
+import { createRegistry } from "@manuelofthenorth/livery-gate";
 import { loadOrCreateAgentKey, SOLANA_DEVNET } from "./keys.ts";
 import { GUARD_URL, SCOUT_WALLET } from "./leash.ts";
 import { readJson, writeSecretJson } from "./state.ts";

@@ -1,4 +1,4 @@
-import type { LedgerIncident, OwnerAgent } from "@livery/gate/console";
+import type { LedgerIncident, OwnerAgent } from "@manuelofthenorth/livery-gate/console";
 import { resolveIncident, revoke, saveMandate, setPaused, signNote } from "../app/agents/actions.ts";
 import { Account, Tag, when, type Tone } from "./parts.tsx";
 import { Submit } from "./submit.tsx";

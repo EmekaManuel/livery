@@ -1,8 +1,8 @@
 // Handshake integration test: a real datadesk server and real client, against an in-memory registry.
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
-import { ed25519Signer, HandshakeRefused, liveryFetch, type AgentSigner } from "@livery/client";
-import { HEADERS, verifySignature, type Impersonation } from "@livery/gate";
+import { ed25519Signer, HandshakeRefused, liveryFetch, type AgentSigner } from "@manuelofthenorth/livery-client";
+import { HEADERS, verifySignature, type Impersonation } from "@manuelofthenorth/livery-gate";
 import nacl from "tweetnacl";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AUDIENCE, createDatadesk } from "./datadesk.ts";

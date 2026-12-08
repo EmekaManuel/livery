@@ -3,8 +3,8 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { AccountAddress } from "@concordium/web-sdk";
-import { createRegistry, createSpendStore } from "@livery/gate";
-import { createGuard, guardApp } from "@livery/guard";
+import { createRegistry, createSpendStore } from "@manuelofthenorth/livery-gate";
+import { createGuard, guardApp } from "@manuelofthenorth/livery-guard";
 import { testnetNode } from "./src/chain.ts";
 import { GUARD_FILE, GUARD_PORT, type GuardFile } from "./src/leash.ts";
 import { readJson } from "./src/state.ts";

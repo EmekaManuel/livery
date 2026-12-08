@@ -1,8 +1,8 @@
 // thief: someone who has stolen scout's wallet key. Needs `pnpm guard` running.
 //   pnpm --filter @livery/demo thief
 import { AccountAddress, CcdAmount, Transaction, TransactionExpiry } from "@concordium/web-sdk";
-import { httpGuard, PaymentRefused } from "@livery/client";
-import { LEASH_KEYS, leashSigner, signatureFor, toWire } from "@livery/gate/wire";
+import { httpGuard, PaymentRefused } from "@manuelofthenorth/livery-client";
+import { LEASH_KEYS, leashSigner, signatureFor, toWire } from "@manuelofthenorth/livery-gate/wire";
 import { explorer, testnetNode } from "./src/chain.ts";
 import { GUARD_URL, SCOUT_WALLET } from "./src/leash.ts";
 import { loadWallet, loadWalletKey } from "./src/wallet.ts";

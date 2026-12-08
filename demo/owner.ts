@@ -12,7 +12,7 @@ import {
   resolveIncidentParameter,
   sendSponsoredData,
   sendSponsoredUpdate,
-} from "@livery/gate";
+} from "@manuelofthenorth/livery-gate";
 import { scoutBadge } from "./src/buyers.ts";
 import { explorer, testnetNode } from "./src/chain.ts";
 import { loadWallet } from "./src/wallet.ts";

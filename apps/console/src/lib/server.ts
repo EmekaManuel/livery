@@ -11,7 +11,7 @@ import {
   sendSponsoredData,
   sendSponsoredUpdate,
   testnetNode,
-} from "@livery/gate/console";
+} from "@manuelofthenorth/livery-gate/console";
 
 const ROOT = resolve(/*turbopackIgnore: true*/ process.cwd(), "../..");
 if (existsSync(resolve(ROOT, ".env"))) process.loadEnvFile(resolve(ROOT, ".env"));

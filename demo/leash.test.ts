@@ -2,10 +2,10 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { AccountAddress, CcdAmount, SequenceNumber, Transaction, TransactionExpiry, type AccountInfo } from "@concordium/web-sdk";
-import { ed25519Signer, httpGuard, leashedPayer, liveryFetch, PaymentRefused } from "@livery/client";
-import type { Mandate } from "@livery/gate";
-import { fromWire, LEASH_KEYS, signatureFor, toWire } from "@livery/gate/wire";
-import { createGuard, guardApp, type Guard } from "@livery/guard";
+import { ed25519Signer, httpGuard, leashedPayer, liveryFetch, PaymentRefused } from "@manuelofthenorth/livery-client";
+import type { Mandate } from "@manuelofthenorth/livery-gate";
+import { fromWire, LEASH_KEYS, signatureFor, toWire } from "@manuelofthenorth/livery-gate/wire";
+import { createGuard, guardApp, type Guard } from "@manuelofthenorth/livery-guard";
 import nacl from "tweetnacl";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AUDIENCE, createDatadesk } from "./datadesk.ts";

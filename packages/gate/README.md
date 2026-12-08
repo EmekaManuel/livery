@@ -1,4 +1,4 @@
-# @livery/gate
+# @manuelofthenorth/livery-gate
 
 Express middleware for x402 APIs. It checks that a calling agent holds the key behind its Concordium badge, keeps it
 inside its owner's on-chain mandate, and records every verdict.

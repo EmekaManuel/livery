@@ -1,4 +1,4 @@
-# @livery/client
+# @manuelofthenorth/livery-client
 
 The buyer's side of [Livery](https://github.com/EmekaManuel/livery): `fetch` that signs the gate's challenge and pays over x402 in test CCD.
 

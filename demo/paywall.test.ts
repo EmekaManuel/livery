@@ -2,8 +2,8 @@
 import { createHash } from "node:crypto";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { ed25519Signer, liveryFetch, type AgentSigner } from "@livery/client";
-import { createAnchorer, createPaywall, createReceiptStore, verifyProof, type Mandate, type ReceiptStore } from "@livery/gate";
+import { ed25519Signer, liveryFetch, type AgentSigner } from "@manuelofthenorth/livery-client";
+import { createAnchorer, createPaywall, createReceiptStore, verifyProof, type Mandate, type ReceiptStore } from "@manuelofthenorth/livery-gate";
 import { decodePaymentRequiredHeader } from "@x402/core/http";
 import express from "express";
 import nacl from "tweetnacl";

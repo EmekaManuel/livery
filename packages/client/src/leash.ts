@@ -1,6 +1,6 @@
 import { AccountAddress, CcdAmount, SequenceNumber, Transaction, TransactionExpiry } from "@concordium/web-sdk";
-import { testnetNode } from "@livery/gate/chain";
-import { LEASH_KEYS, LEASH_THRESHOLD, signatureFor, toWire, withSignatures } from "@livery/gate/wire";
+import { testnetNode } from "@manuelofthenorth/livery-gate/chain";
+import { LEASH_KEYS, LEASH_THRESHOLD, signatureFor, toWire, withSignatures } from "@manuelofthenorth/livery-gate/wire";
 import { PaymentRefused, payWith, type Payer } from "./payer.ts";
 
 /** Asks the wallet's guard to co-sign an unsigned transaction the agent has signed. Returns the guard's signature. */

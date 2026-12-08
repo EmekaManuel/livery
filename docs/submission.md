@@ -78,7 +78,7 @@ And whoever deploys the buying agents, who needs a spending limit that holds eve
 way to recall it.
 
 **How they adopt it.** A seller adds one Express middleware (`gate.paid({ price })`). A buyer wraps `fetch` with
-`@livery/client`. An owner registers the agent, sets its mandate and keeps one key of its wallet.
+`@manuelofthenorth/livery-client`. An owner registers the agent, sets its mandate and keeps one key of its wallet.
 
 **What is left to build.**
 

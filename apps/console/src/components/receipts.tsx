@@ -1,5 +1,5 @@
-import type { Receipt } from "@livery/gate";
-import { formatCcd } from "@livery/gate/console";
+import type { Receipt } from "@manuelofthenorth/livery-gate";
+import { formatCcd } from "@manuelofthenorth/livery-gate/console";
 import { short, Tag, Tx, when } from "./parts.tsx";
 
 /** The gate's verdicts, newest first. With `pick`, each row can be ticked as evidence. */

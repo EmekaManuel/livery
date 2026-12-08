@@ -12,7 +12,7 @@ import {
   type IncidentDesk,
   type PaywallOptions,
   type VerifiedAgent,
-} from "@livery/gate";
+} from "@manuelofthenorth/livery-gate";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import express from "express";
 import { ledgerAnchorer, ledgerIncidents, ledgerProofs } from "./src/ledger.ts";

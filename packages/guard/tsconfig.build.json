@@ -7,10 +7,10 @@
     "declaration": true,
     "rewriteRelativeImportExtensions": true,
     "paths": {
-      "@livery/gate": [
+      "@manuelofthenorth/livery-gate": [
         "../gate/dist/index.d.ts"
       ],
-      "@livery/gate/*": [
+      "@manuelofthenorth/livery-gate/*": [
         "../gate/dist/*.d.ts"
       ]
     }

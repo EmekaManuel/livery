@@ -1,6 +1,6 @@
 "use server";
 
-import { ACTIONS, OwnerRefused, type Action, type Mandate } from "@livery/gate/console";
+import { ACTIONS, OwnerRefused, type Action, type Mandate } from "@manuelofthenorth/livery-gate/console";
 import { field, run } from "../../lib/flash.ts";
 import { ownerDesk } from "../../lib/server.ts";
 

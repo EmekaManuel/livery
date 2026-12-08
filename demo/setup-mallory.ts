@@ -3,7 +3,7 @@
 //   pnpm --filter @livery/demo create-account mallory
 //   pnpm --filter @livery/demo setup-mallory --submit
 import { resolve } from "node:path";
-import { createRegistry } from "@livery/gate";
+import { createRegistry } from "@manuelofthenorth/livery-gate";
 import { buildBinding } from "./src/bind.ts";
 import { demoKey } from "./src/buyers.ts";
 import { describeReason, explorer, simulate, submit, testnetNode } from "./src/chain.ts";

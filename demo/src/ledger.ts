@@ -10,7 +10,7 @@ import {
   type IncidentDeskOptions,
   type ProofReporterOptions,
   type ReceiptStore,
-} from "@livery/gate";
+} from "@manuelofthenorth/livery-gate";
 import type { AccountSigner } from "@concordium/web-sdk";
 
 /** Anchors to the Ledger named by LEDGER_INDEX, or not at all if it is unset. */

@@ -1,6 +1,6 @@
 // Answers access and validation questions the docs leave open, by dry-running calls on the testnet node.
 // Read-only: nothing is signed with a Concordium key and nothing is submitted.
-import { createRegistry } from "@livery/gate";
+import { createRegistry } from "@manuelofthenorth/livery-gate";
 import nacl from "tweetnacl";
 import { simulate, testnetNode, type BuiltCall } from "./src/chain.ts";
 

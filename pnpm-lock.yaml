@@ -44,7 +44,7 @@ importers:
       '@fontsource/ibm-plex-serif':
         specifier: ^5.3.0
         version: 5.3.0
-      '@livery/gate':
+      '@manuelofthenorth/livery-gate':
         specifier: workspace:*
         version: link:../../packages/gate
       next:
@@ -69,13 +69,13 @@ importers:
       '@concordium/web-sdk':
         specifier: ^12.1.0
         version: 12.1.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
-      '@livery/client':
+      '@manuelofthenorth/livery-client':
         specifier: workspace:*
         version: link:../packages/client
-      '@livery/gate':
+      '@manuelofthenorth/livery-gate':
         specifier: workspace:*
         version: link:../packages/gate
-      '@livery/guard':
+      '@manuelofthenorth/livery-guard':
         specifier: workspace:*
         version: link:../packages/guard
       '@scure/bip39':
@@ -112,7 +112,7 @@ importers:
       '@concordium/web-sdk':
         specifier: ^12.1.0
         version: 12.1.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
-      '@livery/gate':
+      '@manuelofthenorth/livery-gate':
         specifier: workspace:*
         version: link:../gate
       '@x402/concordium':
@@ -167,7 +167,7 @@ importers:
       '@concordium/web-sdk':
         specifier: ^12.1.0
         version: 12.1.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
-      '@livery/gate':
+      '@manuelofthenorth/livery-gate':
         specifier: workspace:*
         version: link:../gate
       '@types/express':

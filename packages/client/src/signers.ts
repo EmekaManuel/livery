@@ -1,4 +1,4 @@
-import type { ExternalKey } from "@livery/gate/protocol";
+import type { ExternalKey } from "@manuelofthenorth/livery-gate/protocol";
 import nacl from "tweetnacl";
 import { privateKeyToAccount } from "viem/accounts";
 

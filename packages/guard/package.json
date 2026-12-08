@@ -1,5 +1,5 @@
 {
-  "name": "@livery/guard",
+  "name": "@manuelofthenorth/livery-guard",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@concordium/web-sdk": "^12.1.0",
-    "@livery/gate": "workspace:*",
+    "@manuelofthenorth/livery-gate": "workspace:*",
     "@types/express": "^5.0.6",
     "express": "^5.3.0",
     "tweetnacl": "^1.0.3"

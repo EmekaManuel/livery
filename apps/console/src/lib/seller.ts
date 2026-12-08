@@ -1,5 +1,5 @@
 // What the seller's gate reports on its local admin routes. Server side only.
-import type { IncidentRecord, Receipt } from "@livery/gate";
+import type { IncidentRecord, Receipt } from "@manuelofthenorth/livery-gate";
 import { SELLER_URL } from "./server.ts";
 
 async function admin<T>(path: string): Promise<T[] | null> {
