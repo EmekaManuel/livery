@@ -1,0 +1,1 @@
+Livery uses the Agent Registry and badge, key bindings, x four oh two payments with sponsored fees, and its own Ledger contract.

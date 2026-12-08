@@ -1,0 +1,1 @@
+To be precise: the chain enforces the two-of-three wallet and the impersonation proofs. Spending limits live on chain, but the gate and the guard enforce them. This is testnet only, and not audited.

@@ -1,0 +1,11 @@
+node_modules/
+out/
+final-demo.mp4
+assets/footage/
+assets/vo/*.wav
+assets/music.wav
+assets/results.json
+assets/links.json
+assets/marks.json
+assets/events.json
+assets/cards/

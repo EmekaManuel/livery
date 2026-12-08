@@ -1,0 +1,1 @@
+Every row on the evidence page links to a real testnet transaction. Don't trust our site. Open them in the explorer.

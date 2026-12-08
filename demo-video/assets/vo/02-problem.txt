@@ -1,0 +1,1 @@
+A payment says nothing about who paid. Anyone can show another agent's badge. A leaked wallet key can empty the wallet. And the owner has no switch to stop a misbehaving agent.

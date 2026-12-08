@@ -1,0 +1,1 @@
+An AI agent just paid for an API. The API got its money. But it has no idea who paid, or who answers for it.

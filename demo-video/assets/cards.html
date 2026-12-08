@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(../../site/public/fonts/geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../site/public/fonts/geist-mono.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#0A0A0A;--panel:#111;--raised:#171717;--line:#262626;--ink:#EDEDED;--muted:#A1A1AA;--faint:#8B8B93;--pass:#3DD68C;--reject:#FF7A6B;--warn:#F5B94B}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+html.overlay,body.overlay{background:transparent}
+.card{position:absolute;inset:0;display:none;padding:120px 160px;flex-direction:column;justify-content:center}
+.card.on{display:flex}
+.ac{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.logo{display:flex;align-items:center;gap:16px;font-weight:600;font-size:34px;letter-spacing:-.02em}
+.logo svg{width:44px;height:44px;fill:var(--ink)}
+.kick{font-family:"Geist Mono",monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+h1{font-size:132px;line-height:1.02;letter-spacing:-.045em;font-weight:600}
+h2{font-size:84px;line-height:1.06;letter-spacing:-.04em;font-weight:600}
+p.lead{font-size:38px;line-height:1.4;color:var(--muted);max-width:1300px;margin-top:36px}
+.top{position:absolute;left:160px;top:96px}
+.foot{position:absolute;left:160px;bottom:84px;font-family:"Geist Mono",monospace;font-size:22px;color:var(--faint);letter-spacing:.04em}
+.rows{margin-top:64px;display:grid;gap:20px;max-width:1500px}
+.row{display:flex;align-items:center;gap:32px;padding:30px 36px;background:var(--panel);border:1px solid var(--line);border-radius:18px;font-size:44px;letter-spacing:-.02em}
+.row .n{font-family:"Geist Mono",monospace;font-size:26px;color:var(--faint);width:48px}
+.pill{font-family:"Geist Mono",monospace;font-size:24px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);color:var(--muted);letter-spacing:.04em}
+.pill.pass{color:var(--pass);border-color:#1d5a3d}.pill.rej{color:var(--reject);border-color:#6b2a22}
+.keys{display:flex;gap:28px;margin-top:64px}
+.key{flex:1;padding:36px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.key b{display:block;font-size:52px;letter-spacing:-.03em;margin-bottom:12px}
+.key span{font-size:28px;color:var(--muted);line-height:1.4;display:block}
+.key i{font-family:"Geist Mono",monospace;font-style:normal;font-size:22px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.col{padding:40px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.col h3{font-family:"Geist Mono",monospace;font-weight:500;font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:24px}
+.col li{list-style:none;font-size:34px;line-height:1.3;padding:14px 0;border-top:1px solid var(--line);letter-spacing:-.015em}
+.col li:first-of-type{border-top:0}
+.col li small{display:block;font-size:24px;color:var(--muted);margin-top:4px;letter-spacing:0}
+.stack{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1560px}
+.item{padding:28px 34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;font-size:34px;letter-spacing:-.02em}
+.item small{display:block;margin-top:6px;font-family:"Geist Mono",monospace;font-size:22px;color:var(--faint);letter-spacing:.02em}
+.center{align-items:center;text-align:center}
+.links{margin-top:56px;display:grid;gap:14px;font-family:"Geist Mono",monospace;font-size:34px;color:var(--muted)}
+.links b{color:var(--ink);font-weight:500}
+.cap{position:absolute;left:72px;bottom:72px;display:none;align-items:center;gap:18px;padding:20px 28px;border-radius:16px;background:rgba(10,10,10,.92);border:1px solid #333;font-size:34px;letter-spacing:-.02em;max-width:1500px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.cap.on{display:flex}
+.cap .tag{font-family:"Geist Mono",monospace;font-size:22px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;padding-right:18px;border-right:1px solid #333}
+.cap .v{font-family:"Geist Mono",monospace;font-size:28px;padding:6px 14px;border-radius:10px;border:1px solid #333}
+.cap .v.pass{color:var(--pass);border-color:#1d5a3d}.cap .v.rej{color:var(--reject);border-color:#6b2a22}
+.speed{position:absolute;right:72px;top:72px;display:none;padding:14px 22px;border-radius:14px;background:rgba(10,10,10,.92);border:1px solid #444;font-family:"Geist Mono",monospace;font-size:28px;letter-spacing:.06em;color:var(--warn)}
+.speed.on{display:block}
+</style></head><body>
+<!-- cards -->
+<section class="card" id="hook"><div class="top logo"><svg viewBox="0 0 64 64"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</div>
+<h1>Every agent<br><span class="ac">answers</span> to someone.</h1>
+<p class="lead">An AI agent just paid for an API. The API has no idea who paid, or who answers for it.</p>
+<div class="foot">Concordium testnet · x402</div></section>
+
+<section class="card" id="problem"><div class="kick">The problem</div>
+<h2 style="margin-top:20px">A payment says nothing<br>about <span class="ac">who</span> paid.</h2>
+<div class="rows">
+<div class="row" data-i="1"><span class="n">01</span>Any caller can show another agent's badge.</div>
+<div class="row" data-i="2"><span class="n">02</span>A leaked wallet key can empty the wallet.</div>
+<div class="row" data-i="3"><span class="n">03</span>The owner has no switch to stop a misbehaving agent.</div></div></section>
+
+<section class="card" id="what"><div class="kick">What Livery is</div>
+<h2 style="margin-top:20px">A gate for x402 APIs on Concordium.</h2>
+<div class="rows" style="margin-top:56px">
+<div class="row" data-i="1"><span class="n">1</span>Checks the caller holds the key behind its badge.</div>
+<div class="row" data-i="2"><span class="n">2</span>Enforces the owner's spending mandate.</div>
+<div class="row" data-i="3"><span class="n">3</span>Records every verdict. The owner can pause or revoke.</div></div></section>
+
+<section class="card" id="keys"><div class="kick">The agent's wallet</div>
+<h2 style="margin-top:20px">Three keys. <span class="ac">Any two</span> move money.</h2>
+<div class="keys">
+<div class="key" data-i="1"><i>Key 1</i><b>Agent</b><span>Signs every payment it makes.</span></div>
+<div class="key" data-i="2"><i>Key 2</i><b>Guard</b><span>A service that co-signs only payments inside the mandate.</span></div>
+<div class="key" data-i="3"><i>Key 3</i><b>Owner</b><span>Writes the mandate. Can pause or revoke the agent.</span></div></div>
+<p class="lead" style="margin-top:44px;font-size:32px">Enforced by the Concordium account itself, not by our code.</p></section>
+
+<section class="card" id="stack"><div class="kick">Built on Concordium</div>
+<h2 style="margin-top:20px">What runs on chain.</h2>
+<div class="stack">
+<div class="item" data-i="1">Agent Registry + badge<small>CIS-8004 &lt;12802,0&gt;</small></div>
+<div class="item" data-i="2">Key bindings<small>CIS-8 &lt;12801,0&gt;</small></div>
+<div class="item" data-i="3">x402 payments<small>@x402/concordium, sponsored fees</small></div>
+<div class="item" data-i="4">Livery Ledger contract<small>proofs, receipts, incidents &lt;13248,0&gt;</small></div></div></section>
+
+<section class="card" id="honest"><div class="kick">Be precise</div>
+<h2 style="margin-top:20px">What the chain enforces, and what it doesn't.</h2>
+<div class="two">
+<div class="col" data-i="1"><h3>Enforced by the chain</h3><ul>
+<li>Two-of-three wallet keys<small>a stolen agent key cannot pay alone</small></li>
+<li>Impersonation proofs<small>the Ledger contract verifies the signature</small></li>
+<li>Anchored receipts and incidents</li></ul></div>
+<div class="col" data-i="2"><h3>Enforced by the gate and guard</h3><ul>
+<li>Spending limits<small>stored on chain, checked off chain</small></li>
+<li>Pause and revoke<small>written on chain, read by the gate</small></li>
+</ul></div></div><p class="lead" data-i="2" style="font-size:32px;margin-top:40px">Testnet only. Not audited.</p></section>
+
+<section class="card center" id="close"><div class="logo" style="font-size:44px"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</div>
+<h1 style="margin-top:40px;font-size:112px">Every agent <span class="ac">answers</span> to someone.</h1>
+<div class="links"><div><b>livery-ccd.vercel.app</b></div><div>github.com/EmekaManuel/livery</div><div>npm: @manuelofthenorth/livery-gate</div></div>
+<div class="foot" style="left:0;right:0;text-align:center">Concordium testnet only · not audited · test CCD</div></section>
+
+<!-- overlays: lower-third caption + speed badge -->
+<div class="cap" id="cap"><span class="tag" id="tag"></span><span id="txt"></span><span class="v" id="v" style="display:none"></span></div>
+<div class="speed" id="speed"></div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("card")) { document.getElementById(q.get("card")).classList.add("on"); const n = Number(q.get("n") ?? 99); document.querySelectorAll("[data-i]").forEach((e) => { if (Number(e.dataset.i) > n) e.style.visibility = "hidden"; }); }
+if (q.get("cap")) {
+  document.body.classList.add("overlay"); document.documentElement.classList.add("overlay");
+  const [tag, txt, v, kind] = q.get("cap").split("|");
+  document.getElementById("tag").textContent = tag;
+  document.getElementById("txt").textContent = txt;
+  if (v) { const e = document.getElementById("v"); e.textContent = v; e.className = "v " + kind; e.style.display = ""; }
+  document.getElementById("cap").classList.add("on");
+}
+if (q.get("speed")) { document.body.classList.add("overlay"); document.documentElement.classList.add("overlay"); const s = document.getElementById("speed"); s.textContent = q.get("speed"); s.classList.add("on"); }
+</script></body></html>

@@ -1,0 +1,1 @@
+Next, a different key presents scout's badge. The gate asks our Ledger contract, which checks the signature on chain and proves the caller is not scout. Refused: badge mismatch.
