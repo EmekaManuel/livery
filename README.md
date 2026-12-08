@@ -13,7 +13,7 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
 | Path to mainnet | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
 
-Hackathon: TODO(name of the hackathon). Components used: Agent Registry and Verified by Concordium badge, x402 payments, sponsored transactions, Agent Registry MCP server.
+Hackathon: Concordium Trusted Agents Hackathon (Encode and Concordium), submissions close 9 December 2026, 23:59 UTC. Components used: Agent Registry and Verified by Concordium badge, x402 payments, sponsored transactions, Agent Registry MCP server.
 
 **Contents:** [Problem](#the-problem) · [Result](#the-headline-result) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Components used](#concordium-components-used) · [Proof](#proof) · [Quickstart](#quickstart) · [Status](#status-what-is-real-and-what-is-not) · [Limitations](#limitations) · [Costs](#costs-and-next) · [Layout](#layout) · [Disclosure](#disclosure)
 
@@ -95,7 +95,23 @@ Terms: **x402** is a way to charge for HTTP requests (`402 Payment Required`). *
 | Sponsored transactions | Fees for payments, pause, revoke and resolving incidents | [`chain.ts`](packages/gate/src/chain.ts) |
 | Own smart contract (Rust) | The Ledger: anchors, incidents, impersonation proofs. Testnet `<13248,0>` | [`contracts/ledger`](contracts/ledger/README.md) |
 
-TODO(the hackathon's stated requirements, in its own words, to add as a requirement column).
+### Hackathon requirements
+
+| Requirement (from the brief) | How Livery meets it |
+|---|---|
+| "Your project must run on Concordium testnet." | Everything runs on testnet; the code refuses any other network. Ledger instance [`<13248,0>`](https://ccdexplorer.io/testnet/instance/13248/0) |
+| "Meaningful use of at least one Concordium component" | Five: Agent Registry and badge, x402 payments, sponsored transactions, Agent Registry MCP server, plus CIS-8 key binding (table above) |
+| "A public code repository" | This repository |
+| "A demo video of up to 3 minutes" | [2:57 video](https://x.com/marrnueldev/status/2130396770211656142) |
+| "A CCDExplorer link showing your agent, contract or transactions" | [Proof](#proof) below |
+| "Your path to production" | [Path to mainnet](docs/submission.md#path-to-mainnet) |
+
+| Judging criterion | Where to look |
+|---|---|
+| Depth of integration: identity, Agent Registry, agent payments | Badge checked on every request against the registry; mandate enforced before x402 payment; 2-of-3 wallet with a guard |
+| A credible path to production | [Path to mainnet](docs/submission.md#path-to-mainnet), [Limitations](#limitations) |
+| It works: a clear end-to-end demo | `pnpm demo`, the [playground](https://playground-production-b8e38d38.up.railway.app) and the testnet transactions below |
+| Usefulness | APIs selling to agents learn who is calling, whether they may spend, and how to stop them |
 
 ## Proof
 
@@ -110,7 +126,7 @@ All on Concordium testnet, made by the team's own accounts.
 | Owner pauses an agent (sponsored) | Next request gets `PAUSED` | [`bac88050…`](https://ccdexplorer.io/testnet/transaction/bac88050c7ab84825a30dbe7b6f5d88e9ee51d09c4099d7112c128ad77dd8b05) |
 | Owner revokes an agent (sponsored) | Next request gets `REVOKED` | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
 | Playground: impersonation proven (agent 2030) | Offender named by the contract | [`8e2a0d17…`](https://ccdexplorer.io/testnet/transaction/8e2a0d17c48d9c4b66fc9491086dc99ed558ce29ab7f3d9cb73ab8646df2f990) |
-| Playground: automatic incident for an overspend | Filed by the seller | [`41b64ee7…`](https://ccdexplorer.io/testnet/transaction/41b64ee7e40b0c923fed698fa13aa22757da07f3692bfd75bb9d87db8544e6e0) | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
+| Playground: automatic incident for an overspend | Filed by the seller | [`41b64ee7…`](https://ccdexplorer.io/testnet/transaction/41b64ee7e40b0c923fed698fa13aa22757da07f3692bfd75bb9d87db8544e6e0) |
 
 Attacks, as recorded by `pnpm demo`:
 
