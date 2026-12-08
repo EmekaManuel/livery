@@ -39,5 +39,6 @@
         "default": "./dist/index.js"
       }
     }
-  }
+  },
+  "license": "MIT"
 }
