@@ -1,5 +1,5 @@
 // Builds the three static pages into public/. Run: node build.mjs
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 const GH = "https://github.com/EmekaManuel/livery";
 const EXP = "https://ccdexplorer.io/testnet";
 const tx = (h, label = h.slice(0, 8) + "…") => `<a class="mono" href="${EXP}/transaction/${h}" target="_blank" rel="noreferrer">${label}</a>`;
@@ -25,7 +25,8 @@ const ic = (n) => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true">${ICONS
 const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>';
 const badge = (tone, word) => `<span class="badge ${tone}">${ic({ pass: "check", reject: "x", warn: "pause", neutral: "info" }[tone])}${word}</span>`;
 
-const page = ({ title, desc, body, current }) => `<!doctype html>
+const PG = process.env.PLAYGROUND_URL ?? "";
+const page = ({ script = "", local = false, title, desc, body, current }) => `<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
@@ -34,7 +35,7 @@ const page = ({ title, desc, body, current }) => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Livery home">${MARK}livery</a>
-<nav aria-label="Main">${[["/", "Overview"], ["/evidence.html", "Evidence"]].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
+<nav aria-label="Main">${[["/", "Overview"], ["/evidence.html", "Evidence"], ...(local ? [["/", "Playground"]] : PG ? [[PG, "Playground ↗"]] : [])].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
 <div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light">${ic("moon")}</button><a class="btn gh" href="${GH}" target="_blank" rel="noreferrer">${ic("gh")}GitHub</a><a class="btn primary" href="/evidence.html">Check the evidence</a></div>
 </div></header>
 <main id="main">${body}</main>
@@ -45,6 +46,7 @@ const page = ({ title, desc, body, current }) => `<!doctype html>
 <div><h3>On chain</h3><ul><li><a href="${EXP}/instance/13248/0">Livery Ledger &lt;13248,0&gt;</a></li><li><a href="${EXP}/instance/12802/0">CIS-8004 registry</a></li><li><a href="${EXP}/instance/12801/0">CIS-8 key bindings</a></li></ul></div>
 </div><div class="fine"><span>Testnet only. Unaudited. Not financial software.</span><span>MIT licensed. Built for a Concordium hackathon, Dec 2026.</span></div></div></footer>
 <script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
+${script ? `<script>${script}</script>` : ""}
 </body></html>`;
 
 const feedRow = (v, tone, route, price, note) => `<tr><td>${badge(tone, v)}</td><td class="mono">${route}</td><td class="mono">${price}</td><td class="wrap-ok muted">${note}</td></tr>`;
@@ -170,9 +172,46 @@ ${row("Agent registered again after a revoke", "New badge, same two-key wallet",
 </tbody></table></div>
 <p class="muted" style="margin-top:16px">More records and the full list: <a href="${GH}/blob/main/docs/testnet.md">docs/testnet.md</a>. Run it yourself: <a href="${GH}#quickstart">quickstart</a>.</p></div>`;
 
+
+const SCENES = [
+  ["buy", "Buy as scout", "A normal request. Every check passes and 0.10 test CCD is paid.", "pass"],
+  ["overspend", "Overspend", "Ask for the 2.00 CCD report. The owner's cap is 0.50.", "reject"],
+  ["impersonate", "Impersonate scout", "A different key presents scout's badge. The contract proves who signed.", "reject"],
+  ["steal", "Steal scout's wallet key", "Try to send its money with the stolen key. The chain and the guard refuse.", "reject"],
+];
+const playground = `
+<div class="wrap" style="padding-top:64px"><span class="eyebrow">Playground</span>
+<h1 class="hero" style="font-size:48px;line-height:52px;margin-top:12px">Try to <span class="ac">break</span> a demo agent.</h1>
+<p class="lead" style="margin-top:16px">Four scenes against scout, a throwaway agent on Concordium testnet. Each run makes real testnet transactions you can open in CCDExplorer.</p>
+<div class="banner" style="margin-top:24px">${ic("info")}<div><strong>Test CCD only, shared demo.</strong> Runs are limited, one at a time, and can take 20 to 60 seconds. The owner's pause and revoke controls are not exposed here. If the demo is out of budget, the buttons say so.</div></div>
+<div class="steps" style="margin-top:32px">${SCENES.map(([id, t, d]) => `<div class="panel step"><h3>${t}</h3><p>${d}</p><button class="btn primary run" data-scene="${id}">Run<span class="kbd">↵</span></button></div>`).join("")}</div>
+<h2 style="font-size:24px;line-height:30px;margin:40px 0 12px;letter-spacing:-.02em">Result</h2>
+<pre class="code" id="out" aria-live="polite" style="min-height:120px">Pick a scene to run.</pre>
+<h2 style="font-size:24px;line-height:30px;margin:40px 0 12px;letter-spacing:-.02em">Live verdicts</h2>
+<div class="panel scroll"><table class="feed"><thead><tr><th>#</th><th>Verdict</th><th>Route</th><th>CCD</th><th>Payment</th></tr></thead><tbody id="feed"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+</div>`;
+const PG_JS = `
+var out=document.getElementById("out"),feed=document.getElementById("feed"),EXP="${EXP}/transaction/";
+var esc=function(t){return t.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
+var link=function(t){return esc(t).replace(/https:\\/\\/ccdexplorer\\.io\\/testnet\\/transaction\\/[0-9a-f]{64}/g,function(u){return '<a href="'+u+'" target="_blank" rel="noreferrer">'+u.slice(-64,-56)+'… ↗</a>'})};
+document.querySelectorAll(".run").forEach(function(b){b.addEventListener("click",async function(){
+  document.querySelectorAll(".run").forEach(function(x){x.disabled=true});out.textContent="Running on testnet. This can take up to a minute…";
+  try{var r=await fetch("/api/run/"+b.dataset.scene,{method:"POST"});var j=await r.json();
+    out.innerHTML=j.lines?link(j.lines.join("\\n")):esc(j.detail||j.error||"Something went wrong.");}
+  catch(e){out.textContent="The playground could not be reached."}
+  document.querySelectorAll(".run").forEach(function(x){x.disabled=false});load()})});
+var BADGE={ALLOW:["pass","check"],PAUSED:["warn","pause"]};
+async function load(){try{var r=await fetch("/api/feed");if(!r.ok)throw 0;var rows=await r.json();
+  feed.innerHTML=rows.length?rows.map(function(x){var t=BADGE[x.verdict]||["reject","x"];
+    return '<tr><td class="mono muted">'+x.id+'</td><td><span class="badge '+t[0]+'">'+x.verdict+'</span></td><td class="mono">'+esc(String(x.route))+'</td><td class="mono">'+(Number(x.amount)/1e6).toFixed(2)+'</td><td>'+(x.tx?'<a class="mono" href="'+EXP+x.tx+'" target="_blank" rel="noreferrer">'+String(x.tx).slice(0,8)+'… ↗</a>':'—')+'</td></tr>'}).join(""):'<tr><td colspan="5" class="muted">No requests yet.</td></tr>'}
+  catch(e){feed.innerHTML='<tr><td colspan="5" class="muted">The seller is starting. Try again in a moment.</td></tr>'}}
+load();setInterval(load,6000);`;
+
 writeFileSync("public/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A0A0A"/><path fill="#EDEDED" d="M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>`);
 for (const p of [
   { file: "index.html", current: "/", title: "Livery · Every agent answers to someone", desc: "A gate for x402 APIs that checks an agent holds the key behind its Concordium badge, keeps it inside its owner's limits, and lets the owner recall it. Testnet.", body: landing },
   { file: "evidence.html", current: "/evidence.html", title: "Evidence · Livery", desc: "Every claim links to a Concordium testnet transaction.", body: evidence },
 ]) writeFileSync(`public/${p.file}`, page(p));
+mkdirSync("playground", { recursive: true });
+writeFileSync("playground/index.html", page({ local: true, current: "/", title: "Playground · Livery", desc: "Try to break a demo agent on Concordium testnet.", body: playground, script: PG_JS }));
 console.log("built");

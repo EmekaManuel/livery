@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playground · Livery</title><meta name="description" content="Try to break a demo agent on Concordium testnet.">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="Livery home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</a>
+<nav aria-label="Main"><a href="/" aria-current=page>Overview</a><a href="/evidence.html">Evidence</a><a href="/" aria-current=page>Playground</a><a href="https://github.com/EmekaManuel/livery/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
+<div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.500A5.500 5.500 0 1 1 6.500 3 4.500 4.500 0 0 0 13 9.500Z"/></svg></button><a class="btn gh" href="https://github.com/EmekaManuel/livery" target="_blank" rel="noreferrer"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13c-3 1-3-1.5-4.5-2M10 14v-2.2c0-.6.1-1-.4-1.5 2-.2 4-1 4-4.3 0-1-.3-1.800-1-2.500.2-.7.2-1.600-.1-2.300 0 0-.8-.2-2.400.9a8 8 0 0 0-4.200 0C4.300 1.100 3.500 1.300 3.500 1.300c-.3.700-.3 1.600-.1 2.300-.7.700-1 1.500-1 2.500 0 3.300 2 4.100 4 4.300-.4.400-.5.900-.4 1.500V14"/></svg>GitHub</a><a class="btn primary" href="/evidence.html">Check the evidence</a></div>
+</div></header>
+<main id="main">
+<div class="wrap" style="padding-top:64px"><span class="eyebrow">Playground</span>
+<h1 class="hero" style="font-size:48px;line-height:52px;margin-top:12px">Try to <span class="ac">break</span> a demo agent.</h1>
+<p class="lead" style="margin-top:16px">Four scenes against scout, a throwaway agent on Concordium testnet. Each run makes real testnet transactions you can open in CCDExplorer.</p>
+<div class="banner" style="margin-top:24px"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.500V11M8 5.200v.1"/></svg><div><strong>Test CCD only, shared demo.</strong> Runs are limited, one at a time, and can take 20 to 60 seconds. The owner's pause and revoke controls are not exposed here. If the demo is out of budget, the buttons say so.</div></div>
+<div class="steps" style="margin-top:32px"><div class="panel step"><h3>Buy as scout</h3><p>A normal request. Every check passes and 0.10 test CCD is paid.</p><button class="btn primary run" data-scene="buy">Run<span class="kbd">↵</span></button></div><div class="panel step"><h3>Overspend</h3><p>Ask for the 2.00 CCD report. The owner's cap is 0.50.</p><button class="btn primary run" data-scene="overspend">Run<span class="kbd">↵</span></button></div><div class="panel step"><h3>Impersonate scout</h3><p>A different key presents scout's badge. The contract proves who signed.</p><button class="btn primary run" data-scene="impersonate">Run<span class="kbd">↵</span></button></div><div class="panel step"><h3>Steal scout's wallet key</h3><p>Try to send its money with the stolen key. The chain and the guard refuse.</p><button class="btn primary run" data-scene="steal">Run<span class="kbd">↵</span></button></div></div>
+<h2 style="font-size:24px;line-height:30px;margin:40px 0 12px;letter-spacing:-.02em">Result</h2>
+<pre class="code" id="out" aria-live="polite" style="min-height:120px">Pick a scene to run.</pre>
+<h2 style="font-size:24px;line-height:30px;margin:40px 0 12px;letter-spacing:-.02em">Live verdicts</h2>
+<div class="panel scroll"><table class="feed"><thead><tr><th>#</th><th>Verdict</th><th>Route</th><th>CCD</th><th>Payment</th></tr></thead><tbody id="feed"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+</div></main>
+<footer><div class="wrap"><div class="grid">
+<div><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</a><p style="margin-top:12px;max-width:280px">Every agent answers to someone.</p><p style="margin-top:16px"><span class="pill"><span class="live" style="width:6px;height:6px;border-radius:50%;background:var(--pass)"></span>Concordium testnet, no real money</span></p></div>
+<div><h3>Product</h3><ul><li><a href="/">Overview</a></li><li><a href="/evidence.html">Evidence</a></li></ul></div>
+<div><h3>Build</h3><ul><li><a href="https://github.com/EmekaManuel/livery">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/@manuelofthenorth/livery-gate">npm packages</a></li><li><a href="https://github.com/EmekaManuel/livery/blob/main/docs/PRODUCTION.md">Path to mainnet</a></li></ul></div>
+<div><h3>On chain</h3><ul><li><a href="https://ccdexplorer.io/testnet/instance/13248/0">Livery Ledger &lt;13248,0&gt;</a></li><li><a href="https://ccdexplorer.io/testnet/instance/12802/0">CIS-8004 registry</a></li><li><a href="https://ccdexplorer.io/testnet/instance/12801/0">CIS-8 key bindings</a></li></ul></div>
+</div><div class="fine"><span>Testnet only. Unaudited. Not financial software.</span><span>MIT licensed. Built for a Concordium hackathon, Dec 2026.</span></div></div></footer>
+<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
+<script>
+var out=document.getElementById("out"),feed=document.getElementById("feed"),EXP="https://ccdexplorer.io/testnet/transaction/";
+var esc=function(t){return t.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
+var link=function(t){return esc(t).replace(/https:\/\/ccdexplorer\.io\/testnet\/transaction\/[0-9a-f]{64}/g,function(u){return '<a href="'+u+'" target="_blank" rel="noreferrer">'+u.slice(-64,-56)+'… ↗</a>'})};
+document.querySelectorAll(".run").forEach(function(b){b.addEventListener("click",async function(){
+  document.querySelectorAll(".run").forEach(function(x){x.disabled=true});out.textContent="Running on testnet. This can take up to a minute…";
+  try{var r=await fetch("/api/run/"+b.dataset.scene,{method:"POST"});var j=await r.json();
+    out.innerHTML=j.lines?link(j.lines.join("\n")):esc(j.detail||j.error||"Something went wrong.");}
+  catch(e){out.textContent="The playground could not be reached."}
+  document.querySelectorAll(".run").forEach(function(x){x.disabled=false});load()})});
+var BADGE={ALLOW:["pass","check"],PAUSED:["warn","pause"]};
+async function load(){try{var r=await fetch("/api/feed");if(!r.ok)throw 0;var rows=await r.json();
+  feed.innerHTML=rows.length?rows.map(function(x){var t=BADGE[x.verdict]||["reject","x"];
+    return '<tr><td class="mono muted">'+x.id+'</td><td><span class="badge '+t[0]+'">'+x.verdict+'</span></td><td class="mono">'+esc(String(x.route))+'</td><td class="mono">'+(Number(x.amount)/1e6).toFixed(2)+'</td><td>'+(x.tx?'<a class="mono" href="'+EXP+x.tx+'" target="_blank" rel="noreferrer">'+String(x.tx).slice(0,8)+'… ↗</a>':'—')+'</td></tr>'}).join(""):'<tr><td colspan="5" class="muted">No requests yet.</td></tr>'}
+  catch(e){feed.innerHTML='<tr><td colspan="5" class="muted">The seller is starting. Try again in a moment.</td></tr>'}}
+load();setInterval(load,6000);</script>
+</body></html>

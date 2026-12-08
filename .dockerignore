@@ -1,0 +1,12 @@
+.git
+.tools
+**/node_modules
+**/.next
+**/target
+**/dist
+.env
+.env.*
+!.env.example
+demo/.keys
+demo/out
+*.export
