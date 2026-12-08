@@ -7,7 +7,7 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 | | |
 |---|---|
 | Site | https://livery-wheat.vercel.app |
-| Playground | https://playground-production-b8e38d38.up.railway.app (four scenes against a throwaway testnet agent; limited, shared) |
+| Playground | https://playground-production-b8e38d38.up.railway.app: run four scenes against a throwaway testnet agent (shared, rate limited) |
 | Demo video | TODO(link to the 3-minute video) |
 | Real transactions | [Evidence page](https://livery-wheat.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
@@ -17,7 +17,7 @@ Hackathon: TODO(name of the hackathon). Components used: Agent Registry and Veri
 
 **Contents:** [Problem](#the-problem) · [Result](#the-headline-result) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Components used](#concordium-components-used) · [Proof](#proof) · [Quickstart](#quickstart) · [Status](#status-what-is-real-and-what-is-not) · [Limitations](#limitations) · [Costs](#costs-and-next) · [Layout](#layout) · [Disclosure](#disclosure)
 
-Judging? Start at [Check it yourself](#check-it-yourself).
+Judging? Start at [Check it yourself](#check-it-yourself), or open the [playground](https://playground-production-b8e38d38.up.railway.app) and press a button.
 
 ## The problem
 
@@ -50,6 +50,7 @@ The stolen-key attack also failed in every run (see [Proof](#proof)). Reproduce 
 About five minutes, no keys, no funds.
 
 1. **See finished results.** Open the [evidence page](https://livery-wheat.vercel.app/evidence). Every row links to a Concordium testnet transaction.
+   Or try it live: on the [playground](https://playground-production-b8e38d38.up.railway.app), press **Impersonate scout**. It takes up to a minute, then shows the refusal and a link to the transaction where our contract proved who signed.
 2. **Don't trust our site.** Open the impersonation proof [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) in CCDExplorer. It is a call to our Ledger contract `<13248,0>`, which verified the signature on chain and recorded the signer's account.
 3. **Watch it refuse.** The [revoke transaction `a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) retired an agent. After it, the agent's request got `REVOKED`, recorded in [docs/testnet.md](docs/testnet.md).
 4. **Run it offline.**
@@ -108,6 +109,8 @@ All on Concordium testnet, made by the team's own accounts.
 | Receipts anchored | Merkle root written to the Ledger | [`89c3e46b…`](https://ccdexplorer.io/testnet/transaction/89c3e46b60e3301d358f7b81d8fb9ff3f481fd8b1b45523527d471cfa37126dd) |
 | Owner pauses an agent (sponsored) | Next request gets `PAUSED` | [`bac88050…`](https://ccdexplorer.io/testnet/transaction/bac88050c7ab84825a30dbe7b6f5d88e9ee51d09c4099d7112c128ad77dd8b05) |
 | Owner revokes an agent (sponsored) | Next request gets `REVOKED` | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
+| Playground: impersonation proven (agent 2030) | Offender named by the contract | [`8e2a0d17…`](https://ccdexplorer.io/testnet/transaction/8e2a0d17c48d9c4b66fc9491086dc99ed558ce29ab7f3d9cb73ab8646df2f990) |
+| Playground: automatic incident for an overspend | Filed by the seller | [`41b64ee7…`](https://ccdexplorer.io/testnet/transaction/41b64ee7e40b0c923fed698fa13aa22757da07f3692bfd75bb9d87db8544e6e0) | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
 
 Attacks, as recorded by `pnpm demo`:
 
@@ -136,7 +139,7 @@ pnpm demo          # guard, seller and console on 127.0.0.1:4021-4023, then the 
 | `pnpm demo --revoke` | Adds scene 8: the owner revokes scout; its next request gets `REVOKED` |
 | Open http://127.0.0.1:4023 | The owner's console: agents, incidents, pause, revoke |
 
-Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quickstart fills it. `pnpm quickstart` depends on the testnet faucet, which returned `502` for two accounts during our clean-clone test on 5 Dec; see [Status](#status-what-is-real-and-what-is-not). Checks: `pnpm lint && pnpm typecheck && pnpm test`; the contract tests need Rust: `pnpm test:contract`.
+Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quickstart fills it. `pnpm quickstart` depends on the testnet faucet, which returned `502` for some accounts on 5 Dec; it then stops and says which account to retry. See [Status](#status-what-is-real-and-what-is-not). Checks: `pnpm lint && pnpm typecheck && pnpm test`; the contract tests need Rust: `pnpm test:contract`.
 
 ## Status: what is real and what is not
 
@@ -147,7 +150,9 @@ Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quicks
 | Ledger contract: anchors, incidents, impersonation proofs | Deployed `<13248,0>`; 6 contract tests pass; not audited |
 | Owner console (pause, revoke, incidents) | Runs locally; used live on testnet |
 | Demo on the existing setup | Passed end to end on 5 Dec (99 s and 118 s) |
-| Fresh-clone quickstart from nothing | **Not fully verified.** Accounts and registration worked; the faucet failed for two accounts; the funded rerun did not finish |
+| Quickstart from a clean clone | Passed on 8 Dec: five new accounts, a new agent and its two-key wallet, about 4 minutes on the rerun. The first attempt stopped on a transient node error and resumed. On 5 Dec the faucet returned `502` for two accounts, so it depends on the faucet. Not run from a GitHub clone on a second machine |
+| Playground | Live on Railway; all four scenes passed on the live URL; button clicks in a browser not tested by us |
+| Public site | Live on Vercel: overview and evidence pages |
 | npm packages | Published 0.1.0; not used outside this repo yet |
 | Contract that enforces the mandate on chain | **Not built** |
 | Mainnet | **Not attempted** |
@@ -161,7 +166,8 @@ Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quicks
 - **Revoking** did not clear the registered agent wallet in our test, though the tool's description says it does. Check `is_active`.
 - **A seller records its own refusals.** Anchoring stops it rewriting receipts, not leaving some out.
 - **Facilitator:** we run our own; we found no public Concordium one to test against.
-- **The console signs with the owner's wallet file**, so it listens only on the owner's machine.
+- **The console signs with the owner's wallet file**, so it listens only on the owner's machine. The playground has no owner wallet, so pause and revoke are not available there.
+- **The playground is shared and limited:** one run at a time, 6 per visitor per hour, 150 a day. It uses a throwaway agent whose keys sit on the host; they control testnet accounts only. If its budget runs out, the buttons say so.
 
 ## Costs and next
 
@@ -184,7 +190,8 @@ Next:
 | [`packages/guard`](packages/guard) | The service holding the wallet's second key |
 | [`contracts/ledger`](contracts/ledger) | Rust smart contract; `mock-registry` and `ledger-tests` test it |
 | [`apps/console`](apps/console) | Owner and seller console (Next.js, local only) |
-| [`demo`](demo) | scout, datadesk, mallory, thief, setup and the demo runner |
+| [`demo`](demo) | scout, datadesk, mallory, thief, setup, the demo runner and the playground server (`playground.ts`) |
+| `Dockerfile`, `railway.json` | How the playground is built and run on Railway; keys come from an environment variable |
 | [`site`](site) | The public site (static pages) |
 | [`docs`](docs) | Testnet records, registry and x402 findings, reference, production plan |
 
@@ -194,6 +201,7 @@ Next:
 - **Reused code:** none of ours. Libraries: `@concordium/web-sdk`, `@x402/concordium`, `@x402/core`, Express, Next.js, better-sqlite3.
 - **AI:** the code, tests and docs were written with Claude Code (Anthropic), directed and reviewed by the team lead.
 - **Influence:** we studied [Remit](https://github.com/captainbishop/remit), an on-chain spending mandate for Arc, for ideas on limits and contract design. We copied no code.
+- **Hosting:** the site runs on Vercel and the playground on Railway.
 - **Fonts:** Geist and Geist Mono (SIL Open Font License).
 
 ## License
