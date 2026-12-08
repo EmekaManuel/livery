@@ -24,6 +24,14 @@ pnpm demo          # the three-minute demo, one scene per Enter
 scout's wallet, datadesk the seller, facilitator the fee sponsor, mallory the impostor), keeps their keys in
 `demo/.keys/` (never committed), and can be run again: finished steps are skipped.
 
+## Use it in your own project
+
+```sh
+npm install @manuelofthenorth/livery-gate @manuelofthenorth/livery-client @manuelofthenorth/livery-guard
+```
+
+Testnet only. The demo below runs from this repository.
+
 ## The demo
 
 `pnpm demo` starts the guard, the seller and the owner's console (http://127.0.0.1:4023), then:
