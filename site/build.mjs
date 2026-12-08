@@ -34,13 +34,13 @@ const page = ({ title, desc, body, current }) => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Livery home">${MARK}livery</a>
-<nav aria-label="Main">${[["/", "Overview"], ["/evidence.html", "Evidence"], ["/design.html", "Design system"]].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
+<nav aria-label="Main">${[["/", "Overview"], ["/evidence.html", "Evidence"]].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
 <div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light">${ic("moon")}</button><a class="btn gh" href="${GH}" target="_blank" rel="noreferrer">${ic("gh")}GitHub</a><a class="btn primary" href="/evidence.html">Check the evidence</a></div>
 </div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="grid">
 <div><a class="logo" href="/">${MARK}livery</a><p style="margin-top:12px;max-width:280px">Every agent answers to someone.</p><p style="margin-top:16px"><span class="pill"><span class="live" style="width:6px;height:6px;border-radius:50%;background:var(--pass)"></span>Concordium testnet, no real money</span></p></div>
-<div><h3>Product</h3><ul><li><a href="/">Overview</a></li><li><a href="/evidence.html">Evidence</a></li><li><a href="/design.html">Design system</a></li></ul></div>
+<div><h3>Product</h3><ul><li><a href="/">Overview</a></li><li><a href="/evidence.html">Evidence</a></li></ul></div>
 <div><h3>Build</h3><ul><li><a href="${GH}">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/@manuelofthenorth/livery-gate">npm packages</a></li><li><a href="${GH}/blob/main/docs/PRODUCTION.md">Path to mainnet</a></li></ul></div>
 <div><h3>On chain</h3><ul><li><a href="${EXP}/instance/13248/0">Livery Ledger &lt;13248,0&gt;</a></li><li><a href="${EXP}/instance/12802/0">CIS-8004 registry</a></li><li><a href="${EXP}/instance/12801/0">CIS-8 key bindings</a></li></ul></div>
 </div><div class="fine"><span>Testnet only. Unaudited. Not financial software.</span><span>MIT licensed. Built for a Concordium hackathon, Dec 2026.</span></div></div></footer>
@@ -170,35 +170,9 @@ ${row("Agent registered again after a revoke", "New badge, same two-key wallet",
 </tbody></table></div>
 <p class="muted" style="margin-top:16px">More records and the full list: <a href="${GH}/blob/main/docs/testnet.md">docs/testnet.md</a>. Run it yourself: <a href="${GH}#quickstart">quickstart</a>.</p></div>`;
 
-const SW = ["bg", "panel", "raised", "line", "line-strong", "ink", "ink-muted", "ink-faint", "pass", "reject", "warn", "focus"];
-const design = `<div class="wrap" style="padding-top:64px"><div class="cover">${MARK.replace("<svg", '<svg class="big"')}<span class="word">livery</span></div>
-<span class="eyebrow" style="display:block;margin-top:48px">Design system</span><h1 class="hero" style="font-size:48px;line-height:52px;margin-top:12px">Monochrome, <span class="ac">meaning</span> in colour.</h1>
-<p class="lead" style="margin-top:16px">Positioning: the accountable gate for agent spending. The mark is a chevron cut from a block: a livery badge, the sign of whom a servant answers to. Colour appears only for verdicts.</p>
-
-<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px">Principles</h2>
-<div class="steps" style="grid-template-columns:repeat(5,1fr)">${["Words and icons for every status", "Colour means a verdict, nothing else", "Hairlines, not shadows", "Say what it does not do", "Every number is real or labelled"].map((p) => `<div class="panel step" style="padding:12px"><p style="color:var(--ink)">${p}</p></div>`).join("")}</div>
-
-<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px">Colour</h2>
-<div class="swatches">${SW.map((k) => `<div class="panel sw"><i style="background:var(--${k})"></i><span class="mono">--${k}</span></div>`).join("")}</div>
-<p class="muted" style="margin-top:12px">50 text, icon and border pairs are checked for contrast in both themes by <code>build-tokens.mjs</code>: text 4.5:1, control borders and focus 3:1. Green and red mean good and bad only.</p>
-
-<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px">Type</h2>
-<div class="panel" style="padding:24px;display:grid;gap:16px"><div class="eyebrow">Eyebrow · Geist Mono 11</div><div style="font:600 40px/44px var(--sans);letter-spacing:-.03em">Display <span class="ac">accent</span> 40</div><div style="font:600 24px/30px var(--sans);letter-spacing:-.02em">Title large 24</div><div>Body 14. Geist is used for UI and reading.</div><div class="mono">Mono 13 · 4rZbwKCivsCYireYfhF5DyjU6HiuAm</div></div>
-
-<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px">Components</h2>
-<div class="panel" style="padding:24px;display:grid;gap:24px">
-<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn primary lg" href="#">Primary<span class="kbd">↵</span></a><a class="btn lg" href="#">Secondary</a><a class="btn ghost lg" href="#">Ghost</a><a class="btn danger lg" href="#">Revoke</a><button class="btn lg" disabled>Disabled</button><span class="kbd">⌘K</span></div>
-<div style="display:flex;gap:12px;flex-wrap:wrap">${badge("pass", "ALLOW")}${badge("reject", "BADGE_MISMATCH")}${badge("reject", "REVOKED")}${badge("warn", "PAUSED")}${badge("warn", "OPEN")}${badge("neutral", "RECORDED RUN")}</div>
-<div class="banner">${ic("info")}<div><strong>Banner.</strong> Plain words about a limit.</div></div>
-<pre class="code"><span class="c">// CodeBlock</span>
-app.get("/v1/report", gate.paid({ price: "0.10" }), handler);</pre>
-<div class="stats"><div class="panel stat"><span class="eyebrow">Stat tile</span><b>735 NRG</b><span class="n">Caption</span></div></div></div>
-<p class="muted" style="margin-top:24px">This is a static site. The owner and seller consoles are a separate app that runs only on the owner's machine, so they are not shown here.</p></div>`;
-
 writeFileSync("public/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A0A0A"/><path fill="#EDEDED" d="M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>`);
 for (const p of [
   { file: "index.html", current: "/", title: "Livery · Every agent answers to someone", desc: "A gate for x402 APIs that checks an agent holds the key behind its Concordium badge, keeps it inside its owner's limits, and lets the owner recall it. Testnet.", body: landing },
   { file: "evidence.html", current: "/evidence.html", title: "Evidence · Livery", desc: "Every claim links to a Concordium testnet transaction.", body: evidence },
-  { file: "design.html", current: "/design.html", title: "Design system · Livery", desc: "Tokens, type and components for Livery.", body: design },
 ]) writeFileSync(`public/${p.file}`, page(p));
 console.log("built");

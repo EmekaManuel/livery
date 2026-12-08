@@ -184,7 +184,7 @@ Next:
 | [`contracts/ledger`](contracts/ledger) | Rust smart contract; `mock-registry` and `ledger-tests` test it |
 | [`apps/console`](apps/console) | Owner and seller console (Next.js, local only) |
 | [`demo`](demo) | scout, datadesk, mallory, thief, setup and the demo runner |
-| [`site`](site) | This project's public site and design tokens |
+| [`site`](site) | The public site (static pages) |
 | [`docs`](docs) | Testnet records, registry and x402 findings, reference, production plan |
 
 ## Disclosure
