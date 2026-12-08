@@ -6,10 +6,10 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 
 | | |
 |---|---|
-| Site | https://livery-wheat.vercel.app |
+| Site | https://livery-ccd.vercel.app |
 | Playground | https://playground-production-b8e38d38.up.railway.app: run four scenes against a throwaway testnet agent (shared, rate limited) |
 | Demo video | TODO(link to the 3-minute video) |
-| Real transactions | [Evidence page](https://livery-wheat.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
+| Real transactions | [Evidence page](https://livery-ccd.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
 | Path to mainnet | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
 
@@ -49,7 +49,7 @@ The stolen-key attack also failed in every run (see [Proof](#proof)). Reproduce 
 
 About five minutes, no keys, no funds.
 
-1. **See finished results.** Open the [evidence page](https://livery-wheat.vercel.app/evidence). Every row links to a Concordium testnet transaction.
+1. **See finished results.** Open the [evidence page](https://livery-ccd.vercel.app/evidence). Every row links to a Concordium testnet transaction.
    Or try it live: on the [playground](https://playground-production-b8e38d38.up.railway.app), press **Impersonate scout**. It takes up to a minute, then shows the refusal and a link to the transaction where our contract proved who signed.
 2. **Don't trust our site.** Open the impersonation proof [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) in CCDExplorer. It is a call to our Ledger contract `<13248,0>`, which verified the signature on chain and recorded the signer's account.
 3. **Watch it refuse.** The [revoke transaction `a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) retired an agent. After it, the agent's request got `REVOKED`, recorded in [docs/testnet.md](docs/testnet.md).
