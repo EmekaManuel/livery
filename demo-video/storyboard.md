@@ -1,6 +1,6 @@
 # Storyboard
 
-Final cut **2:56.6** (176.6 s), 1920x1080, 30 fps. Start times are positions in `final-demo.mp4`.
+Final cut **2:57.0** (177.0 s), 1920x1080, 30 fps. Start times are positions in `final-demo.mp4`.
 
 Shape: a story first (one bad night for Emmanuel's agent, clearly labelled a dramatization), then why the problem is everywhere and who needs a fix, then the same night replayed live on Concordium testnet, where each thing that went wrong is answered in the order it happened, and a bookend that returns to 2:47 a.m.
 
