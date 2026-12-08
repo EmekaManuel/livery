@@ -1,18 +1,160 @@
 {
  "id": "livery",
  "text": "That's why we built Livery. A gate for x four oh two APIs on Concordium. Sellers know which agent is calling. Owners get limits, and an off switch.",
- "hash": "17caaad8a25c5507",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "e9cc470e4116f1d5",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "That's",
    "start": 0,
-   "end": 0.24
+   "end": 0.262
   },
   {
    "w": "why",
-   "start": 0.28,
+   "start": 0.29,
+   "end": 0.374
+  },
+  {
+   "w": "we",
+   "start": 0.449,
+   "end": 0.598
+  },
+  {
+   "w": "built",
+   "start": 0.636,
+   "end": 0.822
+  },
+  {
+   "w": "Livery.",
+   "start": 0.897,
+   "end": 1.57
+  },
+  {
+   "w": "A",
+   "start": 1.72,
+   "end": 1.869
+  },
+  {
+   "w": "gate",
+   "start": 1.914,
+   "end": 2.093
+  },
+  {
+   "w": "for",
+   "start": 2.15,
+   "end": 2.318
+  },
+  {
+   "w": "x",
+   "start": 2.43,
+   "end": 2.542
+  },
+  {
+   "w": "four",
+   "start": 2.572,
+   "end": 2.692
+  },
+  {
+   "w": "oh",
+   "start": 2.741,
+   "end": 2.841
+  },
+  {
+   "w": "two",
+   "start": 2.86,
+   "end": 2.916
+  },
+  {
+   "w": "APIs",
+   "start": 3.036,
+   "end": 3.514
+  },
+  {
+   "w": "on",
+   "start": 3.589,
+   "end": 3.738
+  },
+  {
+   "w": "Concordium.",
+   "start": 3.794,
+   "end": 4.411
+  },
+  {
+   "w": "Sellers",
+   "start": 4.523,
+   "end": 5.308
+  },
+  {
+   "w": "know",
+   "start": 5.353,
+   "end": 5.533
+  },
+  {
+   "w": "which",
+   "start": 5.595,
+   "end": 5.907
+  },
+  {
+   "w": "agent",
+   "start": 5.981,
+   "end": 6.355
+  },
+  {
+   "w": "is",
+   "start": 6.405,
+   "end": 6.505
+  },
+  {
+   "w": "calling.",
+   "start": 6.561,
+   "end": 7.028
+  },
+  {
+   "w": "Owners",
+   "start": 7.135,
+   "end": 7.776
+  },
+  {
+   "w": "get",
+   "start": 7.813,
+   "end": 7.925
+  },
+  {
+   "w": "limits,",
+   "start": 8,
+   "end": 8.785
+  },
+  {
+   "w": "and",
+   "start": 8.869,
+   "end": 9.121
+  },
+  {
+   "w": "an",
+   "start": 9.171,
+   "end": 9.271
+  },
+  {
+   "w": "off",
+   "start": 9.327,
+   "end": 9.495
+  },
+  {
+   "w": "switch.",
+   "start": 9.549,
+   "end": 9.944
+  }
+ ],
+ "rawWords": [
+  {
+   "w": "That's",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "w": "why",
+   "start": 0.31,
    "end": 0.4
   },
   {
@@ -27,123 +169,124 @@
   },
   {
    "w": "Livery.",
-   "start": 0.92,
-   "end": 1.44
+   "start": 0.96,
+   "end": 1.68
   },
   {
    "w": "A",
-   "start": 1.48,
-   "end": 1.52
-  },
-  {
-   "w": "gate",
-   "start": 1.584,
-   "end": 1.84
-  },
-  {
-   "w": "for",
-   "start": 1.88,
+   "start": 1.84,
    "end": 2
   },
   {
+   "w": "gate",
+   "start": 2.048,
+   "end": 2.24
+  },
+  {
+   "w": "for",
+   "start": 2.3,
+   "end": 2.48
+  },
+  {
    "w": "x",
-   "start": 2.2,
-   "end": 2.4
+   "start": 2.6,
+   "end": 2.72
   },
   {
    "w": "four",
-   "start": 2.448,
-   "end": 2.64
-  },
-  {
-   "w": "oh",
-   "start": 2.693,
-   "end": 2.8
-  },
-  {
-   "w": "two",
-   "start": 2.82,
+   "start": 2.752,
    "end": 2.88
   },
   {
+   "w": "oh",
+   "start": 2.933,
+   "end": 3.04
+  },
+  {
+   "w": "two",
+   "start": 3.06,
+   "end": 3.12
+  },
+  {
    "w": "APIs",
-   "start": 3.008,
-   "end": 3.52
+   "start": 3.248,
+   "end": 3.76
   },
   {
    "w": "on",
-   "start": 3.573,
-   "end": 3.68
+   "start": 3.84,
+   "end": 4
   },
   {
    "w": "Concordium.",
-   "start": 3.74,
-   "end": 4.48
+   "start": 4.06,
+   "end": 4.72
   },
   {
    "w": "Sellers",
-   "start": 4.54,
-   "end": 4.96
+   "start": 4.84,
+   "end": 5.68
   },
   {
    "w": "know",
-   "start": 4.992,
-   "end": 5.12
+   "start": 5.728,
+   "end": 5.92
   },
   {
    "w": "which",
-   "start": 5.173,
-   "end": 5.44
+   "start": 5.987,
+   "end": 6.32
   },
   {
    "w": "agent",
-   "start": 5.507,
-   "end": 5.84
+   "start": 6.4,
+   "end": 6.8
   },
   {
    "w": "is",
-   "start": 5.893,
-   "end": 6
-  },
-  {
-   "w": "calling.",
-   "start": 6.05,
-   "end": 6.56
-  },
-  {
-   "w": "Owners",
-   "start": 6.617,
+   "start": 6.853,
    "end": 6.96
   },
   {
+   "w": "calling.",
+   "start": 7.02,
+   "end": 7.52
+  },
+  {
+   "w": "Owners",
+   "start": 7.634,
+   "end": 8.32
+  },
+  {
    "w": "get",
-   "start": 7,
-   "end": 7.12
+   "start": 8.36,
+   "end": 8.48
   },
   {
    "w": "limits,",
-   "start": 7.177,
-   "end": 7.76
+   "start": 8.56,
+   "end": 9.4
   },
   {
    "w": "and",
-   "start": 7.82,
-   "end": 8
+   "start": 9.49,
+   "end": 9.76
   },
   {
    "w": "an",
-   "start": 8.053,
-   "end": 8.16
+   "start": 9.813,
+   "end": 9.92
   },
   {
    "w": "off",
-   "start": 8.22,
-   "end": 8.4
+   "start": 9.98,
+   "end": 10.16
   },
   {
    "w": "switch.",
-   "start": 8.469,
-   "end": 9.04
+   "start": 10.217,
+   "end": 10.64
   }
- ]
+ ],
+ "tempo": 1.07
 }

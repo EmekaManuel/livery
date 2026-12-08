@@ -1,10 +1,82 @@
 {
  "id": "story-5",
  "text": "Three oh four. A bug sends Scout after the two-C-C-D report. Again. And again.",
- "hash": "1e040efc78c47f3c",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "2f23ab222aa9a026",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
+  {
+   "w": "Three",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "w": "oh",
+   "start": 0.224,
+   "end": 0.374
+  },
+  {
+   "w": "four.",
+   "start": 0.419,
+   "end": 0.673
+  },
+  {
+   "w": "A",
+   "start": 0.897,
+   "end": 1.121
+  },
+  {
+   "w": "bug",
+   "start": 1.196,
+   "end": 1.421
+  },
+  {
+   "w": "sends",
+   "start": 1.483,
+   "end": 1.794
+  },
+  {
+   "w": "Scout",
+   "start": 1.894,
+   "end": 2.393
+  },
+  {
+   "w": "after",
+   "start": 2.442,
+   "end": 2.692
+  },
+  {
+   "w": "the",
+   "start": 2.729,
+   "end": 2.841
+  },
+  {
+   "w": "two-C-C-D",
+   "start": 2.879,
+   "end": 3.514
+  },
+  {
+   "w": "report.",
+   "start": 3.589,
+   "end": 4.112
+  },
+  {
+   "w": "Again.",
+   "start": 4.262,
+   "end": 5.308
+  },
+  {
+   "w": "And",
+   "start": 5.383,
+   "end": 5.607
+  },
+  {
+   "w": "again.",
+   "start": 5.682,
+   "end": 6.355
+  }
+ ],
+ "rawWords": [
   {
    "w": "Three",
    "start": 0,
@@ -12,68 +84,69 @@
   },
   {
    "w": "oh",
-   "start": 0.267,
-   "end": 0.48
+   "start": 0.24,
+   "end": 0.4
   },
   {
    "w": "four.",
-   "start": 0.544,
-   "end": 0.96
+   "start": 0.448,
+   "end": 0.72
   },
   {
    "w": "A",
-   "start": 1,
-   "end": 1.04
+   "start": 0.96,
+   "end": 1.2
   },
   {
    "w": "bug",
-   "start": 1.14,
-   "end": 1.44
+   "start": 1.28,
+   "end": 1.52
   },
   {
    "w": "sends",
-   "start": 1.507,
-   "end": 1.84
+   "start": 1.587,
+   "end": 1.92
   },
   {
    "w": "Scout",
-   "start": 1.907,
-   "end": 2.24
+   "start": 2.027,
+   "end": 2.56
   },
   {
    "w": "after",
-   "start": 2.32,
-   "end": 2.72
+   "start": 2.613,
+   "end": 2.88
   },
   {
    "w": "the",
-   "start": 2.74,
-   "end": 2.8
+   "start": 2.92,
+   "end": 3.04
   },
   {
    "w": "two-C-C-D",
-   "start": 2.86,
-   "end": 3.52
+   "start": 3.08,
+   "end": 3.76
   },
   {
    "w": "report.",
-   "start": 3.6,
-   "end": 4.24
+   "start": 3.84,
+   "end": 4.4
   },
   {
    "w": "Again.",
-   "start": 4.32,
-   "end": 4.8
+   "start": 4.56,
+   "end": 5.68
   },
   {
    "w": "And",
-   "start": 4.9,
-   "end": 5.2
+   "start": 5.76,
+   "end": 6
   },
   {
    "w": "again.",
-   "start": 5.293,
-   "end": 6
+   "start": 6.08,
+   "end": 6.8
   }
- ]
+ ],
+ "tempo": 1.07
 }

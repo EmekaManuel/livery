@@ -1,109 +1,212 @@
 {
  "id": "story-4",
  "text": "Two fifty-two. Someone else starts calling the API... wearing Scout's badge. The payments are real, so the API serves them.",
- "hash": "04a9ba4f6cee89a6",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "f4e4567e3367cadf",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "Two",
    "start": 0,
-   "end": 0.16
+   "end": 0.075
   },
   {
    "w": "fifty-two.",
-   "start": 0.227,
-   "end": 1.24
+   "start": 0.124,
+   "end": 0.673
   },
   {
    "w": "Someone",
-   "start": 1.275,
-   "end": 1.52
+   "start": 0.804,
+   "end": 1.72
   },
   {
    "w": "else",
-   "start": 1.552,
-   "end": 1.68
+   "start": 1.794,
+   "end": 2.093
   },
   {
    "w": "starts",
-   "start": 1.737,
-   "end": 2.08
+   "start": 2.158,
+   "end": 2.542
   },
   {
    "w": "calling",
-   "start": 2.12,
-   "end": 2.4
+   "start": 2.589,
+   "end": 2.916
   },
   {
    "w": "the",
-   "start": 2.42,
-   "end": 2.48
+   "start": 2.953,
+   "end": 3.065
   },
   {
    "w": "API...",
-   "start": 2.64,
-   "end": 3.28
+   "start": 3.196,
+   "end": 4.411
   },
   {
    "w": "wearing",
-   "start": 3.32,
-   "end": 3.6
+   "start": 4.449,
+   "end": 4.71
   },
   {
    "w": "Scout's",
-   "start": 3.667,
-   "end": 4.16
+   "start": 4.773,
+   "end": 5.159
   },
   {
    "w": "badge.",
-   "start": 4.227,
-   "end": 4.72
+   "start": 5.221,
+   "end": 5.682
   },
   {
    "w": "The",
-   "start": 4.76,
-   "end": 4.88
+   "start": 5.813,
+   "end": 6.206
   },
   {
    "w": "payments",
-   "start": 4.933,
-   "end": 5.36
+   "start": 6.247,
+   "end": 6.579
   },
   {
    "w": "are",
-   "start": 5.4,
-   "end": 5.52
+   "start": 6.617,
+   "end": 6.729
   },
   {
    "w": "real,",
-   "start": 5.6,
-   "end": 6
+   "start": 6.789,
+   "end": 7.252
   },
   {
    "w": "so",
-   "start": 6.053,
-   "end": 6.16
+   "start": 7.302,
+   "end": 7.402
   },
   {
    "w": "the",
-   "start": 6.2,
-   "end": 6.32
+   "start": 7.439,
+   "end": 7.551
   },
   {
    "w": "API",
-   "start": 6.44,
-   "end": 6.8
+   "start": 7.664,
+   "end": 8
   },
   {
    "w": "serves",
-   "start": 6.869,
-   "end": 7.28
+   "start": 8.064,
+   "end": 8.449
   },
   {
    "w": "them.",
-   "start": 7.312,
-   "end": 7.68
+   "start": 8.508,
+   "end": 8.822
   }
- ]
+ ],
+ "rawWords": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "fifty-two.",
+   "start": 0.133,
+   "end": 0.72
+  },
+  {
+   "w": "Someone",
+   "start": 0.86,
+   "end": 1.84
+  },
+  {
+   "w": "else",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "w": "starts",
+   "start": 2.309,
+   "end": 2.72
+  },
+  {
+   "w": "calling",
+   "start": 2.77,
+   "end": 3.12
+  },
+  {
+   "w": "the",
+   "start": 3.16,
+   "end": 3.28
+  },
+  {
+   "w": "API...",
+   "start": 3.42,
+   "end": 4.72
+  },
+  {
+   "w": "wearing",
+   "start": 4.76,
+   "end": 5.04
+  },
+  {
+   "w": "Scout's",
+   "start": 5.107,
+   "end": 5.52
+  },
+  {
+   "w": "badge.",
+   "start": 5.587,
+   "end": 6.08
+  },
+  {
+   "w": "The",
+   "start": 6.22,
+   "end": 6.64
+  },
+  {
+   "w": "payments",
+   "start": 6.684,
+   "end": 7.04
+  },
+  {
+   "w": "are",
+   "start": 7.08,
+   "end": 7.2
+  },
+  {
+   "w": "real,",
+   "start": 7.264,
+   "end": 7.76
+  },
+  {
+   "w": "so",
+   "start": 7.813,
+   "end": 7.92
+  },
+  {
+   "w": "the",
+   "start": 7.96,
+   "end": 8.08
+  },
+  {
+   "w": "API",
+   "start": 8.2,
+   "end": 8.56
+  },
+  {
+   "w": "serves",
+   "start": 8.629,
+   "end": 9.04
+  },
+  {
+   "w": "them.",
+   "start": 9.104,
+   "end": 9.44
+  }
+ ],
+ "tempo": 1.07
 }

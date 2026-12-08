@@ -1,10 +1,57 @@
 {
  "id": "explorer",
  "text": "And that proof is public. Anyone can check it.",
- "hash": "09f6ba205b90d13b",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "cbb76de0c98d1b63",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
+  {
+   "w": "And",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "w": "that",
+   "start": 0.179,
+   "end": 0.299
+  },
+  {
+   "w": "proof",
+   "start": 0.336,
+   "end": 0.523
+  },
+  {
+   "w": "is",
+   "start": 0.573,
+   "end": 0.673
+  },
+  {
+   "w": "public.",
+   "start": 0.726,
+   "end": 1.121
+  },
+  {
+   "w": "Anyone",
+   "start": 1.175,
+   "end": 1.495
+  },
+  {
+   "w": "can",
+   "start": 1.533,
+   "end": 1.645
+  },
+  {
+   "w": "check",
+   "start": 1.682,
+   "end": 1.869
+  },
+  {
+   "w": "it.",
+   "start": 1.919,
+   "end": 2.168
+  }
+ ],
+ "rawWords": [
   {
    "w": "And",
    "start": 0,
@@ -17,38 +64,39 @@
   },
   {
    "w": "proof",
-   "start": 0.373,
-   "end": 0.64
+   "start": 0.36,
+   "end": 0.56
   },
   {
    "w": "is",
-   "start": 0.693,
-   "end": 0.8
+   "start": 0.613,
+   "end": 0.72
   },
   {
    "w": "public.",
-   "start": 0.869,
-   "end": 1.64
+   "start": 0.777,
+   "end": 1.2
   },
   {
    "w": "Anyone",
-   "start": 1.691,
-   "end": 2
+   "start": 1.257,
+   "end": 1.6
   },
   {
    "w": "can",
-   "start": 2.06,
-   "end": 2.24
+   "start": 1.64,
+   "end": 1.76
   },
   {
    "w": "check",
-   "start": 2.28,
-   "end": 2.48
+   "start": 1.8,
+   "end": 2
   },
   {
    "w": "it.",
-   "start": 2.56,
-   "end": 2.88
+   "start": 2.053,
+   "end": 2.32
   }
- ]
+ ],
+ "tempo": 1.07
 }

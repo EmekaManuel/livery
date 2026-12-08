@@ -1,10 +1,52 @@
 {
  "id": "paused",
  "text": "Scout's next call? Refused. Paused by its owner.",
- "hash": "ee48ba6853c5884d",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "3671f4746e3c8d6c",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
+  {
+   "w": "Scout's",
+   "start": 0,
+   "end": 0.374
+  },
+  {
+   "w": "next",
+   "start": 0.434,
+   "end": 0.673
+  },
+  {
+   "w": "call?",
+   "start": 0.733,
+   "end": 1.047
+  },
+  {
+   "w": "Refused.",
+   "start": 1.215,
+   "end": 2.206
+  },
+  {
+   "w": "Paused",
+   "start": 2.268,
+   "end": 2.542
+  },
+  {
+   "w": "by",
+   "start": 2.592,
+   "end": 2.692
+  },
+  {
+   "w": "its",
+   "start": 2.748,
+   "end": 2.916
+  },
+  {
+   "w": "owner.",
+   "start": 2.965,
+   "end": 3.29
+  }
+ ],
+ "rawWords": [
   {
    "w": "Scout's",
    "start": 0,
@@ -12,38 +54,39 @@
   },
   {
    "w": "next",
-   "start": 0.448,
-   "end": 0.64
+   "start": 0.464,
+   "end": 0.72
   },
   {
    "w": "call?",
-   "start": 0.736,
-   "end": 1.44
+   "start": 0.784,
+   "end": 1.12
   },
   {
    "w": "Refused.",
-   "start": 1.52,
-   "end": 2.4
+   "start": 1.3,
+   "end": 2.36
   },
   {
    "w": "Paused",
-   "start": 2.48,
-   "end": 2.8
+   "start": 2.427,
+   "end": 2.72
   },
   {
    "w": "by",
-   "start": 2.88,
-   "end": 3.04
+   "start": 2.773,
+   "end": 2.88
   },
   {
    "w": "its",
-   "start": 3.1,
-   "end": 3.28
+   "start": 2.94,
+   "end": 3.12
   },
   {
    "w": "owner.",
-   "start": 3.347,
-   "end": 3.84
+   "start": 3.173,
+   "end": 3.52
   }
- ]
+ ],
+ "tempo": 1.07
 }

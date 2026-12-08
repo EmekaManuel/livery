@@ -8,10 +8,26 @@ import { execFileSync } from "node:child_process";
 const R = new URL("../", import.meta.url).pathname;
 const KEY = readFileSync(`${R}.env`, "utf8").match(/ELEVENLABS_API_KEY=(\S+)/)?.[1];
 if (!KEY) throw new Error("ELEVENLABS_API_KEY is missing from demo-video/.env");
-const VOICE = process.env.VOICE_ID ?? "J8nQooHdFHNtqTJhRnnF"; // Altair - Confident British Narrator
+const VOICE = process.env.VOICE_ID ?? "fnFGkSWV75kyvsWuj8Oc"; // Emeka Manuel (cloned). Altair was J8nQooHdFHNtqTJhRnnF
 const MODEL = process.env.TTS_MODEL ?? "eleven_v3";
 const lines = JSON.parse(readFileSync(`${R}assets/script.json`, "utf8"));
-const only = process.argv.slice(2);
+const TEMPO = Number(process.env.TEMPO ?? 1.07); // narration is sped up this much, pitch kept, to fit 3 minutes
+const local = process.argv.includes("--local"); // only remake the WAVs and timings from the downloaded MP3s
+const only = process.argv.slice(2).filter((a) => a !== "--local");
+
+/** MP3 -> 48 kHz WAV at TEMPO; word times scaled to match. */
+function finish(base, raw) {
+  execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-i", `${base}.mp3`, "-af", `atempo=${TEMPO}`, "-ar", "48000", "-ac", "1", `${base}.wav`]);
+  const meta = JSON.parse(readFileSync(raw, "utf8"));
+  meta.tempo = TEMPO;
+  meta.words = meta.rawWords.map((w) => ({ w: w.w, start: +(w.start / TEMPO).toFixed(3), end: +(w.end / TEMPO).toFixed(3) }));
+  writeFileSync(`${base}.json`, JSON.stringify(meta, null, 1));
+}
+if (local) {
+  for (const { id } of lines) { const base = `${R}assets/vo11/${id}`; const m = JSON.parse(readFileSync(`${base}.json`, "utf8")); if (!m.rawWords) { m.rawWords = m.words; writeFileSync(`${base}.json`, JSON.stringify(m, null, 1)); } finish(base, `${base}.json`); }
+  console.log("retimed at", TEMPO);
+  process.exit(0);
+}
 
 for (const { id, text } of lines) {
   if (only.length && !only.includes(id)) continue;
@@ -36,8 +52,8 @@ for (const { id, text } of lines) {
     cur.w += ch; cur.end = a.character_end_times_seconds[i];
   });
   if (cur) words.push(cur);
-  writeFileSync(`${base}.json`, JSON.stringify({ id, text, hash, voice: VOICE, model: MODEL, words }, null, 1));
-  execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-i", `${base}.mp3`, "-ar", "48000", "-ac", "1", `${base}.wav`]);
+  writeFileSync(`${base}.json`, JSON.stringify({ id, text, hash, voice: VOICE, model: MODEL, rawWords: words }, null, 1));
+  finish(base, `${base}.json`);
   const dur = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", `${base}.wav`]).toString().trim();
   console.log(id, `${dur}s`, `${words.length} words`, `last word ends ${words.at(-1)?.end}`);
 }

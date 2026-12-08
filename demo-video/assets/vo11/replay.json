@@ -1,54 +1,102 @@
 {
  "id": "replay",
  "text": "So let's replay Emmanuel's night. Live, on Concordium testnet.",
- "hash": "9769ea8adec5185b",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "de33671016ca1b8e",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "So",
    "start": 0,
-   "end": 0.08
+   "end": 0.15
   },
   {
    "w": "let's",
-   "start": 0.14,
+   "start": 0.187,
+   "end": 0.374
+  },
+  {
+   "w": "replay",
+   "start": 0.427,
+   "end": 0.748
+  },
+  {
+   "w": "Emmanuel's",
+   "start": 0.806,
+   "end": 1.346
+  },
+  {
+   "w": "night.",
+   "start": 1.395,
+   "end": 1.72
+  },
+  {
+   "w": "Live,",
+   "start": 1.869,
+   "end": 2.467
+  },
+  {
+   "w": "on",
+   "start": 2.567,
+   "end": 2.766
+  },
+  {
+   "w": "Concordium",
+   "start": 2.822,
+   "end": 3.364
+  },
+  {
+   "w": "testnet.",
+   "start": 3.424,
+   "end": 4.037
+  }
+ ],
+ "rawWords": [
+  {
+   "w": "So",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "w": "let's",
+   "start": 0.2,
    "end": 0.4
   },
   {
    "w": "replay",
-   "start": 0.469,
-   "end": 0.88
+   "start": 0.457,
+   "end": 0.8
   },
   {
    "w": "Emmanuel's",
-   "start": 0.951,
-   "end": 1.6
+   "start": 0.862,
+   "end": 1.44
   },
   {
    "w": "night.",
-   "start": 1.667,
-   "end": 2.36
+   "start": 1.493,
+   "end": 1.84
   },
   {
    "w": "Live,",
-   "start": 2.432,
-   "end": 2.721
+   "start": 2,
+   "end": 2.64
   },
   {
    "w": "on",
-   "start": 2.8,
+   "start": 2.747,
    "end": 2.96
   },
   {
    "w": "Concordium",
-   "start": 3.03,
-   "end": 3.76
+   "start": 3.02,
+   "end": 3.6
   },
   {
    "w": "testnet.",
-   "start": 3.856,
-   "end": 4.88
+   "start": 3.664,
+   "end": 4.32
   }
- ]
+ ],
+ "tempo": 1.07
 }

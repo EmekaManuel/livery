@@ -1,54 +1,102 @@
 {
  "id": "resumed",
  "text": "One more click, and Scout is back to work.",
- "hash": "1852fa16de34c844",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "d36ea3aebdbfdfe1",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "One",
    "start": 0,
-   "end": 0.08
+   "end": 0.15
   },
   {
    "w": "more",
-   "start": 0.128,
+   "start": 0.179,
+   "end": 0.299
+  },
+  {
+   "w": "click,",
+   "start": 0.349,
+   "end": 0.748
+  },
+  {
+   "w": "and",
+   "start": 0.785,
+   "end": 0.897
+  },
+  {
+   "w": "Scout",
+   "start": 0.96,
+   "end": 1.271
+  },
+  {
+   "w": "is",
+   "start": 1.296,
+   "end": 1.346
+  },
+  {
+   "w": "back",
+   "start": 1.391,
+   "end": 1.57
+  },
+  {
+   "w": "to",
+   "start": 1.62,
+   "end": 1.72
+  },
+  {
+   "w": "work.",
+   "start": 1.794,
+   "end": 2.243
+  }
+ ],
+ "rawWords": [
+  {
+   "w": "One",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "w": "more",
+   "start": 0.192,
    "end": 0.32
   },
   {
    "w": "click,",
-   "start": 0.387,
-   "end": 0.88
+   "start": 0.373,
+   "end": 0.8
   },
   {
    "w": "and",
-   "start": 0.92,
-   "end": 1.04
+   "start": 0.84,
+   "end": 0.96
   },
   {
    "w": "Scout",
-   "start": 1.107,
-   "end": 1.44
+   "start": 1.027,
+   "end": 1.36
   },
   {
    "w": "is",
-   "start": 1.493,
-   "end": 1.6
+   "start": 1.387,
+   "end": 1.44
   },
   {
    "w": "back",
-   "start": 1.632,
-   "end": 1.76
+   "start": 1.488,
+   "end": 1.68
   },
   {
    "w": "to",
-   "start": 1.813,
-   "end": 1.92
+   "start": 1.733,
+   "end": 1.84
   },
   {
    "w": "work.",
-   "start": 2,
-   "end": 2.56
+   "start": 1.92,
+   "end": 2.4
   }
- ]
+ ],
+ "tempo": 1.07
 }

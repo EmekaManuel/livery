@@ -1,38 +1,125 @@
 {
  "id": "pause",
  "text": "And the off switch. Emmanuel pauses Scout from his console. One sponsored transaction. He pays no fee.",
- "hash": "b90be4607c74b187",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "a2522b5f16af51dc",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "And",
    "start": 0,
-   "end": 0.24
+   "end": 0.15
   },
   {
    "w": "the",
-   "start": 0.28,
-   "end": 0.4
+   "start": 0.168,
+   "end": 0.224
   },
   {
    "w": "off",
-   "start": 0.46,
-   "end": 0.64
+   "start": 0.28,
+   "end": 0.449
   },
   {
    "w": "switch.",
-   "start": 0.709,
-   "end": 1.2
+   "start": 0.513,
+   "end": 0.972
   },
   {
    "w": "Emmanuel",
-   "start": 1.28,
-   "end": 1.92
+   "start": 1.072,
+   "end": 1.869
   },
   {
    "w": "pauses",
-   "start": 1.989,
+   "start": 1.922,
+   "end": 2.243
+  },
+  {
+   "w": "Scout",
+   "start": 2.306,
+   "end": 2.617
+  },
+  {
+   "w": "from",
+   "start": 2.647,
+   "end": 2.766
+  },
+  {
+   "w": "his",
+   "start": 2.804,
+   "end": 2.916
+  },
+  {
+   "w": "console.",
+   "start": 2.981,
+   "end": 3.514
+  },
+  {
+   "w": "One",
+   "start": 3.645,
+   "end": 4.037
+  },
+  {
+   "w": "sponsored",
+   "start": 4.082,
+   "end": 4.486
+  },
+  {
+   "w": "transaction.",
+   "start": 4.542,
+   "end": 5.234
+  },
+  {
+   "w": "He",
+   "start": 5.334,
+   "end": 5.533
+  },
+  {
+   "w": "pays",
+   "start": 5.607,
+   "end": 5.907
+  },
+  {
+   "w": "no",
+   "start": 6.031,
+   "end": 6.28
+  },
+  {
+   "w": "fee.",
+   "start": 6.355,
+   "end": 6.654
+  }
+ ],
+ "rawWords": [
+  {
+   "w": "And",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "w": "the",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "w": "off",
+   "start": 0.3,
+   "end": 0.48
+  },
+  {
+   "w": "switch.",
+   "start": 0.549,
+   "end": 1.04
+  },
+  {
+   "w": "Emmanuel",
+   "start": 1.147,
+   "end": 2
+  },
+  {
+   "w": "pauses",
+   "start": 2.057,
    "end": 2.4
   },
   {
@@ -42,53 +129,54 @@
   },
   {
    "w": "from",
-   "start": 2.816,
-   "end": 2.88
+   "start": 2.832,
+   "end": 2.96
   },
   {
    "w": "his",
-   "start": 2.92,
-   "end": 3.04
+   "start": 3,
+   "end": 3.12
   },
   {
    "w": "console.",
-   "start": 3.1,
-   "end": 3.6
+   "start": 3.19,
+   "end": 3.76
   },
   {
    "w": "One",
-   "start": 3.68,
-   "end": 3.92
+   "start": 3.9,
+   "end": 4.32
   },
   {
    "w": "sponsored",
-   "start": 3.968,
-   "end": 4.4
+   "start": 4.368,
+   "end": 4.8
   },
   {
    "w": "transaction.",
-   "start": 4.46,
-   "end": 5.121
+   "start": 4.86,
+   "end": 5.6
   },
   {
    "w": "He",
-   "start": 5.2,
-   "end": 5.36
+   "start": 5.707,
+   "end": 5.92
   },
   {
    "w": "pays",
-   "start": 5.44,
-   "end": 5.76
+   "start": 6,
+   "end": 6.32
   },
   {
    "w": "no",
-   "start": 5.84,
-   "end": 6
+   "start": 6.453,
+   "end": 6.72
   },
   {
    "w": "fee.",
-   "start": 6.08,
-   "end": 6.64
+   "start": 6.8,
+   "end": 7.12
   }
- ]
+ ],
+ "tempo": 1.07
 }

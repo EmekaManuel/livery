@@ -1,10 +1,92 @@
 {
  "id": "story-2",
  "text": "Scout is buying market data for him. Ten cents a call, paid from its own wallet.",
- "hash": "d864e22a28ffcb1b",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "1466d687b02db12c",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
+  {
+   "w": "Scout",
+   "start": 0,
+   "end": 0.374
+  },
+  {
+   "w": "is",
+   "start": 0.423,
+   "end": 0.523
+  },
+  {
+   "w": "buying",
+   "start": 0.555,
+   "end": 0.748
+  },
+  {
+   "w": "market",
+   "start": 0.791,
+   "end": 1.047
+  },
+  {
+   "w": "data",
+   "start": 1.092,
+   "end": 1.271
+  },
+  {
+   "w": "for",
+   "start": 1.308,
+   "end": 1.421
+  },
+  {
+   "w": "him.",
+   "start": 1.458,
+   "end": 2.019
+  },
+  {
+   "w": "Ten",
+   "start": 2.056,
+   "end": 2.168
+  },
+  {
+   "w": "cents",
+   "start": 2.218,
+   "end": 2.467
+  },
+  {
+   "w": "a",
+   "start": 2.505,
+   "end": 2.542
+  },
+  {
+   "w": "call,",
+   "start": 2.602,
+   "end": 2.991
+  },
+  {
+   "w": "paid",
+   "start": 3.036,
+   "end": 3.215
+  },
+  {
+   "w": "from",
+   "start": 3.245,
+   "end": 3.364
+  },
+  {
+   "w": "its",
+   "start": 3.421,
+   "end": 3.589
+  },
+  {
+   "w": "own",
+   "start": 3.645,
+   "end": 3.813
+  },
+  {
+   "w": "wallet.",
+   "start": 3.866,
+   "end": 4.561
+  }
+ ],
+ "rawWords": [
   {
    "w": "Scout",
    "start": 0,
@@ -17,73 +99,74 @@
   },
   {
    "w": "buying",
-   "start": 0.617,
-   "end": 0.96
+   "start": 0.594,
+   "end": 0.8
   },
   {
    "w": "market",
-   "start": 1.029,
-   "end": 1.44
+   "start": 0.846,
+   "end": 1.12
   },
   {
    "w": "data",
-   "start": 1.52,
-   "end": 1.84
+   "start": 1.168,
+   "end": 1.36
   },
   {
    "w": "for",
-   "start": 1.88,
-   "end": 2
+   "start": 1.4,
+   "end": 1.52
   },
   {
    "w": "him.",
-   "start": 2.06,
-   "end": 2.32
+   "start": 1.56,
+   "end": 2.16
   },
   {
    "w": "Ten",
-   "start": 2.4,
-   "end": 2.64
+   "start": 2.2,
+   "end": 2.32
   },
   {
    "w": "cents",
-   "start": 2.693,
-   "end": 2.96
+   "start": 2.373,
+   "end": 2.64
   },
   {
    "w": "a",
-   "start": 3,
-   "end": 3.04
+   "start": 2.68,
+   "end": 2.72
   },
   {
    "w": "call,",
-   "start": 3.104,
-   "end": 3.6
+   "start": 2.784,
+   "end": 3.2
   },
   {
    "w": "paid",
-   "start": 3.664,
-   "end": 3.92
+   "start": 3.248,
+   "end": 3.44
   },
   {
    "w": "from",
-   "start": 3.968,
-   "end": 4.16
+   "start": 3.472,
+   "end": 3.6
   },
   {
    "w": "its",
-   "start": 4.22,
-   "end": 4.4
+   "start": 3.66,
+   "end": 3.84
   },
   {
    "w": "own",
-   "start": 4.48,
-   "end": 4.72
+   "start": 3.9,
+   "end": 4.08
   },
   {
    "w": "wallet.",
-   "start": 4.8,
-   "end": 5.68
+   "start": 4.137,
+   "end": 4.88
   }
- ]
+ ],
+ "tempo": 1.07
 }

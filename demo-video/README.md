@@ -1,6 +1,6 @@
 # Livery demo video
 
-`final-demo.mp4` is the demo for the submission: 2 minutes 57 seconds, 1920x1080, 30 fps, H.264 and AAC, with an English subtitle track (`final-demo.srt` has the same text).
+`final-demo.mp4` is the demo for the submission: 2 minutes 58 seconds, 1920x1080, 30 fps, H.264 and AAC, with an English subtitle track (`final-demo.srt` has the same text).
 
 It opens with a story: one night in which Emmanuel's AI agent, Scout, has its wallet key leaked, is impersonated, and gets stuck in a buying loop, while its owner has no way to stop it. That part is motion graphics and is labelled **A dramatization** on screen. The video then replays the same night live on Concordium testnet with Livery in front of the API, answering each failure in the order it happened. It closes back at 2:47 a.m.
 
@@ -25,7 +25,7 @@ It opens with a story: one night in which Emmanuel's AI agent, Scout, has its wa
 
 ## Sound
 
-- Narration: ElevenLabs, voice **Altair**, model `eleven_v3`. A speech-to-text pass over the final mix matched the script.
+- Narration: the author's own voice, cloned in ElevenLabs ("Emeka Manuel"), model `eleven_v3`, sped up 7% with pitch kept (`TEMPO` in `scripts/tts.mjs`) to fit three minutes. A speech-to-text pass over the final mix matched the script. The earlier Altair takes are kept locally in `assets/vo11-altair/`.
 - Music: composed for this cut by ElevenLabs Music from a section plan (`assets/music-plan.json`) that follows the timeline. Instrumental, confirmed by transcription.
 - Effects: four from ElevenLabs (boom, glitch, thud, rewind) and small synthesised interface sounds (`scripts/lib.mjs`).
 - Mix: voice compressed and up front, music ducked under it, -16 LUFS integrated.

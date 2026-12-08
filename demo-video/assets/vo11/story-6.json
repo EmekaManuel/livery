@@ -1,10 +1,132 @@
 {
  "id": "story-6",
  "text": "By morning, the wallet is empty. Scout's name is on calls it never made. And Emmanuel had no way to stop any of it.",
- "hash": "e7e532a76ba40622",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "dd5aa9b48add7500",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
+  {
+   "w": "By",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "w": "morning,",
+   "start": 0.206,
+   "end": 0.673
+  },
+  {
+   "w": "the",
+   "start": 0.71,
+   "end": 0.822
+  },
+  {
+   "w": "wallet",
+   "start": 0.865,
+   "end": 1.121
+  },
+  {
+   "w": "is",
+   "start": 1.147,
+   "end": 1.196
+  },
+  {
+   "w": "empty.",
+   "start": 1.271,
+   "end": 2.168
+  },
+  {
+   "w": "Scout's",
+   "start": 2.255,
+   "end": 2.766
+  },
+  {
+   "w": "name",
+   "start": 2.826,
+   "end": 3.065
+  },
+  {
+   "w": "is",
+   "start": 3.091,
+   "end": 3.14
+  },
+  {
+   "w": "on",
+   "start": 3.215,
+   "end": 3.364
+  },
+  {
+   "w": "calls",
+   "start": 3.427,
+   "end": 3.738
+  },
+  {
+   "w": "it",
+   "start": 3.813,
+   "end": 3.963
+  },
+  {
+   "w": "never",
+   "start": 4.025,
+   "end": 4.336
+  },
+  {
+   "w": "made.",
+   "start": 4.411,
+   "end": 4.785
+  },
+  {
+   "w": "And",
+   "start": 4.916,
+   "end": 5.308
+  },
+  {
+   "w": "Emmanuel",
+   "start": 5.375,
+   "end": 5.907
+  },
+  {
+   "w": "had",
+   "start": 6,
+   "end": 6.28
+  },
+  {
+   "w": "no",
+   "start": 6.38,
+   "end": 6.579
+  },
+  {
+   "w": "way",
+   "start": 6.636,
+   "end": 6.804
+  },
+  {
+   "w": "to",
+   "start": 6.879,
+   "end": 7.028
+  },
+  {
+   "w": "stop",
+   "start": 7.103,
+   "end": 7.402
+  },
+  {
+   "w": "any",
+   "start": 7.495,
+   "end": 7.776
+  },
+  {
+   "w": "of",
+   "start": 7.85,
+   "end": 8
+  },
+  {
+   "w": "it.",
+   "start": 8.075,
+   "end": 8.374
+  }
+ ],
+ "rawWords": [
   {
    "w": "By",
    "start": 0,
@@ -12,118 +134,119 @@
   },
   {
    "w": "morning,",
-   "start": 0.23,
-   "end": 0.96
+   "start": 0.22,
+   "end": 0.72
   },
   {
    "w": "the",
-   "start": 1,
-   "end": 1.12
+   "start": 0.76,
+   "end": 0.88
   },
   {
    "w": "wallet",
-   "start": 1.166,
-   "end": 1.44
+   "start": 0.926,
+   "end": 1.2
   },
   {
    "w": "is",
-   "start": 1.467,
-   "end": 1.52
+   "start": 1.227,
+   "end": 1.28
   },
   {
    "w": "empty.",
-   "start": 1.587,
-   "end": 2.24
+   "start": 1.36,
+   "end": 2.32
   },
   {
    "w": "Scout's",
-   "start": 2.293,
-   "end": 2.64
-  },
-  {
-   "w": "name",
-   "start": 2.704,
+   "start": 2.413,
    "end": 2.96
   },
   {
-   "w": "is",
-   "start": 3.04,
-   "end": 3.2
+   "w": "name",
+   "start": 3.024,
+   "end": 3.28
   },
   {
-   "w": "on",
-   "start": 3.253,
+   "w": "is",
+   "start": 3.307,
    "end": 3.36
   },
   {
+   "w": "on",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
    "w": "calls",
-   "start": 3.453,
-   "end": 3.92
+   "start": 3.667,
+   "end": 4
   },
   {
    "w": "it",
-   "start": 4,
-   "end": 4.16
+   "start": 4.08,
+   "end": 4.24
   },
   {
    "w": "never",
-   "start": 4.2,
-   "end": 4.4
+   "start": 4.307,
+   "end": 4.64
   },
   {
    "w": "made.",
-   "start": 4.496,
-   "end": 5.08
+   "start": 4.72,
+   "end": 5.12
   },
   {
    "w": "And",
-   "start": 5.13,
-   "end": 5.28
+   "start": 5.26,
+   "end": 5.68
   },
   {
    "w": "Emmanuel",
-   "start": 5.351,
-   "end": 5.92
+   "start": 5.751,
+   "end": 6.32
   },
   {
    "w": "had",
-   "start": 6,
-   "end": 6.24
+   "start": 6.42,
+   "end": 6.72
   },
   {
    "w": "no",
-   "start": 6.32,
-   "end": 6.48
+   "start": 6.827,
+   "end": 7.04
   },
   {
    "w": "way",
-   "start": 6.58,
-   "end": 6.88
+   "start": 7.1,
+   "end": 7.28
   },
   {
    "w": "to",
-   "start": 6.96,
-   "end": 7.12
+   "start": 7.36,
+   "end": 7.52
   },
   {
    "w": "stop",
-   "start": 7.184,
-   "end": 7.44
-  },
-  {
-   "w": "any",
-   "start": 7.52,
-   "end": 7.76
-  },
-  {
-   "w": "of",
-   "start": 7.813,
+   "start": 7.6,
    "end": 7.92
   },
   {
+   "w": "any",
+   "start": 8.02,
+   "end": 8.32
+  },
+  {
+   "w": "of",
+   "start": 8.4,
+   "end": 8.56
+  },
+  {
    "w": "it.",
-   "start": 8,
-   "end": 8.48
+   "start": 8.64,
+   "end": 8.96
   }
- ]
+ ],
+ "tempo": 1.07
 }

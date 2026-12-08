@@ -1,124 +1,242 @@
 {
  "id": "buy",
  "text": "First, Scout's normal call. The gate sends a challenge. Scout signs it with the key behind its badge, and pays ten cents. Allowed.",
- "hash": "8aae53c8d7df2053",
- "voice": "J8nQooHdFHNtqTJhRnnF",
+ "hash": "a7b40de65a14dc0a",
+ "voice": "fnFGkSWV75kyvsWuj8Oc",
  "model": "eleven_v3",
  "words": [
   {
    "w": "First,",
    "start": 0,
-   "end": 0.56
+   "end": 0.449
   },
   {
    "w": "Scout's",
-   "start": 0.613,
-   "end": 0.96
+   "start": 0.549,
+   "end": 1.121
   },
   {
    "w": "normal",
-   "start": 1.017,
-   "end": 1.36
+   "start": 1.164,
+   "end": 1.421
   },
   {
    "w": "call.",
-   "start": 1.424,
-   "end": 1.8
+   "start": 1.495,
+   "end": 1.869
   },
   {
    "w": "The",
-   "start": 1.83,
-   "end": 1.92
+   "start": 1.981,
+   "end": 2.318
   },
   {
    "w": "gate",
-   "start": 2,
-   "end": 2.32
+   "start": 2.393,
+   "end": 2.692
   },
   {
    "w": "sends",
-   "start": 2.373,
-   "end": 2.64
+   "start": 2.741,
+   "end": 2.991
   },
   {
    "w": "a",
-   "start": 2.68,
-   "end": 2.72
+   "start": 3.028,
+   "end": 3.065
   },
   {
    "w": "challenge.",
-   "start": 2.784,
-   "end": 3.6
+   "start": 3.118,
+   "end": 3.664
   },
   {
    "w": "Scout",
-   "start": 3.64,
-   "end": 3.84
+   "start": 3.75,
+   "end": 4.187
   },
   {
    "w": "signs",
-   "start": 3.907,
-   "end": 4.24
+   "start": 4.25,
+   "end": 4.561
   },
   {
    "w": "it",
-   "start": 4.293,
-   "end": 4.4
+   "start": 4.61,
+   "end": 4.71
   },
   {
    "w": "with",
-   "start": 4.432,
-   "end": 4.56
+   "start": 4.755,
+   "end": 4.935
   },
   {
    "w": "the",
-   "start": 4.58,
-   "end": 4.64
+   "start": 4.953,
+   "end": 5.009
   },
   {
    "w": "key",
-   "start": 4.68,
-   "end": 4.8
+   "start": 5.084,
+   "end": 5.308
   },
   {
    "w": "behind",
-   "start": 4.857,
-   "end": 5.2
+   "start": 5.362,
+   "end": 5.682
   },
   {
    "w": "its",
-   "start": 5.26,
-   "end": 5.44
+   "start": 5.738,
+   "end": 5.907
   },
   {
    "w": "badge,",
-   "start": 5.507,
-   "end": 6
+   "start": 5.981,
+   "end": 6.43
   },
   {
    "w": "and",
-   "start": 6.04,
-   "end": 6.16
+   "start": 6.561,
+   "end": 6.953
   },
   {
    "w": "pays",
-   "start": 6.24,
-   "end": 6.56
+   "start": 7.028,
+   "end": 7.327
   },
   {
    "w": "ten",
-   "start": 6.62,
-   "end": 6.8
+   "start": 7.458,
+   "end": 7.85
   },
   {
    "w": "cents.",
-   "start": 6.893,
-   "end": 7.8
+   "start": 7.913,
+   "end": 8.299
   },
   {
    "w": "Allowed.",
-   "start": 7.855,
-   "end": 8.48
+   "start": 8.402,
+   "end": 9.196
   }
- ]
+ ],
+ "rawWords": [
+  {
+   "w": "First,",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "w": "Scout's",
+   "start": 0.587,
+   "end": 1.2
+  },
+  {
+   "w": "normal",
+   "start": 1.246,
+   "end": 1.52
+  },
+  {
+   "w": "call.",
+   "start": 1.6,
+   "end": 2
+  },
+  {
+   "w": "The",
+   "start": 2.12,
+   "end": 2.48
+  },
+  {
+   "w": "gate",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "w": "sends",
+   "start": 2.933,
+   "end": 3.2
+  },
+  {
+   "w": "a",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "w": "challenge.",
+   "start": 3.336,
+   "end": 3.92
+  },
+  {
+   "w": "Scout",
+   "start": 4.013,
+   "end": 4.48
+  },
+  {
+   "w": "signs",
+   "start": 4.547,
+   "end": 4.88
+  },
+  {
+   "w": "it",
+   "start": 4.933,
+   "end": 5.04
+  },
+  {
+   "w": "with",
+   "start": 5.088,
+   "end": 5.28
+  },
+  {
+   "w": "the",
+   "start": 5.3,
+   "end": 5.36
+  },
+  {
+   "w": "key",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "w": "behind",
+   "start": 5.737,
+   "end": 6.08
+  },
+  {
+   "w": "its",
+   "start": 6.14,
+   "end": 6.32
+  },
+  {
+   "w": "badge,",
+   "start": 6.4,
+   "end": 6.88
+  },
+  {
+   "w": "and",
+   "start": 7.02,
+   "end": 7.44
+  },
+  {
+   "w": "pays",
+   "start": 7.52,
+   "end": 7.84
+  },
+  {
+   "w": "ten",
+   "start": 7.98,
+   "end": 8.4
+  },
+  {
+   "w": "cents.",
+   "start": 8.467,
+   "end": 8.88
+  },
+  {
+   "w": "Allowed.",
+   "start": 8.99,
+   "end": 9.84
+  }
+ ],
+ "tempo": 1.07
 }
