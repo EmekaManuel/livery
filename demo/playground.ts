@@ -64,7 +64,14 @@ async function sellerReport(since: number): Promise<string[]> {
   return ["", "The seller's on-chain record is still being written; see the verdicts below."];
 }
 
-function run(scene: (typeof SCENES)[string]): Promise<{ ok: boolean; lines: string[] }> {
+/** The testnet node sometimes drops a lookup. That says nothing about the scene, so it is tried once more. */
+async function run(scene: (typeof SCENES)[string]): Promise<{ ok: boolean; lines: string[] }> {
+  const first = await runOnce(scene);
+  const flaky = !first.ok && first.lines.some((line) => /RegistryToolError|chain RPC failed|ECONNRESET/.test(line));
+  return flaky ? runOnce(scene) : first;
+}
+
+function runOnce(scene: (typeof SCENES)[string]): Promise<{ ok: boolean; lines: string[] }> {
   return new Promise((done) => {
     const child = node(scene.script, scene.args);
     let out = "";

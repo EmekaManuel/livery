@@ -7,6 +7,7 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 | | |
 |---|---|
 | Site | https://livery-wheat.vercel.app |
+| Playground | https://playground-production-b8e38d38.up.railway.app (four scenes against a throwaway testnet agent; limited, shared) |
 | Demo video | TODO(link to the 3-minute video) |
 | Real transactions | [Evidence page](https://livery-wheat.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
