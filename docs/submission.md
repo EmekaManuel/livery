@@ -12,7 +12,7 @@ It also tries to overspend, gets impersonated, has its wallet key stolen, and is
 
 **How it works.**
 
-1. The owner binds scout's key to their Concordium account (CIS-8), registers scout in the Agent Registry (CIS-8004)
+1. The owner binds scout's key to their Concordium account (CIS-8), registers scout in the Agent Registry (ERC-8004, Concordium's CIS-8004)
    with an Agent Card, and writes a spending mandate on chain: per call, per day, allowed sellers and payees, expiry,
    paused.
 2. On each request the gate demands a signature over the badge, audience, method, path and a one-time nonce. It checks
@@ -25,7 +25,11 @@ It also tries to overspend, gets impersonated, has its wallet key stolen, and is
 5. **Receipts and recall:** every verdict becomes a receipt whose Merkle root is anchored on chain. The owner's console
    lists incidents, and pauses or revokes with sponsored transactions. The agent's next request fails.
 
-**Concordium components.** Agent Registry (CIS-8004) and CIS-8 key bindings; the Verified by Concordium badge; the
+**Accountability.** This is the record the brief asks for under EU AI Act Article 12: every paid call and refusal is a
+receipt anchored on chain, incidents name the offending account, and the badge leads from the agent to a verified,
+accountable owner. It supports record keeping; it is not a compliance claim, and a seller can still leave receipts out.
+
+**Concordium components.** Agent Registry (ERC-8004 / CIS-8004) and CIS-8 key bindings; the Verified by Concordium badge; the
 Agent Registry MCP server for lookups and unsigned transactions; x402 payments in native CCD with our own
 fee-sponsoring facilitator; sponsored transactions for the owner's actions; 2-of-3 account keys; and our own smart
 contract, the Livery Ledger, testnet instance `<13248,0>`.
@@ -82,12 +86,21 @@ way to recall it.
 
 **What is left to build.**
 
-1. One network setting for mainnet. The code refuses anything but testnet today.
-2. The guard and fee sponsor on separate infrastructure, with keys in a secrets manager or HSM.
-3. Owners signing in their own Concordium wallet; the console holds a wallet file today.
-4. Our own registry access and shared state, so several gate instances enforce one daily cap.
-5. A verifiable build and an independent review of the Ledger contract.
-6. A pilot: one owner, one seller, a low daily cap.
+In order, each step with what shows it is done:
+
+1. **Separate the keys.** Guard and fee sponsor on their own infrastructure, keys in a secrets manager or HSM. Done
+   when the agent's host holds only the agent key.
+2. **Owners sign in their own wallet.** The console builds unsigned transactions for the Concordium Browser Wallet
+   instead of holding a wallet file. Done when pause and revoke work with no key on our side.
+3. **Shared state.** Our own registry access and one store for nonces and spend, so several gate instances enforce one
+   daily cap. Done when two gates behind a load balancer refuse the same overspend.
+4. **Mandate on chain.** A contract that holds the agent's budget and enforces the mandate, so the chain refuses an
+   overspend even if the guard is compromised. Done when the stolen-key attacks fail with no guard running.
+5. **Review.** A verifiable build and an independent review of the Ledger and the mandate contract.
+6. **Mainnet.** One network setting; the code refuses anything but testnet today. Then a pilot: one seller of a paid
+   API, one owner, a low daily cap, receipts published. Done when the pilot runs a month with every verdict anchored.
+
+Funding for steps 4 to 6 is what we would ask of Concordium's Grants Program.
 
 **Cost.** Measured on testnet, a paid call uses 735 NRG, about €0.015 at testnet's energy price, paid by the sponsor,
 so sellers need a minimum price. Setting up an agent is about €0.29 once. Details and known limits are in

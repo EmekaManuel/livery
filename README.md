@@ -83,13 +83,13 @@ You should see `Test Files  15 passed (15)` and `Tests  88 passed (88)`. Tests t
 5. **Judge.** When a key bound to one account signs for another owner's agent, the Ledger contract verifies it on chain and records the offender. [`contracts/ledger`](contracts/ledger/README.md).
 6. **Record.** Every verdict becomes a receipt; Merkle roots are anchored on chain; incidents and owner actions (pause, revoke) are transactions. [`receipts.ts`](packages/gate/src/receipts.ts), [`owner.ts`](packages/gate/src/owner.ts).
 
-Terms: **x402** is a way to charge for HTTP requests (`402 Payment Required`). **CIS-8004** is Concordium's agent registry; **CIS-8** binds an outside key (Solana, EVM) to a Concordium account. **Sponsored transaction**: a third account pays the fee. Full gate reference: [docs/reference.md](docs/reference.md).
+Terms: **x402** is a way to charge for HTTP requests (`402 Payment Required`). **CIS-8004** is Concordium's agent registry, the Concordium form of ERC-8004 (the Agent Card follows the ERC-8004 format); **CIS-8** binds an outside key (Solana, EVM) to a Concordium account. **Sponsored transaction**: a third account pays the fee. Full gate reference: [docs/reference.md](docs/reference.md).
 
 ## Concordium components used
 
 | Component | How we use it | Code |
 |---|---|---|
-| Agent Registry and badge (CIS-8004, CIS-8) | scout is registered with an Agent Card; its key is bound to the owner; the badge is checked on every request | [`demo/setup-scout.ts`](demo/setup-scout.ts), [`verify.ts`](packages/gate/src/verify.ts) |
+| Agent Registry and badge (ERC-8004 / CIS-8004, CIS-8) | scout is registered with an Agent Card; its key is bound to the owner; the badge is checked on every request | [`demo/setup-scout.ts`](demo/setup-scout.ts), [`verify.ts`](packages/gate/src/verify.ts) |
 | Agent Registry MCP server | All registry lookups and unsigned transaction builds | [`mcp.ts`](packages/gate/src/mcp.ts), [findings](docs/mcp-notes.md) |
 | x402 payments | Native CCD via `@x402/concordium`, with our own in-process facilitator | [`facilitator.ts`](packages/gate/src/facilitator.ts), [notes](docs/x402-notes.md) |
 | Sponsored transactions | Fees for payments, pause, revoke and resolving incidents | [`chain.ts`](packages/gate/src/chain.ts) |
@@ -111,6 +111,7 @@ Terms: **x402** is a way to charge for HTTP requests (`402 Payment Required`). *
 | Depth of integration: identity, Agent Registry, agent payments | Badge checked on every request against the registry; mandate enforced before x402 payment; 2-of-3 wallet with a guard |
 | A credible path to production | [Path to mainnet](docs/submission.md#path-to-mainnet), [Limitations](#limitations) |
 | It works: a clear end-to-end demo | `pnpm demo`, the [playground](https://playground-production-b8e38d38.up.railway.app) and the testnet transactions below |
+| Accountability (EU AI Act Article 12 record keeping, named in the brief) | Every verdict is a receipt with its Merkle root anchored on the Ledger; incidents name the offending account; the badge leads from the agent to an accountable owner. Supports record keeping; not a compliance claim, and a seller can leave receipts out |
 | Usefulness | APIs selling to agents learn who is calling, whether they may spend, and how to stop them |
 
 ## Proof
@@ -189,7 +190,7 @@ Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quicks
 
 Measured on testnet, 5 Dec 2026, in energy (NRG). A paid call is 735 NRG, paid by the sponsor. An anchor is about 1,000 to 1,125, an incident 1,000 to 1,150, an impersonation proof 3,000 to 3,100, a pause or resume 2,400 to 2,900, a revoke 2,800. Mainnet's energy price was not read, so we give no euro figure here; [docs/PRODUCTION.md](docs/PRODUCTION.md) has the estimate and its assumptions.
 
-**Who pays us:** nothing is built. **Traction:** none; every transaction here came from our own accounts. **Feedback:** TODO(feedback from other teams or Concordium, if any).
+**Who pays us:** nothing is built. **Traction:** none; every transaction here came from our own accounts.
 
 Next:
 1. A contract that holds the agent's budget and enforces the mandate on chain.
