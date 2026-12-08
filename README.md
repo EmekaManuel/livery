@@ -1,173 +1,200 @@
 # Livery
 
-Every agent answers to someone. A gate for x402 APIs that checks a calling agent holds the key behind its
-Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it. See [BUILD.md](BUILD.md).
+**A gate for paid APIs that proves which agent is calling, keeps it inside its owner's spending limits, and lets the owner stop it.**
 
-Status: handshake, mandate limits, payment in test CCD, anchored receipts, the two-key wallet, on-chain
-impersonation proofs, incidents and the console work against testnet ([records](docs/testnet.md),
-[registry findings](docs/mcp-notes.md), [path to mainnet](docs/PRODUCTION.md)).
+Livery sits in front of an API that sells to AI agents over x402 on Concordium. It checks that the caller holds the key behind its Concordium badge, enforces the owner's on-chain mandate, and records every verdict. The agent's wallet needs two of three keys, so a stolen agent key cannot empty it. Status: **runs on Concordium testnet with test CCD. No real money. Not audited.**
+
+| | |
+|---|---|
+| Site | https://livery-wheat.vercel.app |
+| Demo video | TODO(link to the 3-minute video) |
+| Real transactions | [Evidence page](https://livery-wheat.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
+| Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
+| Path to mainnet | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
+
+Hackathon: TODO(name of the hackathon). Components used: Agent Registry and Verified by Concordium badge, x402 payments, sponsored transactions, Agent Registry MCP server.
+
+**Contents:** [Problem](#the-problem) · [Result](#the-headline-result) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Components used](#concordium-components-used) · [Proof](#proof) · [Quickstart](#quickstart) · [Status](#status-what-is-real-and-what-is-not) · [Limitations](#limitations) · [Costs](#costs-and-next) · [Layout](#layout) · [Disclosure](#disclosure)
+
+Judging? Start at [Check it yourself](#check-it-yourself).
+
+## The problem
+
+An API that charges agents over x402 gets paid, but a payment says nothing about who paid. Any caller can present another agent's badge. If an agent's wallet key leaks, everything in that wallet can go. And when an agent misbehaves, its owner has no switch that works before the money is gone. Livery answers those three questions for the seller and the owner.
+
+## The headline result
+
+Across our recorded runs, scout (a buyer agent) makes five kinds of request against the seller datadesk. One is served and four are refused, each for a different reason (the revoke came from a separate run, [recorded here](docs/testnet.md)):
+
+| Request | Verdict | Why |
+|---|---|---|
+| Market brief, 0.10 CCD | `ALLOW` | Everything checks out; paid and served |
+| Full report, 2.00 CCD | `MANDATE_EXCEEDED` | The owner's cap is 0.50 per call |
+| Someone else's key, scout's badge | `BADGE_MISMATCH` | The Ledger contract proves who signed |
+| After the owner pauses scout | `PAUSED` | Stopped at the gate |
+| After the owner revokes scout | `REVOKED` | The badge is retired permanently |
+
+The stolen-key attack also failed in every run (see [Proof](#proof)). Reproduce it with `pnpm demo`; the end-to-end run took 99 to 118 seconds on 5 Dec 2026.
+
+## Who it is for
+
+| Who | What they can do |
+|---|---|
+| API seller | Add one middleware. Identify callers, refuse impostors, file incidents, anchor receipts on chain. |
+| Agent owner | Write a spending mandate, pause or revoke the agent, answer incidents, without paying fees (sponsored). |
+| Agent developer | Wrap `fetch` so the agent signs the gate's challenge and pays over x402. |
+
+## Check it yourself
+
+About five minutes, no keys, no funds.
+
+1. **See finished results.** Open the [evidence page](https://livery-wheat.vercel.app/evidence). Every row links to a Concordium testnet transaction.
+2. **Don't trust our site.** Open the impersonation proof [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) in CCDExplorer. It is a call to our Ledger contract `<13248,0>`, which verified the signature on chain and recorded the signer's account.
+3. **Watch it refuse.** The [revoke transaction `a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) retired an agent. After it, the agent's request got `REVOKED`, recorded in [docs/testnet.md](docs/testnet.md).
+4. **Run it offline.**
+
+```sh
+pnpm install        # Node 22 or later, pnpm 10
+pnpm test           # no network, no keys
+```
+
+You should see `Test Files  15 passed (15)` and `Tests  88 passed (88)`. Tests that need the chain are not in this run; the live path is the [quickstart](#quickstart).
+
+## How it works
+
+```
+ owner            agent (scout)            gate (seller)              Concordium
+   |  mandate ---------------------------------------------------->  registry
+   |                  | request + badge         |
+   |                  |------------------------>| 402 + challenge
+   |                  | signed challenge        |
+   |                  |------------------------>| 12 checks, reads registry
+   |        guard <---|  sponsored transfer     |
+   |   (2nd key)      |  signed by agent + guard|---- x402 settle ----> chain
+   |                  |<------- 200 or 403 -----|---- receipts -------> Ledger
+```
+
+1. **Mandate.** The owner stores limits on the agent's registry token under `livery.mandate`: per-call and daily caps, allowed sellers and payees, expiry, paused.
+2. **Handshake.** The gate answers `402` with a one-time challenge. The agent signs `livery-handshake/v2|badge|nonce|audience|method|path|expiry`. See [`packages/gate/src/protocol.ts`](packages/gate/src/protocol.ts).
+3. **Checks.** The gate verifies the signature, that the key backs the badge, that the agent is active, that the Agent Card matches its on-chain hash, and that the price fits the mandate. [`packages/gate/src/paywall.ts`](packages/gate/src/paywall.ts), [`policy.ts`](packages/gate/src/policy.ts).
+4. **Payment.** The agent's wallet needs two of three keys. The guard co-signs only a sponsored CCD transfer within the mandate. [`packages/guard/src/guard.ts`](packages/guard/src/guard.ts), [`packages/client/src/leash.ts`](packages/client/src/leash.ts).
+5. **Judge.** When a key bound to one account signs for another owner's agent, the Ledger contract verifies it on chain and records the offender. [`contracts/ledger`](contracts/ledger/README.md).
+6. **Record.** Every verdict becomes a receipt; Merkle roots are anchored on chain; incidents and owner actions (pause, revoke) are transactions. [`receipts.ts`](packages/gate/src/receipts.ts), [`owner.ts`](packages/gate/src/owner.ts).
+
+Terms: **x402** is a way to charge for HTTP requests (`402 Payment Required`). **CIS-8004** is Concordium's agent registry; **CIS-8** binds an outside key (Solana, EVM) to a Concordium account. **Sponsored transaction**: a third account pays the fee. Full gate reference: [docs/reference.md](docs/reference.md).
+
+## Concordium components used
+
+| Component | How we use it | Code |
+|---|---|---|
+| Agent Registry and badge (CIS-8004, CIS-8) | scout is registered with an Agent Card; its key is bound to the owner; the badge is checked on every request | [`demo/setup-scout.ts`](demo/setup-scout.ts), [`verify.ts`](packages/gate/src/verify.ts) |
+| Agent Registry MCP server | All registry lookups and unsigned transaction builds | [`mcp.ts`](packages/gate/src/mcp.ts), [findings](docs/mcp-notes.md) |
+| x402 payments | Native CCD via `@x402/concordium`, with our own in-process facilitator | [`facilitator.ts`](packages/gate/src/facilitator.ts), [notes](docs/x402-notes.md) |
+| Sponsored transactions | Fees for payments, pause, revoke and resolving incidents | [`chain.ts`](packages/gate/src/chain.ts) |
+| Own smart contract (Rust) | The Ledger: anchors, incidents, impersonation proofs. Testnet `<13248,0>` | [`contracts/ledger`](contracts/ledger/README.md) |
+
+TODO(the hackathon's stated requirements, in its own words, to add as a requirement column).
+
+## Proof
+
+All on Concordium testnet, made by the team's own accounts.
+
+| What | Result | Check it |
+|---|---|---|
+| Wallet changed to two of three keys | Agent key alone can no longer spend | [`8edc5957…`](https://ccdexplorer.io/testnet/transaction/8edc5957c1f15a4fa4183c00a94dac19854b61fba2902e645878481d74aec444) |
+| Paid call signed by agent and guard | 0.10 test CCD, fee paid by sponsor | [`e7864377…`](https://ccdexplorer.io/testnet/transaction/e786437733ab2dd6f940895ff248324769f7f6ad1b1b0afe3770656dcecb0281) |
+| Impersonation proven on chain | Signer's account recorded by the contract | [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) |
+| Receipts anchored | Merkle root written to the Ledger | [`89c3e46b…`](https://ccdexplorer.io/testnet/transaction/89c3e46b60e3301d358f7b81d8fb9ff3f481fd8b1b45523527d471cfa37126dd) |
+| Owner pauses an agent (sponsored) | Next request gets `PAUSED` | [`bac88050…`](https://ccdexplorer.io/testnet/transaction/bac88050c7ab84825a30dbe7b6f5d88e9ee51d09c4099d7112c128ad77dd8b05) |
+| Owner revokes an agent (sponsored) | Next request gets `REVOKED` | [`a7d2e4ea…`](https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451) |
+
+Attacks, as recorded by `pnpm demo`:
+
+| # | Attack | What it shows | Stopped by |
+|---|---|---|---|
+| 1 | Ask for a 2.00 CCD report, cap is 0.50 | `MANDATE_EXCEEDED`, incident filed automatically | The gate |
+| 2 | Present scout's badge with another key | `BADGE_MISMATCH`, offender named on chain | The gate and the Ledger |
+| 3 | Stolen agent key sends 100 CCD to the thief | `the chain refused it: Verification failed` | The account's two-key rule |
+| 4 | Stolen key asks the guard to pay the thief | `MANDATE_EXCEEDED, … is not an allowed payee` | The guard |
+| 5 | Stolen key asks the guard for 100 CCD to a listed seller | `MANDATE_EXCEEDED, 100.00 CCD is over the per-call cap of 0.50` | The guard |
+| 6 | Request while paused | `PAUSED` | The gate |
 
 ## Quickstart
 
-Under ten minutes, on Concordium testnet. You need [Node](https://nodejs.org) 22 or later and pnpm 10
-(`corepack enable`). No Rust: the demo uses the deployed [Ledger](contracts/ledger/README.md). Your scout's Agent Card
-needs a public URL: the quickstart can make an unlisted gist with the GitHub CLI (`gh auth login`), or you can host the
-file anywhere and paste its address.
+Needs Node 22 or later and pnpm 10. No Rust. A public URL for scout's Agent Card: the quickstart can create an unlisted GitHub gist if `gh auth login` is done, or you host the file yourself.
 
 ```sh
 pnpm install
-pnpm quickstart    # accounts, test CCD, scout's registration, the two-key wallet, the console build
-pnpm demo          # the three-minute demo, one scene per Enter
+pnpm quickstart    # asks first; creates 5 testnet accounts, registers scout, builds the console
+pnpm demo          # guard, seller and console on 127.0.0.1:4021-4023, then the scenes
 ```
 
-`pnpm quickstart` asks before it creates anything. It makes five testnet accounts with fictional identities (owner,
-scout's wallet, datadesk the seller, facilitator the fee sponsor, mallory the impostor), keeps their keys in
-`demo/.keys/` (never committed), and can be run again: finished steps are skipped.
-
-## Use it in your own project
-
-```sh
-npm install @manuelofthenorth/livery-gate @manuelofthenorth/livery-client @manuelofthenorth/livery-guard
-```
-
-Testnet only. The demo below runs from this repository.
-
-## The demo
-
-`pnpm demo` starts the guard, the seller and the owner's console (http://127.0.0.1:4023), then:
-
-| Scene | What happens |
+| Do this | See this |
 |---|---|
-| 1 | scout, a buyer agent, pays 0.10 CCD for a market brief |
-| 2 | scout asks for a 2.00 CCD report against a 0.50 cap: refused, and an incident goes on chain |
-| 3 | mallory presents scout's badge with a key of its own: refused, and the Ledger contract verifies the proof |
-| 4 | a thief with scout's wallet key tries to take the money: the chain and the guard refuse |
-| 5 | the owner pauses scout, its next request fails, the owner resumes it |
-| 6 | the seller anchors its receipts and one is checked against the chain |
-| 7 | the owner reads the incidents about their agent |
-| 8 | with `--revoke`: the owner revokes scout for good, and its next request fails |
+| `pnpm demo --auto` | Scenes 1 to 7 run straight through, about 2 minutes |
+| `pnpm demo --revoke` | Adds scene 8: the owner revokes scout; its next request gets `REVOKED` |
+| Open http://127.0.0.1:4023 | The owner's console: agents, incidents, pause, revoke |
 
-`pnpm demo --auto` runs without pausing. After `--revoke`, run `pnpm quickstart` to register scout again under a new
-badge.
+Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quickstart fills it. `pnpm quickstart` depends on the testnet faucet, which returned `502` for two accounts during our clean-clone test on 5 Dec; see [Status](#status-what-is-real-and-what-is-not). Checks: `pnpm lint && pnpm typecheck && pnpm test`; the contract tests need Rust: `pnpm test:contract`.
 
-## Checks
+## Status: what is real and what is not
 
-```sh
-pnpm lint && pnpm typecheck && pnpm test
-pnpm test:contract   # the Ledger contract; needs Rust and cargo-concordium
-pnpm probe           # read-only calls against the Agent Registry MCP, testnet
-```
-
-## One step at a time
-
-What the quickstart does, if you would rather do it yourself:
-
-1. `cp .env.example .env`.
-2. `pnpm --filter @livery/demo create-account <name>` for `owner`, `scout-wallet`, `datadesk`, `facilitator` and
-   `mallory`. Set `OWNER_WALLET_EXPORT=demo/.keys/owner.export`.
-3. `pnpm --filter @livery/demo setup-mallory --submit`.
-4. `pnpm --filter @livery/demo setup-scout` simulates; add `--submit` to send. When it asks, host
-   `demo/out/agent-card.json` at a public URL, set `AGENT_CARD_URL`, and run it again.
-5. `pnpm --filter @livery/demo leash-scout`, then with `--submit`: scout's wallet now needs two of three keys (agent,
-   guard, owner).
-
-And each part of the demo on its own:
-
-```sh
-pnpm --filter @livery/demo datadesk                 # terminal 1
-pnpm --filter @livery/demo guard                    # terminal 2: holds the second key of scout's wallet
-pnpm --filter @livery/demo scout                    # terminal 3: 200, pays 0.10 CCD
-pnpm --filter @livery/demo scout report             # 403 MANDATE_EXCEEDED: 2.00 CCD, cap 0.50
-pnpm --filter @livery/demo mallory                  # 403 BADGE_MISMATCH, then datadesk proves it on chain
-pnpm --filter @livery/demo thief                    # holds scout's stolen wallet key, and gets nothing
-curl -X POST http://127.0.0.1:4021/admin/anchor     # or wait 5 minutes
-pnpm --filter @livery/demo verify-receipt <number>  # checks a receipt against the root on chain
-pnpm --filter @livery/demo owner incidents          # or: agents, pause, resume, revoke --yes
-```
-
-## The console
-
-```sh
-pnpm --filter @livery/console build && pnpm --filter @livery/console start    # http://127.0.0.1:4023
-```
-
-**My agents** is the owner's view: each agent's badge, wallet and mandate, with pause, revoke, and the incidents on
-the Ledger about it. The owner can dismiss one, mark it remediated, or answer with a public note signed by their
-account. These go out as sponsored transactions, so the owner pays no fee. **Selling** shows the gate's verdicts as
-they happen and files incidents about chosen requests; the gate also files them itself after three failed handshakes
-on one badge in ten minutes, or any mandate breach.
-
-The console signs with the owner's wallet file, so it listens only on this machine and refuses other host names.
-In production the owner would sign in their own Concordium wallet.
-
-Revoking is permanent. To bring scout back, run `pnpm quickstart`: it registers a new agent with a new badge, waits
-for the new Agent Card to be served (a gist takes a few minutes), then pins the card, sets the mandate and records the
-two-key wallet with both signatures. By hand: `setup-scout --submit`, host the card, and run it again. Restart the guard
-afterwards.
-
-## Selling through the gate
-
-```ts
-const gate = createPaywall({ audience: "api.datadesk.dev", payTo, facilitator });
-app.get("/v1/market-brief", gate.paid({ price: "0.10" }), handler);
-```
-
-`livery({ audience })` is the same handshake without payment, for free routes.
-
-1. The buyer calls with `X-Agent-Badge` and `X-Agent-Key: <namespace>;<key_type>;<public_key_hex>`.
-2. The gate answers `402` with the x402 payment requirements and `{ livery: { nonce, audience, method, path, expiry } }`.
-3. The buyer signs `livery-handshake/v2|badge|nonce|audience|method|path|expiry` and retries with `X-Agent-Nonce`,
-   `X-Agent-Signature` and the x402 payment. `ed25519` keys sign the raw bytes; `secp256k1` keys use Ethereum
-   personal-sign.
-
-`liveryFetch` from `@manuelofthenorth/livery-client` does all of this:
-
-```ts
-const pay = leashedPayer({ wallet: { account, agentKey }, guard: httpGuard(guardUrl) }); // or concordiumPayer(wallet)
-const buy = liveryFetch({ badge, signer, audience: "api.datadesk.dev", pay });
-```
-
-| Check, in order | Refusal |
+| Part | State |
 |---|---|
-| Signature matches the key and this request | `403 BAD_SIGNATURE` |
-| Nonce is known, unused and unexpired | `403 NONCE_REUSED` |
-| Key has an active CIS-8 binding | `403 NOT_BOUND` |
-| Presented badge is an agent in our registry | `403 BADGE_MISMATCH` |
-| That agent is not revoked | `403 REVOKED` |
-| The key backs that agent, under the same owner | `403 BADGE_MISMATCH` |
-| Agent Card matches its on-chain hash | `403 CARD_TAMPERED` |
-| Owner has not paused the agent | `403 PAUSED` |
-| Mandate exists, is unexpired, allows this seller (and its account, if payees are listed) and covers the price | `403 MANDATE_EXCEEDED` |
-| A payment is attached | `402 PAYMENT_REQUIRED` |
-| Payment comes from the agent's registered wallet | `403 PAYER_MISMATCH` |
-| Today's total stays within the daily cap | `403 MANDATE_EXCEEDED` |
+| Handshake, mandate checks, x402 payment in test CCD | Live on testnet, exercised repeatedly |
+| Two-key wallet and guard | Live on testnet |
+| Ledger contract: anchors, incidents, impersonation proofs | Deployed `<13248,0>`; 6 contract tests pass; not audited |
+| Owner console (pause, revoke, incidents) | Runs locally; used live on testnet |
+| Demo on the existing setup | Passed end to end on 5 Dec (99 s and 118 s) |
+| Fresh-clone quickstart from nothing | **Not fully verified.** Accounts and registration worked; the faucet failed for two accounts; the funded rerun did not finish |
+| npm packages | Published 0.1.0; not used outside this repo yet |
+| Contract that enforces the mandate on chain | **Not built** |
+| Mainnet | **Not attempted** |
 
-Only then is the payment verified, the handler run and the payment settled. If the registry cannot be reached the gate
-answers `503` and serves nothing.
+## Limitations
 
-A seller's gate only counts what the agent spends with that seller. The count across all sellers is the guard's.
+- **The mandate is stored on chain but enforced by the gate and the guard**, not by a contract. The chain itself enforces only the wallet's two-key rule.
+- **A thief with the agent's wallet key** can still make the guard pay listed sellers, up to the daily cap.
+- **The guard must run apart from the agent.** The demo keeps every key on one machine, which shows behaviour, not separation. If the guard is down, the agent cannot pay.
+- **Impersonation proofs** cover ed25519 keys only, must be filed within 10 minutes, and are impossible once the agent is revoked.
+- **Revoking** did not clear the registered agent wallet in our test, though the tool's description says it does. Check `is_active`.
+- **A seller records its own refusals.** Anchoring stops it rewriting receipts, not leaving some out.
+- **Facilitator:** we run our own; we found no public Concordium one to test against.
+- **The console signs with the owner's wallet file**, so it listens only on the owner's machine.
 
-## The leash: a wallet the agent cannot empty
+## Costs and next
 
-The agent's wallet is a Concordium account that needs two of three keys. The agent holds one. A separate guard process
-holds the second and signs only a short-lived, sponsored CCD transfer that the agent has already signed, when the
-agent is active, the wallet is still its registered one, and the mandate allows that payee (`payTo`), that amount and
-today's total. The owner holds the third, to replace a key together with the guard.
+Measured on testnet, 5 Dec 2026, in energy (NRG). A paid call is 735 NRG, paid by the sponsor. An anchor is about 1,000 to 1,125, an incident 1,000 to 1,150, an impersonation proof 3,000 to 3,100, a pause or resume 2,400 to 2,900, a revoke 2,800. Mainnet's energy price was not read, so we give no euro figure here; [docs/PRODUCTION.md](docs/PRODUCTION.md) has the estimate and its assumptions.
 
-So a stolen agent key moves nothing by itself: the chain refuses it, and the guard will only pay listed payees within
-the caps. If the guard is down, the agent cannot pay.
+**Who pays us:** nothing is built. **Traction:** none; every transaction here came from our own accounts. **Feedback:** TODO(feedback from other teams or Concordium, if any).
 
-## The judge: impersonation proven by the contract
+Next:
+1. A contract that holds the agent's budget and enforces the mandate on chain.
+2. Guard and sponsor on separate infrastructure, keys out of files, owner signing in their own wallet.
+3. One network setting for mainnet, then a small pilot.
+4. Direct payments and other services under the same limit.
 
-A buyer's signature names the badge it claims. When a key bound to one account signs for another owner's agent, the
-gate hands that signature to the [Ledger](contracts/ledger/README.md), which checks it on chain against both registries
-and records an incident naming the signer's account. Nobody has to take the seller's word for it.
+## Layout
 
-Limits: ed25519 keys only; the proof must be filed within 10 minutes; nothing can be proven about a revoked agent.
+| Path | What it is |
+|---|---|
+| [`packages/gate`](packages/gate) | Seller middleware: handshake, checks, mandate, x402, receipts, incidents |
+| [`packages/client`](packages/client) | Buyer `fetch` wrapper and the two-key payer |
+| [`packages/guard`](packages/guard) | The service holding the wallet's second key |
+| [`contracts/ledger`](contracts/ledger) | Rust smart contract; `mock-registry` and `ledger-tests` test it |
+| [`apps/console`](apps/console) | Owner and seller console (Next.js, local only) |
+| [`demo`](demo) | scout, datadesk, mallory, thief, setup and the demo runner |
+| [`site`](site) | This project's public site and design tokens |
+| [`docs`](docs) | Testnet records, registry and x402 findings, reference, production plan |
 
-## Receipts
+## Disclosure
 
-Every signed attempt on a paid route, allowed or refused, becomes a receipt: badge, owner, route, price, verdict, time,
-response hash and settlement transaction. Every 5 minutes the gate writes the Merkle root of the new receipts to the
-[Ledger contract](contracts/ledger/README.md), so a seller cannot quietly change its records afterwards.
-`/admin/receipts`, `/admin/receipts/:id/proof` and `POST /admin/anchor` answer only direct local connections.
+- **Built during the hackathon window:** first commit 4 Dec 2026 (`729840d`); no earlier code.
+- **Reused code:** none of ours. Libraries: `@concordium/web-sdk`, `@x402/concordium`, `@x402/core`, Express, Next.js, better-sqlite3.
+- **AI:** the code, tests and docs were written with Claude Code (Anthropic), directed and reviewed by the team lead.
+- **Influence:** we studied [Remit](https://github.com/captainbishop/remit), an on-chain spending mandate for Arc, for ideas on limits and contract design. We copied no code.
+- **Fonts:** Geist and Geist Mono (SIL Open Font License).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

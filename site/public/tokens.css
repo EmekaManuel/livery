@@ -1,0 +1,61 @@
+/* Generated from tokens.json by build-tokens.mjs. Do not edit. */
+:root, :root[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --panel: #111111;
+  --raised: #171717;
+  --line: #262626;
+  --line-strong: #6B6B73;
+  --ink: #EDEDED;
+  --ink-muted: #A1A1AA;
+  --ink-faint: #8B8B93;
+  --on-ink: #0A0A0A;
+  --pass: #3DD68C;
+  --pass-soft: #0F2A1E;
+  --reject: #FF7A6B;
+  --reject-soft: #33150F;
+  --warn: #F5B94B;
+  --warn-soft: #33250A;
+  --focus: #EDEDED;
+  --motif: #EDEDED;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #FAFAFA;
+  --panel: #FFFFFF;
+  --raised: #F4F4F5;
+  --line: #E4E4E7;
+  --line-strong: #85858D;
+  --ink: #0A0A0A;
+  --ink-muted: #52525B;
+  --ink-faint: #63636B;
+  --on-ink: #FAFAFA;
+  --pass: #136C3B;
+  --pass-soft: #E6F5EC;
+  --reject: #B42318;
+  --reject-soft: #FDECEA;
+  --warn: #8A5A00;
+  --warn-soft: #FDF3DC;
+  --focus: #0A0A0A;
+  --motif: #0A0A0A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme]) {
+  --bg: #FAFAFA;
+  --panel: #FFFFFF;
+  --raised: #F4F4F5;
+  --line: #E4E4E7;
+  --line-strong: #85858D;
+  --ink: #0A0A0A;
+  --ink-muted: #52525B;
+  --ink-faint: #63636B;
+  --on-ink: #FAFAFA;
+  --pass: #136C3B;
+  --pass-soft: #E6F5EC;
+  --reject: #B42318;
+  --reject-soft: #FDECEA;
+  --warn: #8A5A00;
+  --warn-soft: #FDF3DC;
+  --focus: #0A0A0A;
+  --motif: #0A0A0A;
+  color-scheme: light;
+} }

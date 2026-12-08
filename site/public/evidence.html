@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence · Livery</title><meta name="description" content="Every claim links to a Concordium testnet transaction.">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="Livery home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</a>
+<nav aria-label="Main"><a href="/">Overview</a><a href="/evidence.html" aria-current=page>Evidence</a><a href="/design.html">Design system</a><a href="https://github.com/EmekaManuel/livery/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
+<div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.500A5.500 5.500 0 1 1 6.500 3 4.500 4.500 0 0 0 13 9.500Z"/></svg></button><a class="btn gh" href="https://github.com/EmekaManuel/livery" target="_blank" rel="noreferrer"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13c-3 1-3-1.5-4.5-2M10 14v-2.2c0-.6.1-1-.4-1.5 2-.2 4-1 4-4.3 0-1-.3-1.800-1-2.500.2-.7.2-1.600-.1-2.300 0 0-.8-.2-2.400.9a8 8 0 0 0-4.200 0C4.300 1.100 3.500 1.300 3.500 1.300c-.3.700-.3 1.600-.1 2.300-.7.700-1 1.500-1 2.500 0 3.300 2 4.100 4 4.300-.4.400-.5.900-.4 1.500V14"/></svg>GitHub</a><a class="btn primary" href="/evidence.html">Check the evidence</a></div>
+</div></header>
+<main id="main"><div class="wrap" style="padding-top:64px"><span class="eyebrow">Evidence</span><h1 class="hero" style="font-size:48px;line-height:52px;margin-top:12px">Don't trust this site. <span class="ac">Check</span> the chain.</h1>
+<p class="lead" style="margin-top:16px">Every row links to a Concordium testnet transaction. Open it in CCDExplorer and compare.</p>
+<div class="banner" style="margin-top:24px"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.500V11M8 5.200v.1"/></svg><div><strong>All of this is testnet.</strong> The amounts are test CCD with no value. The runs were made by the team's own accounts, so they show the behaviour, not outside use.</div></div>
+
+<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px;letter-spacing:-.02em">Recorded runs</h2>
+<div class="panel scroll"><table><thead><tr><th>What</th><th>Result</th><th>Check it</th></tr></thead><tbody>
+<tr><td>scout's wallet changed to need two of three keys</td><td class="muted">Agent key alone can no longer spend</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/8edc5957c1f15a4fa4183c00a94dac19854b61fba2902e645878481d74aec444" target="_blank" rel="noreferrer">8edc5957…</a></td></tr>
+<tr><td>Paid call signed by the agent and the guard</td><td class="muted">0.10 test CCD; fee paid by the sponsor</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/e786437733ab2dd6f940895ff248324769f7f6ad1b1b0afe3770656dcecb0281" target="_blank" rel="noreferrer">e7864377…</a></td></tr>
+<tr><td>An impostor presents scout's badge</td><td class="muted">Refused with BADGE_MISMATCH; the Ledger contract proves the signer's account</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9" target="_blank" rel="noreferrer">e6e5469b…</a></td></tr>
+<tr><td>An earlier impostor proof</td><td class="muted">Same result on the first agent</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/38664a5b6ac068c34ba435049e8ab54a41d5e38de9bce91ddbd9eef7ee66570d" target="_blank" rel="noreferrer">38664a5b…</a></td></tr>
+<tr><td>Receipts anchored</td><td class="muted">Merkle root of a run's receipts written to the Ledger</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/89c3e46b60e3301d358f7b81d8fb9ff3f481fd8b1b45523527d471cfa37126dd" target="_blank" rel="noreferrer">89c3e46b…</a></td></tr>
+<tr><td>Owner pauses scout (sponsored)</td><td class="muted">Its next request gets PAUSED; the owner paid no fee</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/bac88050c7ab84825a30dbe7b6f5d88e9ee51d09c4099d7112c128ad77dd8b05" target="_blank" rel="noreferrer">bac88050…</a></td></tr>
+<tr><td>Owner revokes an agent (sponsored)</td><td class="muted">Its next request gets REVOKED, permanently</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451" target="_blank" rel="noreferrer">a7d2e4ea…</a></td></tr>
+<tr><td>Incident filed by hand</td><td class="muted">Recorded on the Ledger against the agent</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/b9b5a91771b43a53cda0def9aebd889581b0ab75f532df6907cf11dbd30ae161" target="_blank" rel="noreferrer">b9b5a917…</a></td></tr>
+<tr><td>Mandate names the only allowed payee</td><td class="muted">Guard signs for no other account</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/a24d15a052f63145565f81d31d891f507a801ddf94e152818d794f723687821f" target="_blank" rel="noreferrer">a24d15a0…</a></td></tr>
+<tr><td>Agent registered again after a revoke</td><td class="muted">New badge, same two-key wallet</td><td><a class="mono" href="https://ccdexplorer.io/testnet/transaction/8d4fca039b17189ebfaeb7fb5806617839f97ac5a4ca19be42ad187e5bafc8ca" target="_blank" rel="noreferrer">8d4fca03…</a></td></tr>
+</tbody></table></div>
+
+<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px;letter-spacing:-.02em">What it costs</h2>
+<p class="muted" style="margin-bottom:16px">Energy used by our testnet transactions. The fee in CCD moves with the exchange rate. Mainnet energy price has not been read.</p>
+<div class="panel scroll"><table><thead><tr><th>Transaction</th><th>Who pays</th><th>Energy (NRG)</th></tr></thead><tbody>
+<tr><td>Paid call, two-key wallet</td><td class="muted">Sponsor</td><td class="mono">735</td></tr>
+<tr><td>Pause, resume or change a mandate</td><td class="muted">Sponsor</td><td class="mono">2,400 to 2,900</td></tr>
+<tr><td>Revoke</td><td class="muted">Sponsor</td><td class="mono">2,800</td></tr>
+<tr><td>Anchor a batch of receipts</td><td class="muted">Seller</td><td class="mono">1,000 to 1,125</td></tr>
+<tr><td>File an incident</td><td class="muted">Seller</td><td class="mono">1,000 to 1,150</td></tr>
+<tr><td>Prove an impersonation</td><td class="muted">Seller</td><td class="mono">3,000 to 3,100</td></tr>
+</tbody></table></div>
+
+<h2 style="font-size:24px;line-height:30px;margin:48px 0 16px;letter-spacing:-.02em">On chain</h2>
+<div class="panel scroll"><table><tbody>
+<tr><td>Livery Ledger (our contract)</td><td><a class="mono" href="https://ccdexplorer.io/testnet/instance/13248/0">&lt;13248,0&gt;</a></td></tr>
+<tr><td>Agent Registry (CIS-8004)</td><td><a class="mono" href="https://ccdexplorer.io/testnet/instance/12802/0">&lt;12802,0&gt;</a></td></tr>
+<tr><td>Key bindings (CIS-8)</td><td><a class="mono" href="https://ccdexplorer.io/testnet/instance/12801/0">&lt;12801,0&gt;</a></td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:16px">More records and the full list: <a href="https://github.com/EmekaManuel/livery/blob/main/docs/testnet.md">docs/testnet.md</a>. Run it yourself: <a href="https://github.com/EmekaManuel/livery#quickstart">quickstart</a>.</p></div></main>
+<footer><div class="wrap"><div class="grid">
+<div><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>livery</a><p style="margin-top:12px;max-width:280px">Every agent answers to someone.</p><p style="margin-top:16px"><span class="pill"><span class="live" style="width:6px;height:6px;border-radius:50%;background:var(--pass)"></span>Concordium testnet, no real money</span></p></div>
+<div><h3>Product</h3><ul><li><a href="/">Overview</a></li><li><a href="/evidence.html">Evidence</a></li><li><a href="/design.html">Design system</a></li></ul></div>
+<div><h3>Build</h3><ul><li><a href="https://github.com/EmekaManuel/livery">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/@manuelofthenorth/livery-gate">npm packages</a></li><li><a href="https://github.com/EmekaManuel/livery/blob/main/docs/PRODUCTION.md">Path to mainnet</a></li></ul></div>
+<div><h3>On chain</h3><ul><li><a href="https://ccdexplorer.io/testnet/instance/13248/0">Livery Ledger &lt;13248,0&gt;</a></li><li><a href="https://ccdexplorer.io/testnet/instance/12802/0">CIS-8004 registry</a></li><li><a href="https://ccdexplorer.io/testnet/instance/12801/0">CIS-8 key bindings</a></li></ul></div>
+</div><div class="fine"><span>Testnet only. Unaudited. Not financial software.</span><span>MIT licensed. Built for a Concordium hackathon, Dec 2026.</span></div></div></footer>
+<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
+</body></html>
