@@ -1,166 +1,9 @@
 {
  "id": "steal",
  "text": "Two fifty-one, the leaked key. Scout's wallet needs two of three keys. One key alone? The chain refuses it. And the guard won't co-sign outside the mandate. The balance doesn't move.",
- "hash": "058f713836c67848",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "2104d31e09e10db6",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "Two",
-   "start": 0,
-   "end": 0.075
-  },
-  {
-   "w": "fifty-one,",
-   "start": 0.137,
-   "end": 0.972
-  },
-  {
-   "w": "the",
-   "start": 0.991,
-   "end": 1.047
-  },
-  {
-   "w": "leaked",
-   "start": 1.1,
-   "end": 1.421
-  },
-  {
-   "w": "key.",
-   "start": 1.477,
-   "end": 2.093
-  },
-  {
-   "w": "Scout's",
-   "start": 2.143,
-   "end": 2.467
-  },
-  {
-   "w": "wallet",
-   "start": 2.521,
-   "end": 2.841
-  },
-  {
-   "w": "needs",
-   "start": 2.904,
-   "end": 3.215
-  },
-  {
-   "w": "two",
-   "start": 3.271,
-   "end": 3.439
-  },
-  {
-   "w": "of",
-   "start": 3.514,
-   "end": 3.664
-  },
-  {
-   "w": "three",
-   "start": 3.713,
-   "end": 3.963
-  },
-  {
-   "w": "keys.",
-   "start": 4.052,
-   "end": 4.71
-  },
-  {
-   "w": "One",
-   "start": 4.785,
-   "end": 5.009
-  },
-  {
-   "w": "key",
-   "start": 5.047,
-   "end": 5.159
-  },
-  {
-   "w": "alone?",
-   "start": 5.221,
-   "end": 5.682
-  },
-  {
-   "w": "The",
-   "start": 5.72,
-   "end": 5.832
-  },
-  {
-   "w": "chain",
-   "start": 5.894,
-   "end": 6.206
-  },
-  {
-   "w": "refuses",
-   "start": 6.271,
-   "end": 6.729
-  },
-  {
-   "w": "it.",
-   "start": 6.779,
-   "end": 7.327
-  },
-  {
-   "w": "And",
-   "start": 7.364,
-   "end": 7.477
-  },
-  {
-   "w": "the",
-   "start": 7.495,
-   "end": 7.551
-  },
-  {
-   "w": "guard",
-   "start": 7.614,
-   "end": 7.925
-  },
-  {
-   "w": "won't",
-   "start": 8,
-   "end": 8.374
-  },
-  {
-   "w": "co-sign",
-   "start": 8.423,
-   "end": 8.822
-  },
-  {
-   "w": "outside",
-   "start": 8.879,
-   "end": 9.271
-  },
-  {
-   "w": "the",
-   "start": 9.29,
-   "end": 9.346
-  },
-  {
-   "w": "mandate.",
-   "start": 9.402,
-   "end": 10.243
-  },
-  {
-   "w": "The",
-   "start": 10.262,
-   "end": 10.318
-  },
-  {
-   "w": "balance",
-   "start": 10.374,
-   "end": 10.766
-  },
-  {
-   "w": "doesn't",
-   "start": 10.841,
-   "end": 11.29
-  },
-  {
-   "w": "move.",
-   "start": 11.364,
-   "end": 11.813
-  }
- ],
  "rawWords": [
   {
    "w": "Two",
@@ -169,97 +12,97 @@
   },
   {
    "w": "fifty-one,",
-   "start": 0.147,
-   "end": 1.04
-  },
-  {
-   "w": "the",
-   "start": 1.06,
+   "start": 0.16,
    "end": 1.12
   },
   {
+   "w": "the",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
    "w": "leaked",
-   "start": 1.177,
-   "end": 1.52
+   "start": 1.337,
+   "end": 1.68
   },
   {
    "w": "key.",
-   "start": 1.58,
-   "end": 2.24
+   "start": 1.76,
+   "end": 2.4
   },
   {
    "w": "Scout's",
-   "start": 2.293,
-   "end": 2.64
+   "start": 2.467,
+   "end": 2.88
   },
   {
    "w": "wallet",
-   "start": 2.697,
-   "end": 3.04
+   "start": 2.926,
+   "end": 3.2
   },
   {
    "w": "needs",
-   "start": 3.107,
+   "start": 3.24,
    "end": 3.44
   },
   {
    "w": "two",
-   "start": 3.5,
-   "end": 3.68
+   "start": 3.52,
+   "end": 3.76
   },
   {
    "w": "of",
-   "start": 3.76,
+   "start": 3.813,
    "end": 3.92
   },
   {
    "w": "three",
-   "start": 3.973,
-   "end": 4.24
+   "start": 3.96,
+   "end": 4.16
   },
   {
    "w": "keys.",
-   "start": 4.336,
+   "start": 4.256,
    "end": 5.04
   },
   {
    "w": "One",
-   "start": 5.12,
-   "end": 5.36
+   "start": 5.1,
+   "end": 5.28
   },
   {
    "w": "key",
-   "start": 5.4,
+   "start": 5.34,
    "end": 5.52
   },
   {
    "w": "alone?",
    "start": 5.587,
-   "end": 6.08
+   "end": 6
   },
   {
    "w": "The",
-   "start": 6.12,
-   "end": 6.24
+   "start": 6.1,
+   "end": 6.4
   },
   {
    "w": "chain",
-   "start": 6.307,
-   "end": 6.64
+   "start": 6.467,
+   "end": 6.8
   },
   {
    "w": "refuses",
-   "start": 6.71,
-   "end": 7.2
+   "start": 6.87,
+   "end": 7.36
   },
   {
    "w": "it.",
-   "start": 7.253,
-   "end": 7.84
+   "start": 7.413,
+   "end": 7.92
   },
   {
    "w": "And",
-   "start": 7.88,
+   "start": 7.94,
    "end": 8
   },
   {
@@ -274,49 +117,206 @@
   },
   {
    "w": "won't",
-   "start": 8.56,
-   "end": 8.96
+   "start": 8.52,
+   "end": 8.72
   },
   {
    "w": "co-sign",
-   "start": 9.013,
-   "end": 9.44
+   "start": 8.8,
+   "end": 9.28
   },
   {
    "w": "outside",
-   "start": 9.5,
-   "end": 9.92
+   "start": 9.33,
+   "end": 9.68
   },
   {
    "w": "the",
-   "start": 9.94,
-   "end": 10
+   "start": 9.7,
+   "end": 9.76
   },
   {
    "w": "mandate.",
-   "start": 10.06,
-   "end": 10.96
+   "start": 9.82,
+   "end": 10.32
   },
   {
    "w": "The",
-   "start": 10.98,
-   "end": 11.04
+   "start": 10.42,
+   "end": 10.72
   },
   {
    "w": "balance",
-   "start": 11.1,
-   "end": 11.52
+   "start": 10.77,
+   "end": 11.12
   },
   {
    "w": "doesn't",
-   "start": 11.6,
-   "end": 12.08
+   "start": 11.16,
+   "end": 11.44
   },
   {
    "w": "move.",
-   "start": 12.16,
-   "end": 12.64
+   "start": 11.536,
+   "end": 12.08
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "w": "fifty-one,",
+   "start": 0.145,
+   "end": 1.018
+  },
+  {
+   "w": "the",
+   "start": 1.055,
+   "end": 1.164
+  },
+  {
+   "w": "leaked",
+   "start": 1.215,
+   "end": 1.527
+  },
+  {
+   "w": "key.",
+   "start": 1.6,
+   "end": 2.182
+  },
+  {
+   "w": "Scout's",
+   "start": 2.243,
+   "end": 2.618
+  },
+  {
+   "w": "wallet",
+   "start": 2.66,
+   "end": 2.909
+  },
+  {
+   "w": "needs",
+   "start": 2.945,
+   "end": 3.127
+  },
+  {
+   "w": "two",
+   "start": 3.2,
+   "end": 3.418
+  },
+  {
+   "w": "of",
+   "start": 3.466,
+   "end": 3.564
+  },
+  {
+   "w": "three",
+   "start": 3.6,
+   "end": 3.782
+  },
+  {
+   "w": "keys.",
+   "start": 3.869,
+   "end": 4.582
+  },
+  {
+   "w": "One",
+   "start": 4.636,
+   "end": 4.8
+  },
+  {
+   "w": "key",
+   "start": 4.855,
+   "end": 5.018
+  },
+  {
+   "w": "alone?",
+   "start": 5.079,
+   "end": 5.455
+  },
+  {
+   "w": "The",
+   "start": 5.545,
+   "end": 5.818
+  },
+  {
+   "w": "chain",
+   "start": 5.879,
+   "end": 6.182
+  },
+  {
+   "w": "refuses",
+   "start": 6.245,
+   "end": 6.691
+  },
+  {
+   "w": "it.",
+   "start": 6.739,
+   "end": 7.2
+  },
+  {
+   "w": "And",
+   "start": 7.218,
+   "end": 7.273
+  },
+  {
+   "w": "the",
+   "start": 7.291,
+   "end": 7.345
+  },
+  {
+   "w": "guard",
+   "start": 7.406,
+   "end": 7.709
+  },
+  {
+   "w": "won't",
+   "start": 7.745,
+   "end": 7.927
+  },
+  {
+   "w": "co-sign",
+   "start": 8,
+   "end": 8.436
+  },
+  {
+   "w": "outside",
+   "start": 8.482,
+   "end": 8.8
+  },
+  {
+   "w": "the",
+   "start": 8.818,
+   "end": 8.873
+  },
+  {
+   "w": "mandate.",
+   "start": 8.927,
+   "end": 9.382
+  },
+  {
+   "w": "The",
+   "start": 9.473,
+   "end": 9.745
+  },
+  {
+   "w": "balance",
+   "start": 9.791,
+   "end": 10.109
+  },
+  {
+   "w": "doesn't",
+   "start": 10.145,
+   "end": 10.4
+  },
+  {
+   "w": "move.",
+   "start": 10.487,
+   "end": 10.982
+  }
+ ]
 }

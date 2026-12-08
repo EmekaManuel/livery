@@ -1,136 +1,9 @@
 {
  "id": "overspend",
  "text": "Three oh four, the bug. Scout asks for the two-C-C-D report. Emmanuel's cap is half a C-C-D. Refused... and an incident is filed on chain.",
- "hash": "8b465237cf36cd99",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "52253e35e9a7088b",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "Three",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "oh",
-   "start": 0.224,
-   "end": 0.374
-  },
-  {
-   "w": "four,",
-   "start": 0.419,
-   "end": 0.748
-  },
-  {
-   "w": "the",
-   "start": 0.785,
-   "end": 0.897
-  },
-  {
-   "w": "bug.",
-   "start": 0.972,
-   "end": 1.271
-  },
-  {
-   "w": "Scout",
-   "start": 1.395,
-   "end": 2.019
-  },
-  {
-   "w": "asks",
-   "start": 2.093,
-   "end": 2.393
-  },
-  {
-   "w": "for",
-   "start": 2.43,
-   "end": 2.542
-  },
-  {
-   "w": "the",
-   "start": 2.561,
-   "end": 2.617
-  },
-  {
-   "w": "two-C-C-D",
-   "start": 2.673,
-   "end": 3.215
-  },
-  {
-   "w": "report.",
-   "start": 3.279,
-   "end": 3.738
-  },
-  {
-   "w": "Emmanuel's",
-   "start": 3.813,
-   "end": 4.486
-  },
-  {
-   "w": "cap",
-   "start": 4.561,
-   "end": 4.785
-  },
-  {
-   "w": "is",
-   "start": 4.835,
-   "end": 4.935
-  },
-  {
-   "w": "half",
-   "start": 4.994,
-   "end": 5.234
-  },
-  {
-   "w": "a",
-   "start": 5.308,
-   "end": 5.383
-  },
-  {
-   "w": "C-C-D.",
-   "start": 5.458,
-   "end": 5.907
-  },
-  {
-   "w": "Refused...",
-   "start": 6.019,
-   "end": 7.178
-  },
-  {
-   "w": "and",
-   "start": 7.234,
-   "end": 7.402
-  },
-  {
-   "w": "an",
-   "start": 7.477,
-   "end": 7.626
-  },
-  {
-   "w": "incident",
-   "start": 7.676,
-   "end": 8.075
-  },
-  {
-   "w": "is",
-   "start": 8.124,
-   "end": 8.224
-  },
-  {
-   "w": "filed",
-   "start": 8.287,
-   "end": 8.598
-  },
-  {
-   "w": "on",
-   "start": 8.673,
-   "end": 8.822
-  },
-  {
-   "w": "chain.",
-   "start": 8.885,
-   "end": 9.346
-  }
- ],
  "rawWords": [
   {
    "w": "Three",
@@ -144,119 +17,246 @@
   },
   {
    "w": "four,",
-   "start": 0.448,
-   "end": 0.8
+   "start": 0.464,
+   "end": 1.12
   },
   {
    "w": "the",
-   "start": 0.84,
-   "end": 0.96
+   "start": 1.16,
+   "end": 1.28
   },
   {
    "w": "bug.",
-   "start": 1.04,
-   "end": 1.36
+   "start": 1.4,
+   "end": 1.84
   },
   {
    "w": "Scout",
-   "start": 1.493,
-   "end": 2.16
-  },
-  {
-   "w": "asks",
-   "start": 2.24,
-   "end": 2.56
-  },
-  {
-   "w": "for",
-   "start": 2.6,
-   "end": 2.72
-  },
-  {
-   "w": "the",
-   "start": 2.74,
+   "start": 2,
    "end": 2.8
   },
   {
-   "w": "two-C-C-D",
-   "start": 2.86,
+   "w": "asks",
+   "start": 2.864,
+   "end": 3.12
+  },
+  {
+   "w": "for",
+   "start": 3.16,
+   "end": 3.28
+  },
+  {
+   "w": "the",
+   "start": 3.32,
    "end": 3.44
   },
   {
+   "w": "two-C-C-D",
+   "start": 3.46,
+   "end": 4.08
+  },
+  {
    "w": "report.",
-   "start": 3.509,
-   "end": 4
+   "start": 4.149,
+   "end": 4.72
   },
   {
    "w": "Emmanuel's",
-   "start": 4.08,
-   "end": 4.8
-  },
-  {
-   "w": "cap",
-   "start": 4.88,
-   "end": 5.12
-  },
-  {
-   "w": "is",
-   "start": 5.173,
-   "end": 5.28
-  },
-  {
-   "w": "half",
-   "start": 5.344,
+   "start": 4.809,
    "end": 5.6
   },
   {
-   "w": "a",
-   "start": 5.68,
-   "end": 5.76
-  },
-  {
-   "w": "C-C-D.",
-   "start": 5.84,
-   "end": 6.32
-  },
-  {
-   "w": "Refused...",
-   "start": 6.44,
-   "end": 7.68
-  },
-  {
-   "w": "and",
-   "start": 7.74,
-   "end": 7.92
-  },
-  {
-   "w": "an",
-   "start": 8,
-   "end": 8.16
-  },
-  {
-   "w": "incident",
-   "start": 8.213,
-   "end": 8.64
+   "w": "cap",
+   "start": 5.7,
+   "end": 6
   },
   {
    "w": "is",
-   "start": 8.693,
-   "end": 8.8
+   "start": 6.027,
+   "end": 6.08
+  },
+  {
+   "w": "half",
+   "start": 6.144,
+   "end": 6.4
+  },
+  {
+   "w": "a",
+   "start": 6.44,
+   "end": 6.48
+  },
+  {
+   "w": "C-C-D.",
+   "start": 6.6,
+   "end": 7.2
+  },
+  {
+   "w": "Refused...",
+   "start": 7.36,
+   "end": 8.88
+  },
+  {
+   "w": "and",
+   "start": 8.9,
+   "end": 8.96
+  },
+  {
+   "w": "an",
+   "start": 9.013,
+   "end": 9.12
+  },
+  {
+   "w": "incident",
+   "start": 9.173,
+   "end": 9.6
+  },
+  {
+   "w": "is",
+   "start": 9.653,
+   "end": 9.76
   },
   {
    "w": "filed",
-   "start": 8.867,
-   "end": 9.2
+   "start": 9.813,
+   "end": 10.08
   },
   {
    "w": "on",
-   "start": 9.28,
-   "end": 9.44
+   "start": 10.133,
+   "end": 10.24
   },
   {
    "w": "chain.",
-   "start": 9.507,
-   "end": 10
+   "start": 10.32,
+   "end": 10.88
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "Three",
+   "start": 0,
+   "end": 0.145
+  },
+  {
+   "w": "oh",
+   "start": 0.218,
+   "end": 0.364
+  },
+  {
+   "w": "four,",
+   "start": 0.422,
+   "end": 1.018
+  },
+  {
+   "w": "the",
+   "start": 1.055,
+   "end": 1.164
+  },
+  {
+   "w": "bug.",
+   "start": 1.273,
+   "end": 1.673
+  },
+  {
+   "w": "Scout",
+   "start": 1.818,
+   "end": 2.545
+  },
+  {
+   "w": "asks",
+   "start": 2.604,
+   "end": 2.836
+  },
+  {
+   "w": "for",
+   "start": 2.873,
+   "end": 2.982
+  },
+  {
+   "w": "the",
+   "start": 3.018,
+   "end": 3.127
+  },
+  {
+   "w": "two-C-C-D",
+   "start": 3.145,
+   "end": 3.709
+  },
+  {
+   "w": "report.",
+   "start": 3.772,
+   "end": 4.291
+  },
+  {
+   "w": "Emmanuel's",
+   "start": 4.372,
+   "end": 5.091
+  },
+  {
+   "w": "cap",
+   "start": 5.182,
+   "end": 5.455
+  },
+  {
+   "w": "is",
+   "start": 5.479,
+   "end": 5.527
+  },
+  {
+   "w": "half",
+   "start": 5.585,
+   "end": 5.818
+  },
+  {
+   "w": "a",
+   "start": 5.855,
+   "end": 5.891
+  },
+  {
+   "w": "C-C-D.",
+   "start": 6,
+   "end": 6.545
+  },
+  {
+   "w": "Refused...",
+   "start": 6.691,
+   "end": 8.073
+  },
+  {
+   "w": "and",
+   "start": 8.091,
+   "end": 8.145
+  },
+  {
+   "w": "an",
+   "start": 8.194,
+   "end": 8.291
+  },
+  {
+   "w": "incident",
+   "start": 8.339,
+   "end": 8.727
+  },
+  {
+   "w": "is",
+   "start": 8.775,
+   "end": 8.873
+  },
+  {
+   "w": "filed",
+   "start": 8.921,
+   "end": 9.164
+  },
+  {
+   "w": "on",
+   "start": 9.212,
+   "end": 9.309
+  },
+  {
+   "w": "chain.",
+   "start": 9.382,
+   "end": 9.891
+  }
+ ]
 }

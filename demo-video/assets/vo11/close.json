@@ -1,282 +1,282 @@
 {
  "id": "close",
  "text": "So... back to two forty-seven. This time, Emmanuel wakes up to one impostor, proven on chain. One overspend, blocked. And his money... exactly where he left it.",
- "hash": "7781b4f76a9fa404",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "49326f1c83cb4e67",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "So...",
-   "start": 0,
-   "end": 0.822
-  },
-  {
-   "w": "back",
-   "start": 0.867,
-   "end": 1.047
-  },
-  {
-   "w": "to",
-   "start": 1.072,
-   "end": 1.121
-  },
-  {
-   "w": "two",
-   "start": 1.178,
-   "end": 1.346
-  },
-  {
-   "w": "forty-seven.",
-   "start": 1.371,
-   "end": 2.467
-  },
-  {
-   "w": "This",
-   "start": 2.497,
-   "end": 2.617
-  },
-  {
-   "w": "time,",
-   "start": 2.677,
-   "end": 3.065
-  },
-  {
-   "w": "Emmanuel",
-   "start": 3.123,
-   "end": 3.589
-  },
-  {
-   "w": "wakes",
-   "start": 3.638,
-   "end": 3.888
-  },
-  {
-   "w": "up",
-   "start": 3.937,
-   "end": 4.037
-  },
-  {
-   "w": "to",
-   "start": 4.137,
-   "end": 4.336
-  },
-  {
-   "w": "one",
-   "start": 4.411,
-   "end": 4.636
-  },
-  {
-   "w": "impostor,",
-   "start": 4.71,
-   "end": 5.458
-  },
-  {
-   "w": "proven",
-   "start": 5.511,
-   "end": 5.832
-  },
-  {
-   "w": "on",
-   "start": 5.881,
-   "end": 5.981
-  },
-  {
-   "w": "chain.",
-   "start": 6.031,
-   "end": 6.43
-  },
-  {
-   "w": "One",
-   "start": 6.636,
-   "end": 7.252
-  },
-  {
-   "w": "overspend,",
-   "start": 7.327,
-   "end": 8.001
-  },
-  {
-   "w": "blocked.",
-   "start": 8.093,
-   "end": 9.121
-  },
-  {
-   "w": "And",
-   "start": 9.159,
-   "end": 9.271
-  },
-  {
-   "w": "his",
-   "start": 9.346,
-   "end": 9.57
-  },
-  {
-   "w": "money...",
-   "start": 9.62,
-   "end": 10.542
-  },
-  {
-   "w": "exactly",
-   "start": 10.607,
-   "end": 11.065
-  },
-  {
-   "w": "where",
-   "start": 11.115,
-   "end": 11.364
-  },
-  {
-   "w": "he",
-   "start": 11.414,
-   "end": 11.514
-  },
-  {
-   "w": "left",
-   "start": 11.574,
-   "end": 11.813
-  },
-  {
-   "w": "it.",
-   "start": 11.863,
-   "end": 12.112
-  }
- ],
  "rawWords": [
   {
    "w": "So...",
    "start": 0,
-   "end": 0.88
-  },
-  {
-   "w": "back",
-   "start": 0.928,
-   "end": 1.12
-  },
-  {
-   "w": "to",
-   "start": 1.147,
    "end": 1.2
   },
   {
-   "w": "two",
-   "start": 1.26,
-   "end": 1.44
-  },
-  {
-   "w": "forty-seven.",
-   "start": 1.467,
-   "end": 2.64
-  },
-  {
-   "w": "This",
-   "start": 2.672,
-   "end": 2.8
-  },
-  {
-   "w": "time,",
-   "start": 2.864,
-   "end": 3.28
-  },
-  {
-   "w": "Emmanuel",
-   "start": 3.342,
-   "end": 3.84
-  },
-  {
-   "w": "wakes",
-   "start": 3.893,
-   "end": 4.16
-  },
-  {
-   "w": "up",
-   "start": 4.213,
-   "end": 4.32
+   "w": "back",
+   "start": 1.232,
+   "end": 1.36
   },
   {
    "w": "to",
-   "start": 4.427,
-   "end": 4.64
+   "start": 1.413,
+   "end": 1.52
+  },
+  {
+   "w": "two",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "w": "forty-seven.",
+   "start": 1.733,
+   "end": 2.56
+  },
+  {
+   "w": "This",
+   "start": 2.752,
+   "end": 3.52
+  },
+  {
+   "w": "time,",
+   "start": 3.6,
+   "end": 4.24
+  },
+  {
+   "w": "Emmanuel",
+   "start": 4.293,
+   "end": 4.72
+  },
+  {
+   "w": "wakes",
+   "start": 4.773,
+   "end": 5.04
+  },
+  {
+   "w": "up",
+   "start": 5.093,
+   "end": 5.2
+  },
+  {
+   "w": "to",
+   "start": 5.253,
+   "end": 5.36
   },
   {
    "w": "one",
-   "start": 4.72,
-   "end": 4.96
+   "start": 5.42,
+   "end": 5.6
   },
   {
    "w": "impostor,",
-   "start": 5.04,
-   "end": 5.84
+   "start": 5.68,
+   "end": 6.8
   },
   {
    "w": "proven",
-   "start": 5.897,
-   "end": 6.24
+   "start": 6.88,
+   "end": 7.36
   },
   {
    "w": "on",
-   "start": 6.293,
-   "end": 6.4
+   "start": 7.44,
+   "end": 7.6
   },
   {
    "w": "chain.",
-   "start": 6.453,
-   "end": 6.88
+   "start": 7.667,
+   "end": 8.08
   },
   {
    "w": "One",
-   "start": 7.1,
-   "end": 7.76
+   "start": 8.3,
+   "end": 8.96
   },
   {
    "w": "overspend,",
-   "start": 7.84,
-   "end": 8.561
+   "start": 9.04,
+   "end": 9.84
   },
   {
    "w": "blocked.",
-   "start": 8.66,
-   "end": 9.76
+   "start": 9.97,
+   "end": 11.04
   },
   {
    "w": "And",
-   "start": 9.8,
-   "end": 9.92
-  },
-  {
-   "w": "his",
-   "start": 10,
-   "end": 10.24
-  },
-  {
-   "w": "money...",
-   "start": 10.293,
-   "end": 11.28
-  },
-  {
-   "w": "exactly",
-   "start": 11.35,
+   "start": 11.24,
    "end": 11.84
   },
   {
+   "w": "his",
+   "start": 11.9,
+   "end": 12.08
+  },
+  {
+   "w": "money...",
+   "start": 12.133,
+   "end": 13.12
+  },
+  {
+   "w": "exactly",
+   "start": 13.2,
+   "end": 13.76
+  },
+  {
    "w": "where",
-   "start": 11.893,
-   "end": 12.16
+   "start": 13.8,
+   "end": 14
   },
   {
    "w": "he",
-   "start": 12.213,
-   "end": 12.32
+   "start": 14.053,
+   "end": 14.16
   },
   {
    "w": "left",
-   "start": 12.384,
-   "end": 12.64
+   "start": 14.224,
+   "end": 14.48
   },
   {
    "w": "it.",
-   "start": 12.693,
-   "end": 12.96
+   "start": 14.533,
+   "end": 14.72
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "So...",
+   "start": 0,
+   "end": 1.091
+  },
+  {
+   "w": "back",
+   "start": 1.12,
+   "end": 1.236
+  },
+  {
+   "w": "to",
+   "start": 1.285,
+   "end": 1.382
+  },
+  {
+   "w": "two",
+   "start": 1.418,
+   "end": 1.527
+  },
+  {
+   "w": "forty-seven.",
+   "start": 1.575,
+   "end": 2.327
+  },
+  {
+   "w": "This",
+   "start": 2.502,
+   "end": 3.2
+  },
+  {
+   "w": "time,",
+   "start": 3.273,
+   "end": 3.855
+  },
+  {
+   "w": "Emmanuel",
+   "start": 3.903,
+   "end": 4.291
+  },
+  {
+   "w": "wakes",
+   "start": 4.339,
+   "end": 4.582
+  },
+  {
+   "w": "up",
+   "start": 4.63,
+   "end": 4.727
+  },
+  {
+   "w": "to",
+   "start": 4.775,
+   "end": 4.873
+  },
+  {
+   "w": "one",
+   "start": 4.927,
+   "end": 5.091
+  },
+  {
+   "w": "impostor,",
+   "start": 5.164,
+   "end": 6.182
+  },
+  {
+   "w": "proven",
+   "start": 6.255,
+   "end": 6.691
+  },
+  {
+   "w": "on",
+   "start": 6.764,
+   "end": 6.909
+  },
+  {
+   "w": "chain.",
+   "start": 6.97,
+   "end": 7.345
+  },
+  {
+   "w": "One",
+   "start": 7.545,
+   "end": 8.145
+  },
+  {
+   "w": "overspend,",
+   "start": 8.218,
+   "end": 8.945
+  },
+  {
+   "w": "blocked.",
+   "start": 9.064,
+   "end": 10.036
+  },
+  {
+   "w": "And",
+   "start": 10.218,
+   "end": 10.764
+  },
+  {
+   "w": "his",
+   "start": 10.818,
+   "end": 10.982
+  },
+  {
+   "w": "money...",
+   "start": 11.03,
+   "end": 11.927
+  },
+  {
+   "w": "exactly",
+   "start": 12,
+   "end": 12.509
+  },
+  {
+   "w": "where",
+   "start": 12.545,
+   "end": 12.727
+  },
+  {
+   "w": "he",
+   "start": 12.775,
+   "end": 12.873
+  },
+  {
+   "w": "left",
+   "start": 12.931,
+   "end": 13.164
+  },
+  {
+   "w": "it.",
+   "start": 13.212,
+   "end": 13.382
+  }
+ ]
 }

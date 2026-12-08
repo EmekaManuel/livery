@@ -1,176 +1,9 @@
 {
  "id": "why",
  "text": "This isn't one bad night. Agents now hold wallets, and pay for APIs on their own. But a payment only proves that money moved. Not who moved it. Not who answers for it.",
- "hash": "0b428c6751b6b5b1",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "966d00a57da17b32",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "This",
-   "start": 0,
-   "end": 0.075
-  },
-  {
-   "w": "isn't",
-   "start": 0.15,
-   "end": 0.449
-  },
-  {
-   "w": "one",
-   "start": 0.505,
-   "end": 0.673
-  },
-  {
-   "w": "bad",
-   "start": 0.748,
-   "end": 0.972
-  },
-  {
-   "w": "night.",
-   "start": 1.021,
-   "end": 1.682
-  },
-  {
-   "w": "Agents",
-   "start": 1.741,
-   "end": 2.093
-  },
-  {
-   "w": "now",
-   "start": 2.131,
-   "end": 2.243
-  },
-  {
-   "w": "hold",
-   "start": 2.303,
-   "end": 2.542
-  },
-  {
-   "w": "wallets,",
-   "start": 2.598,
-   "end": 3.065
-  },
-  {
-   "w": "and",
-   "start": 3.084,
-   "end": 3.14
-  },
-  {
-   "w": "pay",
-   "start": 3.215,
-   "end": 3.439
-  },
-  {
-   "w": "for",
-   "start": 3.477,
-   "end": 3.589
-  },
-  {
-   "w": "APIs",
-   "start": 3.693,
-   "end": 4.112
-  },
-  {
-   "w": "on",
-   "start": 4.137,
-   "end": 4.187
-  },
-  {
-   "w": "their",
-   "start": 4.224,
-   "end": 4.411
-  },
-  {
-   "w": "own.",
-   "start": 4.449,
-   "end": 4.636
-  },
-  {
-   "w": "But",
-   "start": 4.804,
-   "end": 5.308
-  },
-  {
-   "w": "a",
-   "start": 5.346,
-   "end": 5.383
-  },
-  {
-   "w": "payment",
-   "start": 5.439,
-   "end": 5.832
-  },
-  {
-   "w": "only",
-   "start": 5.877,
-   "end": 6.056
-  },
-  {
-   "w": "proves",
-   "start": 6.109,
-   "end": 6.43
-  },
-  {
-   "w": "that",
-   "start": 6.46,
-   "end": 6.579
-  },
-  {
-   "w": "money",
-   "start": 6.617,
-   "end": 6.804
-  },
-  {
-   "w": "moved.",
-   "start": 6.879,
-   "end": 7.327
-  },
-  {
-   "w": "Not",
-   "start": 7.439,
-   "end": 7.776
-  },
-  {
-   "w": "who",
-   "start": 7.813,
-   "end": 7.925
-  },
-  {
-   "w": "moved",
-   "start": 7.988,
-   "end": 8.299
-  },
-  {
-   "w": "it.",
-   "start": 8.349,
-   "end": 8.523
-  },
-  {
-   "w": "Not",
-   "start": 8.636,
-   "end": 8.972
-  },
-  {
-   "w": "who",
-   "start": 9.009,
-   "end": 9.121
-  },
-  {
-   "w": "answers",
-   "start": 9.187,
-   "end": 9.645
-  },
-  {
-   "w": "for",
-   "start": 9.701,
-   "end": 9.869
-  },
-  {
-   "w": "it.",
-   "start": 9.919,
-   "end": 10.093
-  }
- ],
  "rawWords": [
   {
    "w": "This",
@@ -179,12 +12,12 @@
   },
   {
    "w": "isn't",
-   "start": 0.16,
-   "end": 0.48
+   "start": 0.14,
+   "end": 0.4
   },
   {
    "w": "one",
-   "start": 0.54,
+   "start": 0.48,
    "end": 0.72
   },
   {
@@ -194,149 +27,316 @@
   },
   {
    "w": "night.",
-   "start": 1.093,
-   "end": 1.8
+   "start": 1.107,
+   "end": 1.52
   },
   {
    "w": "Agents",
-   "start": 1.863,
-   "end": 2.24
+   "start": 1.657,
+   "end": 2.48
   },
   {
    "w": "now",
-   "start": 2.28,
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "w": "hold",
+   "start": 2.704,
+   "end": 2.96
+  },
+  {
+   "w": "wallets,",
+   "start": 3.03,
+   "end": 3.76
+  },
+  {
+   "w": "and",
+   "start": 3.78,
+   "end": 3.84
+  },
+  {
+   "w": "pay",
+   "start": 3.9,
+   "end": 4.08
+  },
+  {
+   "w": "for",
+   "start": 4.12,
+   "end": 4.24
+  },
+  {
+   "w": "APIs",
+   "start": 4.368,
+   "end": 4.88
+  },
+  {
+   "w": "on",
+   "start": 4.907,
+   "end": 4.96
+  },
+  {
+   "w": "their",
+   "start": 5,
+   "end": 5.2
+  },
+  {
+   "w": "own.",
+   "start": 5.26,
+   "end": 5.6
+  },
+  {
+   "w": "But",
+   "start": 5.8,
+   "end": 6.4
+  },
+  {
+   "w": "a",
+   "start": 6.44,
+   "end": 6.48
+  },
+  {
+   "w": "payment",
+   "start": 6.53,
+   "end": 6.88
+  },
+  {
+   "w": "only",
+   "start": 6.928,
+   "end": 7.12
+  },
+  {
+   "w": "proves",
+   "start": 7.177,
+   "end": 7.52
+  },
+  {
+   "w": "that",
+   "start": 7.536,
+   "end": 7.6
+  },
+  {
+   "w": "money",
+   "start": 7.653,
+   "end": 7.92
+  },
+  {
+   "w": "moved.",
+   "start": 8,
+   "end": 8.56
+  },
+  {
+   "w": "Not",
+   "start": 8.72,
+   "end": 9.2
+  },
+  {
+   "w": "who",
+   "start": 9.24,
+   "end": 9.36
+  },
+  {
+   "w": "moved",
+   "start": 9.413,
+   "end": 9.68
+  },
+  {
+   "w": "it.",
+   "start": 9.733,
+   "end": 10
+  },
+  {
+   "w": "Not",
+   "start": 10.16,
+   "end": 10.64
+  },
+  {
+   "w": "who",
+   "start": 10.7,
+   "end": 10.88
+  },
+  {
+   "w": "answers",
+   "start": 10.93,
+   "end": 11.28
+  },
+  {
+   "w": "for",
+   "start": 11.34,
+   "end": 11.52
+  },
+  {
+   "w": "it.",
+   "start": 11.573,
+   "end": 11.76
+  }
+ ],
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "This",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "w": "isn't",
+   "start": 0.127,
+   "end": 0.364
+  },
+  {
+   "w": "one",
+   "start": 0.436,
+   "end": 0.655
+  },
+  {
+   "w": "bad",
+   "start": 0.727,
+   "end": 0.945
+  },
+  {
+   "w": "night.",
+   "start": 1.006,
+   "end": 1.382
+  },
+  {
+   "w": "Agents",
+   "start": 1.506,
+   "end": 2.255
+  },
+  {
+   "w": "now",
+   "start": 2.291,
    "end": 2.4
   },
   {
    "w": "hold",
-   "start": 2.464,
-   "end": 2.72
+   "start": 2.458,
+   "end": 2.691
   },
   {
    "w": "wallets,",
-   "start": 2.78,
-   "end": 3.28
+   "start": 2.755,
+   "end": 3.418
   },
   {
    "w": "and",
-   "start": 3.3,
-   "end": 3.36
+   "start": 3.436,
+   "end": 3.491
   },
   {
    "w": "pay",
-   "start": 3.44,
-   "end": 3.68
+   "start": 3.545,
+   "end": 3.709
   },
   {
    "w": "for",
-   "start": 3.72,
-   "end": 3.84
+   "start": 3.745,
+   "end": 3.855
   },
   {
    "w": "APIs",
-   "start": 3.952,
-   "end": 4.4
+   "start": 3.971,
+   "end": 4.436
   },
   {
    "w": "on",
-   "start": 4.427,
-   "end": 4.48
+   "start": 4.461,
+   "end": 4.509
   },
   {
    "w": "their",
-   "start": 4.52,
-   "end": 4.72
+   "start": 4.545,
+   "end": 4.727
   },
   {
    "w": "own.",
-   "start": 4.76,
-   "end": 4.96
+   "start": 4.782,
+   "end": 5.091
   },
   {
    "w": "But",
-   "start": 5.14,
-   "end": 5.68
+   "start": 5.273,
+   "end": 5.818
   },
   {
    "w": "a",
-   "start": 5.72,
-   "end": 5.76
+   "start": 5.855,
+   "end": 5.891
   },
   {
    "w": "payment",
-   "start": 5.82,
-   "end": 6.24
+   "start": 5.936,
+   "end": 6.255
   },
   {
    "w": "only",
-   "start": 6.288,
-   "end": 6.48
+   "start": 6.298,
+   "end": 6.473
   },
   {
    "w": "proves",
-   "start": 6.537,
-   "end": 6.88
+   "start": 6.525,
+   "end": 6.836
   },
   {
    "w": "that",
-   "start": 6.912,
-   "end": 7.04
+   "start": 6.851,
+   "end": 6.909
   },
   {
    "w": "money",
-   "start": 7.08,
-   "end": 7.28
+   "start": 6.957,
+   "end": 7.2
   },
   {
    "w": "moved.",
-   "start": 7.36,
-   "end": 7.84
+   "start": 7.273,
+   "end": 7.782
   },
   {
    "w": "Not",
-   "start": 7.96,
-   "end": 8.32
+   "start": 7.927,
+   "end": 8.364
   },
   {
    "w": "who",
-   "start": 8.36,
-   "end": 8.48
+   "start": 8.4,
+   "end": 8.509
   },
   {
    "w": "moved",
-   "start": 8.547,
-   "end": 8.88
+   "start": 8.557,
+   "end": 8.8
   },
   {
    "w": "it.",
-   "start": 8.933,
-   "end": 9.12
+   "start": 8.848,
+   "end": 9.091
   },
   {
    "w": "Not",
-   "start": 9.24,
-   "end": 9.6
+   "start": 9.236,
+   "end": 9.673
   },
   {
    "w": "who",
-   "start": 9.64,
-   "end": 9.76
+   "start": 9.727,
+   "end": 9.891
   },
   {
    "w": "answers",
-   "start": 9.83,
-   "end": 10.32
+   "start": 9.936,
+   "end": 10.255
   },
   {
    "w": "for",
-   "start": 10.38,
-   "end": 10.56
+   "start": 10.309,
+   "end": 10.473
   },
   {
    "w": "it.",
-   "start": 10.613,
-   "end": 10.8
+   "start": 10.521,
+   "end": 10.691
   }
- ],
- "tempo": 1.07
+ ]
 }

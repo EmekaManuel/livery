@@ -25,7 +25,7 @@ It opens with a story: one night in which Emmanuel's AI agent, Scout, has its wa
 
 ## Sound
 
-- Narration: the author's own voice, cloned in ElevenLabs ("Emeka Manuel"), model `eleven_v3`, sped up 7% with pitch kept (`TEMPO` in `scripts/tts.mjs`) to fit three minutes. A speech-to-text pass over the final mix matched the script. The earlier Altair takes are kept locally in `assets/vo11-altair/`.
+- Narration: ElevenLabs voice Victor Hopo (African male), model `eleven_v3`, sped up 10% with pitch kept (`TEMPO` in `scripts/tts.mjs`) to fit three minutes. A speech-to-text pass over the final mix matched the script. Earlier takes (Altair, the author's clone) are kept locally in `assets/vo11-altair/` and `assets/vo11-v3/`.
 - Music: composed for this cut by ElevenLabs Music from a section plan (`assets/music-plan.json`) that follows the timeline. Instrumental, confirmed by transcription.
 - Effects: four from ElevenLabs (boom, glitch, thud, rewind) and small synthesised interface sounds (`scripts/lib.mjs`).
 - Mix: voice compressed and up front, music ducked under it, -16 LUFS integrated.

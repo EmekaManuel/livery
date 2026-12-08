@@ -1,102 +1,102 @@
 {
  "id": "explorer",
  "text": "And that proof is public. Anyone can check it.",
- "hash": "cbb76de0c98d1b63",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "ed136bb54fac7d84",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "And",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "that",
-   "start": 0.179,
-   "end": 0.299
-  },
-  {
-   "w": "proof",
-   "start": 0.336,
-   "end": 0.523
-  },
-  {
-   "w": "is",
-   "start": 0.573,
-   "end": 0.673
-  },
-  {
-   "w": "public.",
-   "start": 0.726,
-   "end": 1.121
-  },
-  {
-   "w": "Anyone",
-   "start": 1.175,
-   "end": 1.495
-  },
-  {
-   "w": "can",
-   "start": 1.533,
-   "end": 1.645
-  },
-  {
-   "w": "check",
-   "start": 1.682,
-   "end": 1.869
-  },
-  {
-   "w": "it.",
-   "start": 1.919,
-   "end": 2.168
-  }
- ],
  "rawWords": [
   {
    "w": "And",
    "start": 0,
-   "end": 0.16
+   "end": 0.08
   },
   {
    "w": "that",
-   "start": 0.192,
+   "start": 0.128,
    "end": 0.32
   },
   {
    "w": "proof",
-   "start": 0.36,
-   "end": 0.56
+   "start": 0.373,
+   "end": 0.64
   },
   {
    "w": "is",
-   "start": 0.613,
-   "end": 0.72
+   "start": 0.747,
+   "end": 0.96
   },
   {
    "w": "public.",
-   "start": 0.777,
-   "end": 1.2
+   "start": 1.029,
+   "end": 1.52
   },
   {
    "w": "Anyone",
-   "start": 1.257,
-   "end": 1.6
+   "start": 1.634,
+   "end": 2.32
   },
   {
    "w": "can",
-   "start": 1.64,
-   "end": 1.76
+   "start": 2.38,
+   "end": 2.56
   },
   {
    "w": "check",
-   "start": 1.8,
-   "end": 2
+   "start": 2.6,
+   "end": 2.8
   },
   {
    "w": "it.",
-   "start": 2.053,
-   "end": 2.32
+   "start": 2.853,
+   "end": 3.04
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "And",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "w": "that",
+   "start": 0.116,
+   "end": 0.291
+  },
+  {
+   "w": "proof",
+   "start": 0.339,
+   "end": 0.582
+  },
+  {
+   "w": "is",
+   "start": 0.679,
+   "end": 0.873
+  },
+  {
+   "w": "public.",
+   "start": 0.935,
+   "end": 1.382
+  },
+  {
+   "w": "Anyone",
+   "start": 1.485,
+   "end": 2.109
+  },
+  {
+   "w": "can",
+   "start": 2.164,
+   "end": 2.327
+  },
+  {
+   "w": "check",
+   "start": 2.364,
+   "end": 2.545
+  },
+  {
+   "w": "it.",
+   "start": 2.594,
+   "end": 2.764
+  }
+ ]
 }

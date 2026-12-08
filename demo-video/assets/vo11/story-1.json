@@ -1,115 +1,38 @@
 {
  "id": "story-1",
  "text": "It's two forty-seven in the morning. Emmanuel is asleep... His AI agent, Scout, is not.",
- "hash": "7205eda0061e24f7",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "8be01cb039f88759",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "It's",
-   "start": 0,
-   "end": 0.224
-  },
-  {
-   "w": "two",
-   "start": 0.243,
-   "end": 0.299
-  },
-  {
-   "w": "forty-seven",
-   "start": 0.349,
-   "end": 0.897
-  },
-  {
-   "w": "in",
-   "start": 0.947,
-   "end": 1.047
-  },
-  {
-   "w": "the",
-   "start": 1.084,
-   "end": 1.196
-  },
-  {
-   "w": "morning.",
-   "start": 1.234,
-   "end": 1.869
-  },
-  {
-   "w": "Emmanuel",
-   "start": 1.927,
-   "end": 2.393
-  },
-  {
-   "w": "is",
-   "start": 2.467,
-   "end": 2.617
-  },
-  {
-   "w": "asleep...",
-   "start": 2.681,
-   "end": 3.439
-  },
-  {
-   "w": "His",
-   "start": 3.477,
-   "end": 3.589
-  },
-  {
-   "w": "AI",
-   "start": 3.689,
-   "end": 3.888
-  },
-  {
-   "w": "agent,",
-   "start": 3.937,
-   "end": 4.262
-  },
-  {
-   "w": "Scout,",
-   "start": 4.324,
-   "end": 4.86
-  },
-  {
-   "w": "is",
-   "start": 4.935,
-   "end": 5.084
-  },
-  {
-   "w": "not.",
-   "start": 5.159,
-   "end": 5.907
-  }
- ],
  "rawWords": [
   {
    "w": "It's",
    "start": 0,
-   "end": 0.24
+   "end": 0.16
   },
   {
    "w": "two",
-   "start": 0.26,
+   "start": 0.2,
    "end": 0.32
   },
   {
    "w": "forty-seven",
    "start": 0.373,
-   "end": 0.96
+   "end": 0.88
   },
   {
    "w": "in",
-   "start": 1.013,
+   "start": 0.96,
    "end": 1.12
   },
   {
    "w": "the",
-   "start": 1.16,
-   "end": 1.28
+   "start": 1.14,
+   "end": 1.2
   },
   {
    "w": "morning.",
-   "start": 1.32,
+   "start": 1.25,
    "end": 2
   },
   {
@@ -119,44 +42,121 @@
   },
   {
    "w": "is",
-   "start": 2.64,
-   "end": 2.8
+   "start": 2.587,
+   "end": 2.64
   },
   {
    "w": "asleep...",
-   "start": 2.869,
-   "end": 3.68
+   "start": 2.709,
+   "end": 3.6
   },
   {
    "w": "His",
-   "start": 3.72,
-   "end": 3.84
+   "start": 3.64,
+   "end": 3.76
   },
   {
    "w": "AI",
-   "start": 3.947,
-   "end": 4.16
+   "start": 3.92,
+   "end": 4.24
   },
   {
    "w": "agent,",
-   "start": 4.213,
-   "end": 4.56
+   "start": 4.307,
+   "end": 4.88
   },
   {
    "w": "Scout,",
-   "start": 4.627,
-   "end": 5.2
+   "start": 4.947,
+   "end": 5.52
   },
   {
    "w": "is",
-   "start": 5.28,
-   "end": 5.44
+   "start": 5.573,
+   "end": 5.68
   },
   {
    "w": "not.",
-   "start": 5.52,
-   "end": 6.32
+   "start": 5.78,
+   "end": 6.24
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "It's",
+   "start": 0,
+   "end": 0.145
+  },
+  {
+   "w": "two",
+   "start": 0.182,
+   "end": 0.291
+  },
+  {
+   "w": "forty-seven",
+   "start": 0.339,
+   "end": 0.8
+  },
+  {
+   "w": "in",
+   "start": 0.873,
+   "end": 1.018
+  },
+  {
+   "w": "the",
+   "start": 1.036,
+   "end": 1.091
+  },
+  {
+   "w": "morning.",
+   "start": 1.136,
+   "end": 1.818
+  },
+  {
+   "w": "Emmanuel",
+   "start": 1.875,
+   "end": 2.327
+  },
+  {
+   "w": "is",
+   "start": 2.352,
+   "end": 2.4
+  },
+  {
+   "w": "asleep...",
+   "start": 2.463,
+   "end": 3.273
+  },
+  {
+   "w": "His",
+   "start": 3.309,
+   "end": 3.418
+  },
+  {
+   "w": "AI",
+   "start": 3.564,
+   "end": 3.855
+  },
+  {
+   "w": "agent,",
+   "start": 3.915,
+   "end": 4.436
+  },
+  {
+   "w": "Scout,",
+   "start": 4.497,
+   "end": 5.018
+  },
+  {
+   "w": "is",
+   "start": 5.066,
+   "end": 5.164
+  },
+  {
+   "w": "not.",
+   "start": 5.255,
+   "end": 5.673
+  }
+ ]
 }

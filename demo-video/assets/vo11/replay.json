@@ -1,56 +1,9 @@
 {
  "id": "replay",
  "text": "So let's replay Emmanuel's night. Live, on Concordium testnet.",
- "hash": "de33671016ca1b8e",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "5b5df6831dcbef84",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "So",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "let's",
-   "start": 0.187,
-   "end": 0.374
-  },
-  {
-   "w": "replay",
-   "start": 0.427,
-   "end": 0.748
-  },
-  {
-   "w": "Emmanuel's",
-   "start": 0.806,
-   "end": 1.346
-  },
-  {
-   "w": "night.",
-   "start": 1.395,
-   "end": 1.72
-  },
-  {
-   "w": "Live,",
-   "start": 1.869,
-   "end": 2.467
-  },
-  {
-   "w": "on",
-   "start": 2.567,
-   "end": 2.766
-  },
-  {
-   "w": "Concordium",
-   "start": 2.822,
-   "end": 3.364
-  },
-  {
-   "w": "testnet.",
-   "start": 3.424,
-   "end": 4.037
-  }
- ],
  "rawWords": [
   {
    "w": "So",
@@ -64,39 +17,86 @@
   },
   {
    "w": "replay",
-   "start": 0.457,
-   "end": 0.8
+   "start": 0.446,
+   "end": 0.72
   },
   {
    "w": "Emmanuel's",
-   "start": 0.862,
-   "end": 1.44
+   "start": 0.782,
+   "end": 1.36
   },
   {
    "w": "night.",
-   "start": 1.493,
-   "end": 1.84
+   "start": 1.413,
+   "end": 1.76
   },
   {
    "w": "Live,",
-   "start": 2,
-   "end": 2.64
+   "start": 1.904,
+   "end": 2.56
   },
   {
    "w": "on",
-   "start": 2.747,
-   "end": 2.96
+   "start": 2.64,
+   "end": 2.8
   },
   {
    "w": "Concordium",
-   "start": 3.02,
-   "end": 3.6
+   "start": 2.86,
+   "end": 3.36
   },
   {
    "w": "testnet.",
-   "start": 3.664,
-   "end": 4.32
+   "start": 3.44,
+   "end": 4.08
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "So",
+   "start": 0,
+   "end": 0.145
+  },
+  {
+   "w": "let's",
+   "start": 0.182,
+   "end": 0.364
+  },
+  {
+   "w": "replay",
+   "start": 0.405,
+   "end": 0.655
+  },
+  {
+   "w": "Emmanuel's",
+   "start": 0.711,
+   "end": 1.236
+  },
+  {
+   "w": "night.",
+   "start": 1.285,
+   "end": 1.6
+  },
+  {
+   "w": "Live,",
+   "start": 1.731,
+   "end": 2.327
+  },
+  {
+   "w": "on",
+   "start": 2.4,
+   "end": 2.545
+  },
+  {
+   "w": "Concordium",
+   "start": 2.6,
+   "end": 3.055
+  },
+  {
+   "w": "testnet.",
+   "start": 3.127,
+   "end": 3.709
+  }
+ ]
 }

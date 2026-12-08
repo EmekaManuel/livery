@@ -1,171 +1,9 @@
 {
  "id": "built",
  "text": "Every result you've seen links to a real transaction. Livery runs on Concordium's agent registry and verified badges, with x four oh two and sponsored transactions. For a seller, it's one middleware.",
- "hash": "20bb87c528a7ce8f",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "71496e29e22e94b6",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "Every",
-   "start": 0,
-   "end": 0.299
-  },
-  {
-   "w": "result",
-   "start": 0.352,
-   "end": 0.673
-  },
-  {
-   "w": "you've",
-   "start": 0.692,
-   "end": 0.897
-  },
-  {
-   "w": "seen",
-   "start": 0.942,
-   "end": 1.121
-  },
-  {
-   "w": "links",
-   "start": 1.196,
-   "end": 1.57
-  },
-  {
-   "w": "to",
-   "start": 1.62,
-   "end": 1.72
-  },
-  {
-   "w": "a",
-   "start": 1.757,
-   "end": 1.794
-  },
-  {
-   "w": "real",
-   "start": 1.839,
-   "end": 2.019
-  },
-  {
-   "w": "transaction.",
-   "start": 2.068,
-   "end": 2.692
-  },
-  {
-   "w": "Livery",
-   "start": 3.103,
-   "end": 3.813
-  },
-  {
-   "w": "runs",
-   "start": 3.873,
-   "end": 4.112
-  },
-  {
-   "w": "on",
-   "start": 4.162,
-   "end": 4.262
-  },
-  {
-   "w": "Concordium's",
-   "start": 4.318,
-   "end": 4.935
-  },
-  {
-   "w": "agent",
-   "start": 4.997,
-   "end": 5.308
-  },
-  {
-   "w": "registry",
-   "start": 5.375,
-   "end": 5.907
-  },
-  {
-   "w": "and",
-   "start": 5.944,
-   "end": 6.056
-  },
-  {
-   "w": "verified",
-   "start": 6.106,
-   "end": 6.505
-  },
-  {
-   "w": "badges,",
-   "start": 6.579,
-   "end": 7.402
-  },
-  {
-   "w": "with",
-   "start": 7.447,
-   "end": 7.626
-  },
-  {
-   "w": "x",
-   "start": 7.776,
-   "end": 7.925
-  },
-  {
-   "w": "four",
-   "start": 7.955,
-   "end": 8.075
-  },
-  {
-   "w": "oh",
-   "start": 8.124,
-   "end": 8.224
-  },
-  {
-   "w": "two",
-   "start": 8.243,
-   "end": 8.299
-  },
-  {
-   "w": "and",
-   "start": 8.393,
-   "end": 8.673
-  },
-  {
-   "w": "sponsored",
-   "start": 8.725,
-   "end": 9.196
-  },
-  {
-   "w": "transactions.",
-   "start": 9.248,
-   "end": 10.019
-  },
-  {
-   "w": "For",
-   "start": 10.187,
-   "end": 10.692
-  },
-  {
-   "w": "a",
-   "start": 10.729,
-   "end": 10.766
-  },
-  {
-   "w": "seller,",
-   "start": 10.82,
-   "end": 11.364
-  },
-  {
-   "w": "it's",
-   "start": 11.414,
-   "end": 11.589
-  },
-  {
-   "w": "one",
-   "start": 11.645,
-   "end": 11.813
-  },
-  {
-   "w": "middleware.",
-   "start": 11.861,
-   "end": 12.411
-  }
- ],
  "rawWords": [
   {
    "w": "Every",
@@ -179,27 +17,27 @@
   },
   {
    "w": "you've",
-   "start": 0.74,
+   "start": 0.76,
    "end": 0.96
   },
   {
    "w": "seen",
-   "start": 1.008,
-   "end": 1.2
+   "start": 1.024,
+   "end": 1.28
   },
   {
    "w": "links",
-   "start": 1.28,
+   "start": 1.347,
    "end": 1.68
   },
   {
    "w": "to",
-   "start": 1.733,
-   "end": 1.84
+   "start": 1.707,
+   "end": 1.76
   },
   {
    "w": "a",
-   "start": 1.88,
+   "start": 1.84,
    "end": 1.92
   },
   {
@@ -209,124 +47,286 @@
   },
   {
    "w": "transaction.",
-   "start": 2.213,
-   "end": 2.88
+   "start": 2.22,
+   "end": 3.04
   },
   {
    "w": "Livery",
-   "start": 3.32,
-   "end": 4.08
+   "start": 3.36,
+   "end": 4
   },
   {
    "w": "runs",
-   "start": 4.144,
-   "end": 4.4
+   "start": 4.048,
+   "end": 4.24
   },
   {
    "w": "on",
-   "start": 4.453,
-   "end": 4.56
+   "start": 4.267,
+   "end": 4.32
   },
   {
    "w": "Concordium's",
-   "start": 4.62,
-   "end": 5.28
+   "start": 4.38,
+   "end": 5.04
   },
   {
    "w": "agent",
-   "start": 5.347,
-   "end": 5.68
+   "start": 5.093,
+   "end": 5.36
   },
   {
    "w": "registry",
-   "start": 5.751,
-   "end": 6.32
+   "start": 5.422,
+   "end": 5.92
   },
   {
    "w": "and",
-   "start": 6.36,
-   "end": 6.48
+   "start": 6,
+   "end": 6.24
   },
   {
    "w": "verified",
-   "start": 6.533,
-   "end": 6.96
+   "start": 6.293,
+   "end": 6.72
   },
   {
    "w": "badges,",
-   "start": 7.04,
-   "end": 7.92
+   "start": 6.789,
+   "end": 7.6
   },
   {
    "w": "with",
-   "start": 7.968,
-   "end": 8.16
+   "start": 7.632,
+   "end": 7.76
   },
   {
    "w": "x",
-   "start": 8.32,
-   "end": 8.48
+   "start": 7.88,
+   "end": 8
   },
   {
    "w": "four",
-   "start": 8.512,
-   "end": 8.64
+   "start": 8.016,
+   "end": 8.08
   },
   {
    "w": "oh",
-   "start": 8.693,
-   "end": 8.8
+   "start": 8.16,
+   "end": 8.32
   },
   {
    "w": "two",
-   "start": 8.82,
-   "end": 8.88
+   "start": 8.36,
+   "end": 8.48
   },
   {
    "w": "and",
-   "start": 8.98,
-   "end": 9.28
+   "start": 8.56,
+   "end": 8.8
   },
   {
    "w": "sponsored",
-   "start": 9.336,
-   "end": 9.84
+   "start": 8.84,
+   "end": 9.2
   },
   {
    "w": "transactions.",
-   "start": 9.895,
-   "end": 10.72
+   "start": 9.268,
+   "end": 10.16
   },
   {
    "w": "For",
-   "start": 10.9,
-   "end": 11.44
+   "start": 10.34,
+   "end": 10.88
   },
   {
    "w": "a",
-   "start": 11.48,
-   "end": 11.52
+   "start": 10.92,
+   "end": 10.96
   },
   {
    "w": "seller,",
-   "start": 11.577,
-   "end": 12.16
+   "start": 11.017,
+   "end": 11.84
   },
   {
    "w": "it's",
-   "start": 12.213,
-   "end": 12.4
+   "start": 11.893,
+   "end": 12.12
   },
   {
    "w": "one",
-   "start": 12.46,
-   "end": 12.64
+   "start": 12.15,
+   "end": 12.24
   },
   {
    "w": "middleware.",
-   "start": 12.691,
-   "end": 13.28
+   "start": 12.291,
+   "end": 12.8
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "Every",
+   "start": 0,
+   "end": 0.291
+  },
+  {
+   "w": "result",
+   "start": 0.343,
+   "end": 0.655
+  },
+  {
+   "w": "you've",
+   "start": 0.691,
+   "end": 0.873
+  },
+  {
+   "w": "seen",
+   "start": 0.931,
+   "end": 1.164
+  },
+  {
+   "w": "links",
+   "start": 1.225,
+   "end": 1.527
+  },
+  {
+   "w": "to",
+   "start": 1.552,
+   "end": 1.6
+  },
+  {
+   "w": "a",
+   "start": 1.673,
+   "end": 1.745
+  },
+  {
+   "w": "real",
+   "start": 1.789,
+   "end": 1.964
+  },
+  {
+   "w": "transaction.",
+   "start": 2.018,
+   "end": 2.764
+  },
+  {
+   "w": "Livery",
+   "start": 3.055,
+   "end": 3.636
+  },
+  {
+   "w": "runs",
+   "start": 3.68,
+   "end": 3.855
+  },
+  {
+   "w": "on",
+   "start": 3.879,
+   "end": 3.927
+  },
+  {
+   "w": "Concordium's",
+   "start": 3.982,
+   "end": 4.582
+  },
+  {
+   "w": "agent",
+   "start": 4.63,
+   "end": 4.873
+  },
+  {
+   "w": "registry",
+   "start": 4.929,
+   "end": 5.382
+  },
+  {
+   "w": "and",
+   "start": 5.455,
+   "end": 5.673
+  },
+  {
+   "w": "verified",
+   "start": 5.721,
+   "end": 6.109
+  },
+  {
+   "w": "badges,",
+   "start": 6.172,
+   "end": 6.909
+  },
+  {
+   "w": "with",
+   "start": 6.938,
+   "end": 7.055
+  },
+  {
+   "w": "x",
+   "start": 7.164,
+   "end": 7.273
+  },
+  {
+   "w": "four",
+   "start": 7.287,
+   "end": 7.345
+  },
+  {
+   "w": "oh",
+   "start": 7.418,
+   "end": 7.564
+  },
+  {
+   "w": "two",
+   "start": 7.6,
+   "end": 7.709
+  },
+  {
+   "w": "and",
+   "start": 7.782,
+   "end": 8
+  },
+  {
+   "w": "sponsored",
+   "start": 8.036,
+   "end": 8.364
+  },
+  {
+   "w": "transactions.",
+   "start": 8.425,
+   "end": 9.236
+  },
+  {
+   "w": "For",
+   "start": 9.4,
+   "end": 9.891
+  },
+  {
+   "w": "a",
+   "start": 9.927,
+   "end": 9.964
+  },
+  {
+   "w": "seller,",
+   "start": 10.015,
+   "end": 10.764
+  },
+  {
+   "w": "it's",
+   "start": 10.812,
+   "end": 11.018
+  },
+  {
+   "w": "one",
+   "start": 11.045,
+   "end": 11.127
+  },
+  {
+   "w": "middleware.",
+   "start": 11.174,
+   "end": 11.636
+  }
+ ]
 }

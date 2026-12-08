@@ -1,242 +1,242 @@
 {
  "id": "buy",
  "text": "First, Scout's normal call. The gate sends a challenge. Scout signs it with the key behind its badge, and pays ten cents. Allowed.",
- "hash": "a7b40de65a14dc0a",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "7980de1d0a840fba",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "First,",
-   "start": 0,
-   "end": 0.449
-  },
-  {
-   "w": "Scout's",
-   "start": 0.549,
-   "end": 1.121
-  },
-  {
-   "w": "normal",
-   "start": 1.164,
-   "end": 1.421
-  },
-  {
-   "w": "call.",
-   "start": 1.495,
-   "end": 1.869
-  },
-  {
-   "w": "The",
-   "start": 1.981,
-   "end": 2.318
-  },
-  {
-   "w": "gate",
-   "start": 2.393,
-   "end": 2.692
-  },
-  {
-   "w": "sends",
-   "start": 2.741,
-   "end": 2.991
-  },
-  {
-   "w": "a",
-   "start": 3.028,
-   "end": 3.065
-  },
-  {
-   "w": "challenge.",
-   "start": 3.118,
-   "end": 3.664
-  },
-  {
-   "w": "Scout",
-   "start": 3.75,
-   "end": 4.187
-  },
-  {
-   "w": "signs",
-   "start": 4.25,
-   "end": 4.561
-  },
-  {
-   "w": "it",
-   "start": 4.61,
-   "end": 4.71
-  },
-  {
-   "w": "with",
-   "start": 4.755,
-   "end": 4.935
-  },
-  {
-   "w": "the",
-   "start": 4.953,
-   "end": 5.009
-  },
-  {
-   "w": "key",
-   "start": 5.084,
-   "end": 5.308
-  },
-  {
-   "w": "behind",
-   "start": 5.362,
-   "end": 5.682
-  },
-  {
-   "w": "its",
-   "start": 5.738,
-   "end": 5.907
-  },
-  {
-   "w": "badge,",
-   "start": 5.981,
-   "end": 6.43
-  },
-  {
-   "w": "and",
-   "start": 6.561,
-   "end": 6.953
-  },
-  {
-   "w": "pays",
-   "start": 7.028,
-   "end": 7.327
-  },
-  {
-   "w": "ten",
-   "start": 7.458,
-   "end": 7.85
-  },
-  {
-   "w": "cents.",
-   "start": 7.913,
-   "end": 8.299
-  },
-  {
-   "w": "Allowed.",
-   "start": 8.402,
-   "end": 9.196
-  }
- ],
  "rawWords": [
   {
    "w": "First,",
    "start": 0,
-   "end": 0.48
+   "end": 0.88
   },
   {
    "w": "Scout's",
-   "start": 0.587,
-   "end": 1.2
+   "start": 0.947,
+   "end": 1.36
   },
   {
    "w": "normal",
-   "start": 1.246,
-   "end": 1.52
+   "start": 1.417,
+   "end": 1.76
   },
   {
    "w": "call.",
-   "start": 1.6,
-   "end": 2
+   "start": 1.84,
+   "end": 2.64
   },
   {
    "w": "The",
-   "start": 2.12,
-   "end": 2.48
+   "start": 2.68,
+   "end": 2.8
   },
   {
    "w": "gate",
-   "start": 2.56,
-   "end": 2.88
+   "start": 2.848,
+   "end": 3.04
   },
   {
    "w": "sends",
-   "start": 2.933,
-   "end": 3.2
+   "start": 3.093,
+   "end": 3.36
   },
   {
    "w": "a",
-   "start": 3.24,
-   "end": 3.28
+   "start": 3.4,
+   "end": 3.44
   },
   {
    "w": "challenge.",
-   "start": 3.336,
-   "end": 3.92
+   "start": 3.496,
+   "end": 4.16
   },
   {
    "w": "Scout",
-   "start": 4.013,
-   "end": 4.48
+   "start": 4.293,
+   "end": 4.96
   },
   {
    "w": "signs",
-   "start": 4.547,
-   "end": 4.88
-  },
-  {
-   "w": "it",
-   "start": 4.933,
-   "end": 5.04
-  },
-  {
-   "w": "with",
-   "start": 5.088,
-   "end": 5.28
-  },
-  {
-   "w": "the",
-   "start": 5.3,
+   "start": 5.027,
    "end": 5.36
   },
   {
-   "w": "key",
-   "start": 5.44,
+   "w": "it",
+   "start": 5.413,
+   "end": 5.52
+  },
+  {
+   "w": "with",
+   "start": 5.552,
    "end": 5.68
   },
   {
-   "w": "behind",
-   "start": 5.737,
+   "w": "the",
+   "start": 5.7,
+   "end": 5.76
+  },
+  {
+   "w": "key",
+   "start": 5.84,
    "end": 6.08
   },
   {
+   "w": "behind",
+   "start": 6.137,
+   "end": 6.48
+  },
+  {
    "w": "its",
-   "start": 6.14,
-   "end": 6.32
+   "start": 6.52,
+   "end": 6.64
   },
   {
    "w": "badge,",
-   "start": 6.4,
-   "end": 6.88
+   "start": 6.707,
+   "end": 7.36
   },
   {
    "w": "and",
-   "start": 7.02,
-   "end": 7.44
+   "start": 7.4,
+   "end": 7.52
   },
   {
    "w": "pays",
-   "start": 7.52,
+   "start": 7.584,
    "end": 7.84
   },
   {
    "w": "ten",
-   "start": 7.98,
-   "end": 8.4
+   "start": 7.9,
+   "end": 8.08
   },
   {
    "w": "cents.",
-   "start": 8.467,
-   "end": 8.88
+   "start": 8.173,
+   "end": 9.2
   },
   {
    "w": "Allowed.",
-   "start": 8.99,
+   "start": 9.27,
    "end": 9.84
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "First,",
+   "start": 0,
+   "end": 0.8
+  },
+  {
+   "w": "Scout's",
+   "start": 0.861,
+   "end": 1.236
+  },
+  {
+   "w": "normal",
+   "start": 1.288,
+   "end": 1.6
+  },
+  {
+   "w": "call.",
+   "start": 1.673,
+   "end": 2.4
+  },
+  {
+   "w": "The",
+   "start": 2.436,
+   "end": 2.545
+  },
+  {
+   "w": "gate",
+   "start": 2.589,
+   "end": 2.764
+  },
+  {
+   "w": "sends",
+   "start": 2.812,
+   "end": 3.055
+  },
+  {
+   "w": "a",
+   "start": 3.091,
+   "end": 3.127
+  },
+  {
+   "w": "challenge.",
+   "start": 3.178,
+   "end": 3.782
+  },
+  {
+   "w": "Scout",
+   "start": 3.903,
+   "end": 4.509
+  },
+  {
+   "w": "signs",
+   "start": 4.57,
+   "end": 4.873
+  },
+  {
+   "w": "it",
+   "start": 4.921,
+   "end": 5.018
+  },
+  {
+   "w": "with",
+   "start": 5.047,
+   "end": 5.164
+  },
+  {
+   "w": "the",
+   "start": 5.182,
+   "end": 5.236
+  },
+  {
+   "w": "key",
+   "start": 5.309,
+   "end": 5.527
+  },
+  {
+   "w": "behind",
+   "start": 5.579,
+   "end": 5.891
+  },
+  {
+   "w": "its",
+   "start": 5.927,
+   "end": 6.036
+  },
+  {
+   "w": "badge,",
+   "start": 6.097,
+   "end": 6.691
+  },
+  {
+   "w": "and",
+   "start": 6.727,
+   "end": 6.836
+  },
+  {
+   "w": "pays",
+   "start": 6.895,
+   "end": 7.127
+  },
+  {
+   "w": "ten",
+   "start": 7.182,
+   "end": 7.345
+  },
+  {
+   "w": "cents.",
+   "start": 7.43,
+   "end": 8.364
+  },
+  {
+   "w": "Allowed.",
+   "start": 8.427,
+   "end": 8.945
+  }
+ ]
 }

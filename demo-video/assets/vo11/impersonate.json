@@ -1,252 +1,252 @@
 {
  "id": "impersonate",
  "text": "Two fifty-two, the impostor. A different key, wearing Scout's badge. Our Ledger contract checks the signature on chain, and proves it isn't Scout. Refused.",
- "hash": "b67da30d61de12bf",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "dd1eecf55befde3b",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "Two",
-   "start": 0,
-   "end": 0.075
-  },
-  {
-   "w": "fifty-two,",
-   "start": 0.137,
-   "end": 1.121
-  },
-  {
-   "w": "the",
-   "start": 1.14,
-   "end": 1.196
-  },
-  {
-   "w": "impostor.",
-   "start": 1.281,
-   "end": 1.944
-  },
-  {
-   "w": "A",
-   "start": 2.131,
-   "end": 2.318
-  },
-  {
-   "w": "different",
-   "start": 2.355,
-   "end": 2.692
-  },
-  {
-   "w": "key,",
-   "start": 2.766,
-   "end": 3.215
-  },
-  {
-   "w": "wearing",
-   "start": 3.252,
-   "end": 3.514
-  },
-  {
-   "w": "Scout's",
-   "start": 3.577,
-   "end": 3.963
-  },
-  {
-   "w": "badge.",
-   "start": 4.025,
-   "end": 4.785
-  },
-  {
-   "w": "Our",
-   "start": 4.822,
-   "end": 4.935
-  },
-  {
-   "w": "Ledger",
-   "start": 4.978,
-   "end": 5.234
-  },
-  {
-   "w": "contract",
-   "start": 5.283,
-   "end": 5.682
-  },
-  {
-   "w": "checks",
-   "start": 5.736,
-   "end": 6.056
-  },
-  {
-   "w": "the",
-   "start": 6.075,
-   "end": 6.131
-  },
-  {
-   "w": "signature",
-   "start": 6.183,
-   "end": 6.654
-  },
-  {
-   "w": "on",
-   "start": 6.754,
-   "end": 6.953
-  },
-  {
-   "w": "chain,",
-   "start": 7.028,
-   "end": 7.701
-  },
-  {
-   "w": "and",
-   "start": 7.738,
-   "end": 7.85
-  },
-  {
-   "w": "proves",
-   "start": 7.925,
-   "end": 8.374
-  },
-  {
-   "w": "it",
-   "start": 8.423,
-   "end": 8.523
-  },
-  {
-   "w": "isn't",
-   "start": 8.598,
-   "end": 9.084
-  },
-  {
-   "w": "Scout.",
-   "start": 9.128,
-   "end": 9.421
-  },
-  {
-   "w": "Refused.",
-   "start": 9.57,
-   "end": 10.542
-  }
- ],
  "rawWords": [
   {
    "w": "Two",
    "start": 0,
-   "end": 0.08
+   "end": 0.24
   },
   {
    "w": "fifty-two,",
-   "start": 0.147,
-   "end": 1.2
+   "start": 0.293,
+   "end": 1.36
   },
   {
    "w": "the",
-   "start": 1.22,
-   "end": 1.28
+   "start": 1.4,
+   "end": 1.52
   },
   {
    "w": "impostor.",
-   "start": 1.371,
-   "end": 2.08
+   "start": 1.6,
+   "end": 2.32
   },
   {
    "w": "A",
-   "start": 2.28,
-   "end": 2.48
+   "start": 2.84,
+   "end": 3.36
   },
   {
    "w": "different",
-   "start": 2.52,
-   "end": 2.88
+   "start": 3.392,
+   "end": 3.68
   },
   {
    "w": "key,",
-   "start": 2.96,
-   "end": 3.44
+   "start": 3.76,
+   "end": 4.32
   },
   {
    "w": "wearing",
-   "start": 3.48,
-   "end": 3.76
+   "start": 4.35,
+   "end": 4.56
   },
   {
    "w": "Scout's",
-   "start": 3.827,
-   "end": 4.24
+   "start": 4.627,
+   "end": 5.24
   },
   {
    "w": "badge.",
-   "start": 4.307,
-   "end": 5.12
+   "start": 5.287,
+   "end": 5.68
   },
   {
    "w": "Our",
-   "start": 5.16,
-   "end": 5.28
+   "start": 5.86,
+   "end": 6.4
   },
   {
    "w": "Ledger",
-   "start": 5.326,
-   "end": 5.6
+   "start": 6.434,
+   "end": 6.64
   },
   {
    "w": "contract",
-   "start": 5.653,
-   "end": 6.08
+   "start": 6.702,
+   "end": 7.2
   },
   {
    "w": "checks",
-   "start": 6.137,
-   "end": 6.48
+   "start": 7.246,
+   "end": 7.52
   },
   {
    "w": "the",
-   "start": 6.5,
-   "end": 6.56
+   "start": 7.54,
+   "end": 7.6
   },
   {
    "w": "signature",
-   "start": 6.616,
-   "end": 7.12
+   "start": 7.648,
+   "end": 8.08
   },
   {
    "w": "on",
-   "start": 7.227,
-   "end": 7.44
-  },
-  {
-   "w": "chain,",
-   "start": 7.52,
+   "start": 8.133,
    "end": 8.24
   },
   {
-   "w": "and",
-   "start": 8.28,
-   "end": 8.4
-  },
-  {
-   "w": "proves",
-   "start": 8.48,
+   "w": "chain,",
+   "start": 8.307,
    "end": 8.96
   },
   {
+   "w": "and",
+   "start": 8.98,
+   "end": 9.04
+  },
+  {
+   "w": "proves",
+   "start": 9.086,
+   "end": 9.36
+  },
+  {
    "w": "it",
-   "start": 9.013,
-   "end": 9.12
+   "start": 9.387,
+   "end": 9.44
   },
   {
    "w": "isn't",
-   "start": 9.2,
-   "end": 9.72
+   "start": 9.5,
+   "end": 9.92
   },
   {
    "w": "Scout.",
-   "start": 9.767,
-   "end": 10.08
+   "start": 9.96,
+   "end": 10.24
   },
   {
    "w": "Refused.",
-   "start": 10.24,
-   "end": 11.28
+   "start": 10.46,
+   "end": 11.68
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.218
+  },
+  {
+   "w": "fifty-two,",
+   "start": 0.266,
+   "end": 1.236
+  },
+  {
+   "w": "the",
+   "start": 1.273,
+   "end": 1.382
+  },
+  {
+   "w": "impostor.",
+   "start": 1.455,
+   "end": 2.109
+  },
+  {
+   "w": "A",
+   "start": 2.582,
+   "end": 3.055
+  },
+  {
+   "w": "different",
+   "start": 3.084,
+   "end": 3.345
+  },
+  {
+   "w": "key,",
+   "start": 3.418,
+   "end": 3.927
+  },
+  {
+   "w": "wearing",
+   "start": 3.955,
+   "end": 4.145
+  },
+  {
+   "w": "Scout's",
+   "start": 4.206,
+   "end": 4.764
+  },
+  {
+   "w": "badge.",
+   "start": 4.806,
+   "end": 5.164
+  },
+  {
+   "w": "Our",
+   "start": 5.327,
+   "end": 5.818
+  },
+  {
+   "w": "Ledger",
+   "start": 5.849,
+   "end": 6.036
+  },
+  {
+   "w": "contract",
+   "start": 6.093,
+   "end": 6.545
+  },
+  {
+   "w": "checks",
+   "start": 6.587,
+   "end": 6.836
+  },
+  {
+   "w": "the",
+   "start": 6.855,
+   "end": 6.909
+  },
+  {
+   "w": "signature",
+   "start": 6.953,
+   "end": 7.345
+  },
+  {
+   "w": "on",
+   "start": 7.394,
+   "end": 7.491
+  },
+  {
+   "w": "chain,",
+   "start": 7.552,
+   "end": 8.145
+  },
+  {
+   "w": "and",
+   "start": 8.164,
+   "end": 8.218
+  },
+  {
+   "w": "proves",
+   "start": 8.26,
+   "end": 8.509
+  },
+  {
+   "w": "it",
+   "start": 8.534,
+   "end": 8.582
+  },
+  {
+   "w": "isn't",
+   "start": 8.636,
+   "end": 9.018
+  },
+  {
+   "w": "Scout.",
+   "start": 9.055,
+   "end": 9.309
+  },
+  {
+   "w": "Refused.",
+   "start": 9.509,
+   "end": 10.618
+  }
+ ]
 }

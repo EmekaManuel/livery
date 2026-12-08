@@ -1,152 +1,152 @@
 {
  "id": "story-5",
  "text": "Three oh four. A bug sends Scout after the two-C-C-D report. Again. And again.",
- "hash": "2f23ab222aa9a026",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "a06dd4b602f81eb6",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "Three",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "oh",
-   "start": 0.224,
-   "end": 0.374
-  },
-  {
-   "w": "four.",
-   "start": 0.419,
-   "end": 0.673
-  },
-  {
-   "w": "A",
-   "start": 0.897,
-   "end": 1.121
-  },
-  {
-   "w": "bug",
-   "start": 1.196,
-   "end": 1.421
-  },
-  {
-   "w": "sends",
-   "start": 1.483,
-   "end": 1.794
-  },
-  {
-   "w": "Scout",
-   "start": 1.894,
-   "end": 2.393
-  },
-  {
-   "w": "after",
-   "start": 2.442,
-   "end": 2.692
-  },
-  {
-   "w": "the",
-   "start": 2.729,
-   "end": 2.841
-  },
-  {
-   "w": "two-C-C-D",
-   "start": 2.879,
-   "end": 3.514
-  },
-  {
-   "w": "report.",
-   "start": 3.589,
-   "end": 4.112
-  },
-  {
-   "w": "Again.",
-   "start": 4.262,
-   "end": 5.308
-  },
-  {
-   "w": "And",
-   "start": 5.383,
-   "end": 5.607
-  },
-  {
-   "w": "again.",
-   "start": 5.682,
-   "end": 6.355
-  }
- ],
  "rawWords": [
   {
    "w": "Three",
    "start": 0,
-   "end": 0.16
+   "end": 0.24
   },
   {
    "w": "oh",
-   "start": 0.24,
-   "end": 0.4
+   "start": 0.347,
+   "end": 0.56
   },
   {
    "w": "four.",
-   "start": 0.448,
-   "end": 0.72
+   "start": 0.64,
+   "end": 1.36
   },
   {
    "w": "A",
-   "start": 0.96,
-   "end": 1.2
+   "start": 1.56,
+   "end": 1.76
   },
   {
    "w": "bug",
-   "start": 1.28,
-   "end": 1.52
+   "start": 1.86,
+   "end": 2.16
   },
   {
    "w": "sends",
-   "start": 1.587,
-   "end": 1.92
-  },
-  {
-   "w": "Scout",
-   "start": 2.027,
+   "start": 2.227,
    "end": 2.56
   },
   {
-   "w": "after",
+   "w": "Scout",
    "start": 2.613,
    "end": 2.88
   },
   {
-   "w": "the",
+   "w": "after",
    "start": 2.92,
-   "end": 3.04
+   "end": 3.12
+  },
+  {
+   "w": "the",
+   "start": 3.16,
+   "end": 3.28
   },
   {
    "w": "two-C-C-D",
-   "start": 3.08,
-   "end": 3.76
+   "start": 3.34,
+   "end": 4.24
   },
   {
    "w": "report.",
-   "start": 3.84,
-   "end": 4.4
+   "start": 4.309,
+   "end": 4.88
   },
   {
    "w": "Again.",
-   "start": 4.56,
-   "end": 5.68
+   "start": 5.027,
+   "end": 5.84
   },
   {
    "w": "And",
-   "start": 5.76,
-   "end": 6
+   "start": 6.12,
+   "end": 6.96
   },
   {
    "w": "again.",
-   "start": 6.08,
-   "end": 6.8
+   "start": 7.027,
+   "end": 7.68
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "Three",
+   "start": 0,
+   "end": 0.218
+  },
+  {
+   "w": "oh",
+   "start": 0.315,
+   "end": 0.509
+  },
+  {
+   "w": "four.",
+   "start": 0.582,
+   "end": 1.236
+  },
+  {
+   "w": "A",
+   "start": 1.418,
+   "end": 1.6
+  },
+  {
+   "w": "bug",
+   "start": 1.691,
+   "end": 1.964
+  },
+  {
+   "w": "sends",
+   "start": 2.025,
+   "end": 2.327
+  },
+  {
+   "w": "Scout",
+   "start": 2.375,
+   "end": 2.618
+  },
+  {
+   "w": "after",
+   "start": 2.655,
+   "end": 2.836
+  },
+  {
+   "w": "the",
+   "start": 2.873,
+   "end": 2.982
+  },
+  {
+   "w": "two-C-C-D",
+   "start": 3.036,
+   "end": 3.855
+  },
+  {
+   "w": "report.",
+   "start": 3.917,
+   "end": 4.436
+  },
+  {
+   "w": "Again.",
+   "start": 4.57,
+   "end": 5.309
+  },
+  {
+   "w": "And",
+   "start": 5.564,
+   "end": 6.327
+  },
+  {
+   "w": "again.",
+   "start": 6.388,
+   "end": 6.982
+  }
+ ]
 }

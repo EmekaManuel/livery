@@ -1,252 +1,252 @@
 {
  "id": "story-6",
  "text": "By morning, the wallet is empty. Scout's name is on calls it never made. And Emmanuel had no way to stop any of it.",
- "hash": "dd5aa9b48add7500",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "aa99fece874e4154",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "By",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "morning,",
-   "start": 0.206,
-   "end": 0.673
-  },
-  {
-   "w": "the",
-   "start": 0.71,
-   "end": 0.822
-  },
-  {
-   "w": "wallet",
-   "start": 0.865,
-   "end": 1.121
-  },
-  {
-   "w": "is",
-   "start": 1.147,
-   "end": 1.196
-  },
-  {
-   "w": "empty.",
-   "start": 1.271,
-   "end": 2.168
-  },
-  {
-   "w": "Scout's",
-   "start": 2.255,
-   "end": 2.766
-  },
-  {
-   "w": "name",
-   "start": 2.826,
-   "end": 3.065
-  },
-  {
-   "w": "is",
-   "start": 3.091,
-   "end": 3.14
-  },
-  {
-   "w": "on",
-   "start": 3.215,
-   "end": 3.364
-  },
-  {
-   "w": "calls",
-   "start": 3.427,
-   "end": 3.738
-  },
-  {
-   "w": "it",
-   "start": 3.813,
-   "end": 3.963
-  },
-  {
-   "w": "never",
-   "start": 4.025,
-   "end": 4.336
-  },
-  {
-   "w": "made.",
-   "start": 4.411,
-   "end": 4.785
-  },
-  {
-   "w": "And",
-   "start": 4.916,
-   "end": 5.308
-  },
-  {
-   "w": "Emmanuel",
-   "start": 5.375,
-   "end": 5.907
-  },
-  {
-   "w": "had",
-   "start": 6,
-   "end": 6.28
-  },
-  {
-   "w": "no",
-   "start": 6.38,
-   "end": 6.579
-  },
-  {
-   "w": "way",
-   "start": 6.636,
-   "end": 6.804
-  },
-  {
-   "w": "to",
-   "start": 6.879,
-   "end": 7.028
-  },
-  {
-   "w": "stop",
-   "start": 7.103,
-   "end": 7.402
-  },
-  {
-   "w": "any",
-   "start": 7.495,
-   "end": 7.776
-  },
-  {
-   "w": "of",
-   "start": 7.85,
-   "end": 8
-  },
-  {
-   "w": "it.",
-   "start": 8.075,
-   "end": 8.374
-  }
- ],
  "rawWords": [
   {
    "w": "By",
    "start": 0,
-   "end": 0.16
+   "end": 0.08
   },
   {
    "w": "morning,",
-   "start": 0.22,
-   "end": 0.72
+   "start": 0.15,
+   "end": 0.96
   },
   {
    "w": "the",
-   "start": 0.76,
-   "end": 0.88
+   "start": 0.98,
+   "end": 1.04
   },
   {
    "w": "wallet",
-   "start": 0.926,
-   "end": 1.2
+   "start": 1.097,
+   "end": 1.44
   },
   {
    "w": "is",
-   "start": 1.227,
-   "end": 1.28
+   "start": 1.493,
+   "end": 1.6
   },
   {
    "w": "empty.",
-   "start": 1.36,
-   "end": 2.32
+   "start": 1.667,
+   "end": 2.16
   },
   {
    "w": "Scout's",
-   "start": 2.413,
-   "end": 2.96
-  },
-  {
-   "w": "name",
-   "start": 3.024,
-   "end": 3.28
-  },
-  {
-   "w": "is",
-   "start": 3.307,
+   "start": 2.347,
    "end": 3.36
   },
   {
-   "w": "on",
-   "start": 3.44,
+   "w": "name",
+   "start": 3.408,
    "end": 3.6
   },
   {
-   "w": "calls",
-   "start": 3.667,
-   "end": 4
+   "w": "is",
+   "start": 3.627,
+   "end": 3.68
   },
   {
-   "w": "it",
-   "start": 4.08,
+   "w": "on",
+   "start": 3.733,
+   "end": 3.84
+  },
+  {
+   "w": "calls",
+   "start": 3.907,
    "end": 4.24
   },
   {
+   "w": "it",
+   "start": 4.293,
+   "end": 4.4
+  },
+  {
    "w": "never",
-   "start": 4.307,
-   "end": 4.64
+   "start": 4.453,
+   "end": 4.72
   },
   {
    "w": "made.",
-   "start": 4.72,
-   "end": 5.12
+   "start": 4.784,
+   "end": 5.2
   },
   {
    "w": "And",
-   "start": 5.26,
-   "end": 5.68
+   "start": 5.34,
+   "end": 5.76
   },
   {
    "w": "Emmanuel",
-   "start": 5.751,
-   "end": 6.32
+   "start": 5.813,
+   "end": 6.24
   },
   {
    "w": "had",
-   "start": 6.42,
-   "end": 6.72
+   "start": 6.3,
+   "end": 6.48
   },
   {
    "w": "no",
-   "start": 6.827,
-   "end": 7.04
+   "start": 6.533,
+   "end": 6.64
   },
   {
    "w": "way",
-   "start": 7.1,
-   "end": 7.28
+   "start": 6.74,
+   "end": 7.04
   },
   {
    "w": "to",
-   "start": 7.36,
-   "end": 7.52
+   "start": 7.173,
+   "end": 7.44
   },
   {
    "w": "stop",
-   "start": 7.6,
-   "end": 7.92
+   "start": 7.504,
+   "end": 7.76
   },
   {
    "w": "any",
-   "start": 8.02,
-   "end": 8.32
+   "start": 7.82,
+   "end": 8
   },
   {
    "w": "of",
-   "start": 8.4,
-   "end": 8.56
+   "start": 8.027,
+   "end": 8.08
   },
   {
    "w": "it.",
-   "start": 8.64,
-   "end": 8.96
+   "start": 8.16,
+   "end": 8.48
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "By",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "w": "morning,",
+   "start": 0.136,
+   "end": 0.873
+  },
+  {
+   "w": "the",
+   "start": 0.891,
+   "end": 0.945
+  },
+  {
+   "w": "wallet",
+   "start": 0.997,
+   "end": 1.309
+  },
+  {
+   "w": "is",
+   "start": 1.357,
+   "end": 1.455
+  },
+  {
+   "w": "empty.",
+   "start": 1.515,
+   "end": 1.964
+  },
+  {
+   "w": "Scout's",
+   "start": 2.134,
+   "end": 3.055
+  },
+  {
+   "w": "name",
+   "start": 3.098,
+   "end": 3.273
+  },
+  {
+   "w": "is",
+   "start": 3.297,
+   "end": 3.345
+  },
+  {
+   "w": "on",
+   "start": 3.394,
+   "end": 3.491
+  },
+  {
+   "w": "calls",
+   "start": 3.552,
+   "end": 3.855
+  },
+  {
+   "w": "it",
+   "start": 3.903,
+   "end": 4
+  },
+  {
+   "w": "never",
+   "start": 4.048,
+   "end": 4.291
+  },
+  {
+   "w": "made.",
+   "start": 4.349,
+   "end": 4.727
+  },
+  {
+   "w": "And",
+   "start": 4.855,
+   "end": 5.236
+  },
+  {
+   "w": "Emmanuel",
+   "start": 5.285,
+   "end": 5.673
+  },
+  {
+   "w": "had",
+   "start": 5.727,
+   "end": 5.891
+  },
+  {
+   "w": "no",
+   "start": 5.939,
+   "end": 6.036
+  },
+  {
+   "w": "way",
+   "start": 6.127,
+   "end": 6.4
+  },
+  {
+   "w": "to",
+   "start": 6.521,
+   "end": 6.764
+  },
+  {
+   "w": "stop",
+   "start": 6.822,
+   "end": 7.055
+  },
+  {
+   "w": "any",
+   "start": 7.109,
+   "end": 7.273
+  },
+  {
+   "w": "of",
+   "start": 7.297,
+   "end": 7.345
+  },
+  {
+   "w": "it.",
+   "start": 7.418,
+   "end": 7.709
+  }
+ ]
 }

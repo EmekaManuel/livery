@@ -1,102 +1,102 @@
 {
  "id": "resumed",
  "text": "One more click, and Scout is back to work.",
- "hash": "d36ea3aebdbfdfe1",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "2118e782e6003cf7",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "One",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "more",
-   "start": 0.179,
-   "end": 0.299
-  },
-  {
-   "w": "click,",
-   "start": 0.349,
-   "end": 0.748
-  },
-  {
-   "w": "and",
-   "start": 0.785,
-   "end": 0.897
-  },
-  {
-   "w": "Scout",
-   "start": 0.96,
-   "end": 1.271
-  },
-  {
-   "w": "is",
-   "start": 1.296,
-   "end": 1.346
-  },
-  {
-   "w": "back",
-   "start": 1.391,
-   "end": 1.57
-  },
-  {
-   "w": "to",
-   "start": 1.62,
-   "end": 1.72
-  },
-  {
-   "w": "work.",
-   "start": 1.794,
-   "end": 2.243
-  }
- ],
  "rawWords": [
   {
    "w": "One",
    "start": 0,
-   "end": 0.16
+   "end": 0.08
   },
   {
    "w": "more",
-   "start": 0.192,
+   "start": 0.128,
    "end": 0.32
   },
   {
    "w": "click,",
-   "start": 0.373,
-   "end": 0.8
+   "start": 0.387,
+   "end": 1.12
   },
   {
    "w": "and",
-   "start": 0.84,
-   "end": 0.96
+   "start": 1.14,
+   "end": 1.2
   },
   {
    "w": "Scout",
-   "start": 1.027,
-   "end": 1.36
+   "start": 1.267,
+   "end": 1.6
   },
   {
    "w": "is",
-   "start": 1.387,
-   "end": 1.44
+   "start": 1.707,
+   "end": 1.92
   },
   {
    "w": "back",
-   "start": 1.488,
-   "end": 1.68
+   "start": 1.984,
+   "end": 2.24
   },
   {
    "w": "to",
-   "start": 1.733,
-   "end": 1.84
+   "start": 2.293,
+   "end": 2.4
   },
   {
    "w": "work.",
-   "start": 1.92,
-   "end": 2.4
+   "start": 2.464,
+   "end": 2.88
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "One",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "w": "more",
+   "start": 0.116,
+   "end": 0.291
+  },
+  {
+   "w": "click,",
+   "start": 0.352,
+   "end": 1.018
+  },
+  {
+   "w": "and",
+   "start": 1.036,
+   "end": 1.091
+  },
+  {
+   "w": "Scout",
+   "start": 1.152,
+   "end": 1.455
+  },
+  {
+   "w": "is",
+   "start": 1.552,
+   "end": 1.745
+  },
+  {
+   "w": "back",
+   "start": 1.804,
+   "end": 2.036
+  },
+  {
+   "w": "to",
+   "start": 2.085,
+   "end": 2.182
+  },
+  {
+   "w": "work.",
+   "start": 2.24,
+   "end": 2.618
+  }
+ ]
 }

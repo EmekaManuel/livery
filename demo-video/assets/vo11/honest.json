@@ -1,126 +1,9 @@
 {
  "id": "honest",
  "text": "It's on testnet, and not yet audited. The chain enforces the wallet and the proofs. The gate and the guard enforce the limits.",
- "hash": "a276bc1043b82e83",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "37e18d2531dd2dff",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "It's",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "on",
-   "start": 0.199,
-   "end": 0.299
-  },
-  {
-   "w": "testnet,",
-   "start": 0.359,
-   "end": 0.897
-  },
-  {
-   "w": "and",
-   "start": 0.935,
-   "end": 1.047
-  },
-  {
-   "w": "not",
-   "start": 1.103,
-   "end": 1.271
-  },
-  {
-   "w": "yet",
-   "start": 1.327,
-   "end": 1.495
-  },
-  {
-   "w": "audited.",
-   "start": 1.551,
-   "end": 2.019
-  },
-  {
-   "w": "The",
-   "start": 2.187,
-   "end": 2.692
-  },
-  {
-   "w": "chain",
-   "start": 2.741,
-   "end": 2.991
-  },
-  {
-   "w": "enforces",
-   "start": 3.065,
-   "end": 3.589
-  },
-  {
-   "w": "the",
-   "start": 3.607,
-   "end": 3.664
-  },
-  {
-   "w": "wallet",
-   "start": 3.728,
-   "end": 4.112
-  },
-  {
-   "w": "and",
-   "start": 4.206,
-   "end": 4.486
-  },
-  {
-   "w": "the",
-   "start": 4.505,
-   "end": 4.561
-  },
-  {
-   "w": "proofs.",
-   "start": 4.636,
-   "end": 5.159
-  },
-  {
-   "w": "The",
-   "start": 5.271,
-   "end": 5.607
-  },
-  {
-   "w": "gate",
-   "start": 5.697,
-   "end": 6.056
-  },
-  {
-   "w": "and",
-   "start": 6.093,
-   "end": 6.206
-  },
-  {
-   "w": "the",
-   "start": 6.243,
-   "end": 6.355
-  },
-  {
-   "w": "guard",
-   "start": 6.43,
-   "end": 6.804
-  },
-  {
-   "w": "enforce",
-   "start": 6.86,
-   "end": 7.252
-  },
-  {
-   "w": "the",
-   "start": 7.29,
-   "end": 7.402
-  },
-  {
-   "w": "limits.",
-   "start": 7.466,
-   "end": 8
-  }
- ],
  "rawWords": [
   {
    "w": "It's",
@@ -134,109 +17,226 @@
   },
   {
    "w": "testnet,",
-   "start": 0.384,
-   "end": 0.96
-  },
-  {
-   "w": "and",
-   "start": 1,
+   "start": 0.4,
    "end": 1.12
   },
   {
+   "w": "and",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
    "w": "not",
-   "start": 1.18,
-   "end": 1.36
+   "start": 1.34,
+   "end": 1.52
   },
   {
    "w": "yet",
-   "start": 1.42,
-   "end": 1.6
+   "start": 1.58,
+   "end": 1.76
   },
   {
    "w": "audited.",
-   "start": 1.66,
-   "end": 2.16
+   "start": 1.82,
+   "end": 2.4
   },
   {
    "w": "The",
-   "start": 2.34,
-   "end": 2.88
+   "start": 2.48,
+   "end": 2.72
   },
   {
    "w": "chain",
-   "start": 2.933,
-   "end": 3.2
+   "start": 2.773,
+   "end": 3.04
   },
   {
    "w": "enforces",
-   "start": 3.28,
-   "end": 3.84
+   "start": 3.147,
+   "end": 3.76
   },
   {
    "w": "the",
-   "start": 3.86,
+   "start": 3.8,
    "end": 3.92
   },
   {
    "w": "wallet",
-   "start": 3.989,
-   "end": 4.4
+   "start": 3.977,
+   "end": 4.32
   },
   {
    "w": "and",
-   "start": 4.5,
-   "end": 4.8
+   "start": 4.4,
+   "end": 4.64
   },
   {
    "w": "the",
-   "start": 4.82,
-   "end": 4.88
+   "start": 4.68,
+   "end": 4.8
   },
   {
    "w": "proofs.",
-   "start": 4.96,
+   "start": 4.88,
    "end": 5.52
   },
   {
    "w": "The",
-   "start": 5.64,
-   "end": 6
+   "start": 5.62,
+   "end": 5.92
   },
   {
    "w": "gate",
-   "start": 6.096,
-   "end": 6.48
+   "start": 6,
+   "end": 6.32
   },
   {
    "w": "and",
-   "start": 6.52,
-   "end": 6.64
+   "start": 6.34,
+   "end": 6.4
   },
   {
    "w": "the",
-   "start": 6.68,
-   "end": 6.8
+   "start": 6.44,
+   "end": 6.56
   },
   {
    "w": "guard",
-   "start": 6.88,
-   "end": 7.28
+   "start": 6.627,
+   "end": 6.96
   },
   {
    "w": "enforce",
-   "start": 7.34,
-   "end": 7.76
+   "start": 7.03,
+   "end": 7.52
   },
   {
    "w": "the",
-   "start": 7.8,
-   "end": 7.92
+   "start": 7.56,
+   "end": 7.68
   },
   {
    "w": "limits.",
-   "start": 7.989,
-   "end": 8.56
+   "start": 7.749,
+   "end": 8.32
   }
  ],
- "tempo": 1.07
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "It's",
+   "start": 0,
+   "end": 0.145
+  },
+  {
+   "w": "on",
+   "start": 0.194,
+   "end": 0.291
+  },
+  {
+   "w": "testnet,",
+   "start": 0.364,
+   "end": 1.018
+  },
+  {
+   "w": "and",
+   "start": 1.055,
+   "end": 1.164
+  },
+  {
+   "w": "not",
+   "start": 1.218,
+   "end": 1.382
+  },
+  {
+   "w": "yet",
+   "start": 1.436,
+   "end": 1.6
+  },
+  {
+   "w": "audited.",
+   "start": 1.655,
+   "end": 2.182
+  },
+  {
+   "w": "The",
+   "start": 2.255,
+   "end": 2.473
+  },
+  {
+   "w": "chain",
+   "start": 2.521,
+   "end": 2.764
+  },
+  {
+   "w": "enforces",
+   "start": 2.861,
+   "end": 3.418
+  },
+  {
+   "w": "the",
+   "start": 3.455,
+   "end": 3.564
+  },
+  {
+   "w": "wallet",
+   "start": 3.615,
+   "end": 3.927
+  },
+  {
+   "w": "and",
+   "start": 4,
+   "end": 4.218
+  },
+  {
+   "w": "the",
+   "start": 4.255,
+   "end": 4.364
+  },
+  {
+   "w": "proofs.",
+   "start": 4.436,
+   "end": 5.018
+  },
+  {
+   "w": "The",
+   "start": 5.109,
+   "end": 5.382
+  },
+  {
+   "w": "gate",
+   "start": 5.455,
+   "end": 5.745
+  },
+  {
+   "w": "and",
+   "start": 5.764,
+   "end": 5.818
+  },
+  {
+   "w": "the",
+   "start": 5.855,
+   "end": 5.964
+  },
+  {
+   "w": "guard",
+   "start": 6.025,
+   "end": 6.327
+  },
+  {
+   "w": "enforce",
+   "start": 6.391,
+   "end": 6.836
+  },
+  {
+   "w": "the",
+   "start": 6.873,
+   "end": 6.982
+  },
+  {
+   "w": "limits.",
+   "start": 7.045,
+   "end": 7.564
+  }
+ ]
 }

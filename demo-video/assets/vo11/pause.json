@@ -1,182 +1,182 @@
 {
  "id": "pause",
  "text": "And the off switch. Emmanuel pauses Scout from his console. One sponsored transaction. He pays no fee.",
- "hash": "a2522b5f16af51dc",
- "voice": "fnFGkSWV75kyvsWuj8Oc",
+ "hash": "f789baa9b85ec3a1",
+ "voice": "neMPCpWtBwWZhxEC8qpe",
  "model": "eleven_v3",
- "words": [
-  {
-   "w": "And",
-   "start": 0,
-   "end": 0.15
-  },
-  {
-   "w": "the",
-   "start": 0.168,
-   "end": 0.224
-  },
-  {
-   "w": "off",
-   "start": 0.28,
-   "end": 0.449
-  },
-  {
-   "w": "switch.",
-   "start": 0.513,
-   "end": 0.972
-  },
-  {
-   "w": "Emmanuel",
-   "start": 1.072,
-   "end": 1.869
-  },
-  {
-   "w": "pauses",
-   "start": 1.922,
-   "end": 2.243
-  },
-  {
-   "w": "Scout",
-   "start": 2.306,
-   "end": 2.617
-  },
-  {
-   "w": "from",
-   "start": 2.647,
-   "end": 2.766
-  },
-  {
-   "w": "his",
-   "start": 2.804,
-   "end": 2.916
-  },
-  {
-   "w": "console.",
-   "start": 2.981,
-   "end": 3.514
-  },
-  {
-   "w": "One",
-   "start": 3.645,
-   "end": 4.037
-  },
-  {
-   "w": "sponsored",
-   "start": 4.082,
-   "end": 4.486
-  },
-  {
-   "w": "transaction.",
-   "start": 4.542,
-   "end": 5.234
-  },
-  {
-   "w": "He",
-   "start": 5.334,
-   "end": 5.533
-  },
-  {
-   "w": "pays",
-   "start": 5.607,
-   "end": 5.907
-  },
-  {
-   "w": "no",
-   "start": 6.031,
-   "end": 6.28
-  },
-  {
-   "w": "fee.",
-   "start": 6.355,
-   "end": 6.654
-  }
- ],
  "rawWords": [
   {
    "w": "And",
    "start": 0,
-   "end": 0.16
+   "end": 0.32
   },
   {
    "w": "the",
-   "start": 0.18,
-   "end": 0.24
+   "start": 0.34,
+   "end": 0.4
   },
   {
    "w": "off",
-   "start": 0.3,
-   "end": 0.48
+   "start": 0.48,
+   "end": 0.72
   },
   {
    "w": "switch.",
-   "start": 0.549,
-   "end": 1.04
+   "start": 0.789,
+   "end": 1.28
   },
   {
    "w": "Emmanuel",
-   "start": 1.147,
-   "end": 2
+   "start": 1.396,
+   "end": 2.32
   },
   {
    "w": "pauses",
-   "start": 2.057,
-   "end": 2.4
-  },
-  {
-   "w": "Scout",
-   "start": 2.467,
+   "start": 2.389,
    "end": 2.8
   },
   {
-   "w": "from",
-   "start": 2.832,
-   "end": 2.96
-  },
-  {
-   "w": "his",
-   "start": 3,
+   "w": "Scout",
+   "start": 2.853,
    "end": 3.12
   },
   {
+   "w": "from",
+   "start": 3.152,
+   "end": 3.28
+  },
+  {
+   "w": "his",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
    "w": "console.",
-   "start": 3.19,
-   "end": 3.76
+   "start": 3.51,
+   "end": 4.08
   },
   {
    "w": "One",
-   "start": 3.9,
-   "end": 4.32
+   "start": 4.28,
+   "end": 4.88
   },
   {
    "w": "sponsored",
-   "start": 4.368,
-   "end": 4.8
+   "start": 4.928,
+   "end": 5.36
   },
   {
    "w": "transaction.",
-   "start": 4.86,
+   "start": 5.427,
+   "end": 6.16
+  },
+  {
+   "w": "He",
+   "start": 6.347,
+   "end": 6.72
+  },
+  {
+   "w": "pays",
+   "start": 6.8,
+   "end": 7.12
+  },
+  {
+   "w": "no",
+   "start": 7.173,
+   "end": 7.28
+  },
+  {
+   "w": "fee.",
+   "start": 7.36,
+   "end": 7.76
+  }
+ ],
+ "tempo": 1.1,
+ "words": [
+  {
+   "w": "And",
+   "start": 0,
+   "end": 0.291
+  },
+  {
+   "w": "the",
+   "start": 0.309,
+   "end": 0.364
+  },
+  {
+   "w": "off",
+   "start": 0.436,
+   "end": 0.655
+  },
+  {
+   "w": "switch.",
+   "start": 0.717,
+   "end": 1.164
+  },
+  {
+   "w": "Emmanuel",
+   "start": 1.269,
+   "end": 2.109
+  },
+  {
+   "w": "pauses",
+   "start": 2.172,
+   "end": 2.545
+  },
+  {
+   "w": "Scout",
+   "start": 2.594,
+   "end": 2.836
+  },
+  {
+   "w": "from",
+   "start": 2.865,
+   "end": 2.982
+  },
+  {
+   "w": "his",
+   "start": 3.018,
+   "end": 3.127
+  },
+  {
+   "w": "console.",
+   "start": 3.191,
+   "end": 3.709
+  },
+  {
+   "w": "One",
+   "start": 3.891,
+   "end": 4.436
+  },
+  {
+   "w": "sponsored",
+   "start": 4.48,
+   "end": 4.873
+  },
+  {
+   "w": "transaction.",
+   "start": 4.934,
    "end": 5.6
   },
   {
    "w": "He",
-   "start": 5.707,
-   "end": 5.92
+   "start": 5.77,
+   "end": 6.109
   },
   {
    "w": "pays",
-   "start": 6,
-   "end": 6.32
+   "start": 6.182,
+   "end": 6.473
   },
   {
    "w": "no",
-   "start": 6.453,
-   "end": 6.72
+   "start": 6.521,
+   "end": 6.618
   },
   {
    "w": "fee.",
-   "start": 6.8,
-   "end": 7.12
+   "start": 6.691,
+   "end": 7.055
   }
- ],
- "tempo": 1.07
+ ]
 }

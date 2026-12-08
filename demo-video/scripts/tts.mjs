@@ -1,4 +1,4 @@
-// Narration with ElevenLabs (voice Altair). Each line of assets/script.json becomes assets/vo11/<id>.mp3, a 48 kHz WAV
+// Narration with ElevenLabs (voice Victor Hopo). Each line of assets/script.json becomes assets/vo11/<id>.mp3, a 48 kHz WAV
 // for the mix, and <id>.words.json with when each word starts and ends. Lines whose text has not changed are skipped.
 //   node scripts/tts.mjs [id ...]
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -8,10 +8,10 @@ import { execFileSync } from "node:child_process";
 const R = new URL("../", import.meta.url).pathname;
 const KEY = readFileSync(`${R}.env`, "utf8").match(/ELEVENLABS_API_KEY=(\S+)/)?.[1];
 if (!KEY) throw new Error("ELEVENLABS_API_KEY is missing from demo-video/.env");
-const VOICE = process.env.VOICE_ID ?? "fnFGkSWV75kyvsWuj8Oc"; // Emeka Manuel (cloned). Altair was J8nQooHdFHNtqTJhRnnF
+const VOICE = process.env.VOICE_ID ?? "neMPCpWtBwWZhxEC8qpe"; // Victor Hopo, African male. Earlier: Emeka Manuel clone fnFGkSWV75kyvsWuj8Oc, Altair J8nQooHdFHNtqTJhRnnF
 const MODEL = process.env.TTS_MODEL ?? "eleven_v3";
 const lines = JSON.parse(readFileSync(`${R}assets/script.json`, "utf8"));
-const TEMPO = Number(process.env.TEMPO ?? 1.07); // narration is sped up this much, pitch kept, to fit 3 minutes
+const TEMPO = Number(process.env.TEMPO ?? 1.1); // narration is sped up this much, pitch kept, to fit 3 minutes
 const local = process.argv.includes("--local"); // only remake the WAVs and timings from the downloaded MP3s
 const only = process.argv.slice(2).filter((a) => a !== "--local");
 

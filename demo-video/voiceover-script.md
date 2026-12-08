@@ -1,6 +1,6 @@
 # Voiceover script
 
-Voice: the author's own voice, cloned in ElevenLabs (**Emeka Manuel**), model `eleven_v3`, played 7% faster with pitch kept. Each line is one request; `assets/script.json` holds the exact text sent, and `scripts/tts.mjs` makes the audio and word timings. Numbers and `x402` are written the way they should be spoken.
+Voice: ElevenLabs **Victor Hopo** (African male), model `eleven_v3`, played 10% faster with pitch kept. Each line is one request; `assets/script.json` holds the exact text sent, and `scripts/tts.mjs` makes the audio and word timings. Numbers and `x402` are written the way they should be spoken.
 
 A speech-to-text pass over the final mix (ElevenLabs Scribe) matched the script word for word, apart from numbers written as digits.
 
