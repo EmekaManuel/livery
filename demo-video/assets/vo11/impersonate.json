@@ -1,0 +1,129 @@
+{
+ "id": "impersonate",
+ "text": "Two fifty-two, the impostor. A different key, wearing Scout's badge. Our Ledger contract checks the signature on chain, and proves it isn't Scout. Refused.",
+ "hash": "f0997392e36c7764",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "fifty-two,",
+   "start": 0.147,
+   "end": 1.12
+  },
+  {
+   "w": "the",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "w": "impostor.",
+   "start": 1.371,
+   "end": 2.24
+  },
+  {
+   "w": "A",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "w": "different",
+   "start": 2.368,
+   "end": 2.8
+  },
+  {
+   "w": "key,",
+   "start": 2.9,
+   "end": 3.36
+  },
+  {
+   "w": "wearing",
+   "start": 3.41,
+   "end": 3.76
+  },
+  {
+   "w": "Scout's",
+   "start": 3.827,
+   "end": 4.24
+  },
+  {
+   "w": "badge.",
+   "start": 4.32,
+   "end": 4.88
+  },
+  {
+   "w": "Our",
+   "start": 4.92,
+   "end": 5.04
+  },
+  {
+   "w": "Ledger",
+   "start": 5.097,
+   "end": 5.44
+  },
+  {
+   "w": "contract",
+   "start": 5.493,
+   "end": 5.92
+  },
+  {
+   "w": "checks",
+   "start": 5.966,
+   "end": 6.24
+  },
+  {
+   "w": "the",
+   "start": 6.26,
+   "end": 6.32
+  },
+  {
+   "w": "signature",
+   "start": 6.376,
+   "end": 6.88
+  },
+  {
+   "w": "on",
+   "start": 6.933,
+   "end": 7.04
+  },
+  {
+   "w": "chain,",
+   "start": 7.107,
+   "end": 7.68
+  },
+  {
+   "w": "and",
+   "start": 7.72,
+   "end": 7.84
+  },
+  {
+   "w": "proves",
+   "start": 7.886,
+   "end": 8.16
+  },
+  {
+   "w": "it",
+   "start": 8.213,
+   "end": 8.32
+  },
+  {
+   "w": "isn't",
+   "start": 8.38,
+   "end": 8.64
+  },
+  {
+   "w": "Scout.",
+   "start": 8.707,
+   "end": 9.28
+  },
+  {
+   "w": "Refused.",
+   "start": 9.38,
+   "end": 10.32
+  }
+ ]
+}

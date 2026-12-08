@@ -1,1 +1,0 @@
-Here is the public site. A request gets one of five verdicts. Let's make scout trigger four of them, live on Concordium testnet.

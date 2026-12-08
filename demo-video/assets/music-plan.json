@@ -1,0 +1,117 @@
+{
+ "positive_global_styles": [
+  "instrumental",
+  "cinematic electronic",
+  "modern tech product film",
+  "minimal",
+  "clean mix",
+  "leaves space for a voiceover"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "lyrics",
+  "choir",
+  "busy drums",
+  "EDM drop",
+  "cheesy",
+  "lo-fi hiss"
+ ],
+ "sections": [
+  {
+   "section_name": "Night",
+   "positive_local_styles": [
+    "late night tension",
+    "sparse ticking pulse like a clock",
+    "low sub drone",
+    "muted dark piano notes",
+    "slowly growing unease",
+    "quiet"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "bright",
+    "happy"
+   ],
+   "duration_ms": 41360,
+   "lines": []
+  },
+  {
+   "section_name": "Why",
+   "positive_local_styles": [
+    "suspended",
+    "still",
+    "single sustained pad",
+    "thoughtful",
+    "very quiet"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "melody"
+   ],
+   "duration_ms": 11540,
+   "lines": []
+  },
+  {
+   "section_name": "Reveal",
+   "positive_local_styles": [
+    "warm lift",
+    "confident major chords arrive",
+    "sense of arrival",
+    "soft swell"
+   ],
+   "negative_local_styles": [
+    "dark",
+    "aggressive"
+   ],
+   "duration_ms": 10040,
+   "lines": []
+  },
+  {
+   "section_name": "Live demo",
+   "positive_local_styles": [
+    "driving steady pulse around 100 bpm",
+    "focused and confident",
+    "light arpeggiated synth",
+    "soft kick",
+    "consistent energy",
+    "understated"
+   ],
+   "negative_local_styles": [
+    "big drops",
+    "vocals",
+    "loud lead melody"
+   ],
+   "duration_ms": 73724,
+   "lines": []
+  },
+  {
+   "section_name": "Built",
+   "positive_local_styles": [
+    "steady",
+    "lighter",
+    "optimistic",
+    "same pulse thinning out"
+   ],
+   "negative_local_styles": [
+    "drops"
+   ],
+   "duration_ms": 22080,
+   "lines": []
+  },
+  {
+   "section_name": "Morning",
+   "positive_local_styles": [
+    "warm resolution",
+    "sunrise",
+    "uplifting chords",
+    "ends on one sustained chord that rings out"
+   ],
+   "negative_local_styles": [
+    "abrupt ending",
+    "drums"
+   ],
+   "duration_ms": 19320,
+   "lines": []
+  }
+ ]
+}

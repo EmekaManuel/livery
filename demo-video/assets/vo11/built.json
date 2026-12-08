@@ -1,0 +1,169 @@
+{
+ "id": "built",
+ "text": "Every result you've seen links to a real transaction. Livery runs on Concordium's agent registry and verified badges, with x four oh two and sponsored transactions. For a seller, it's one middleware.",
+ "hash": "c60f92f23d29399c",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Every",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "w": "result",
+   "start": 0.377,
+   "end": 0.72
+  },
+  {
+   "w": "you've",
+   "start": 0.74,
+   "end": 0.88
+  },
+  {
+   "w": "seen",
+   "start": 0.944,
+   "end": 1.2
+  },
+  {
+   "w": "links",
+   "start": 1.267,
+   "end": 1.6
+  },
+  {
+   "w": "to",
+   "start": 1.627,
+   "end": 1.68
+  },
+  {
+   "w": "a",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "w": "real",
+   "start": 1.904,
+   "end": 2.16
+  },
+  {
+   "w": "transaction.",
+   "start": 2.22,
+   "end": 3.12
+  },
+  {
+   "w": "Livery",
+   "start": 3.16,
+   "end": 3.6
+  },
+  {
+   "w": "runs",
+   "start": 3.648,
+   "end": 3.84
+  },
+  {
+   "w": "on",
+   "start": 3.867,
+   "end": 3.92
+  },
+  {
+   "w": "Concordium's",
+   "start": 3.98,
+   "end": 4.64
+  },
+  {
+   "w": "agent",
+   "start": 4.707,
+   "end": 5.04
+  },
+  {
+   "w": "registry",
+   "start": 5.093,
+   "end": 5.52
+  },
+  {
+   "w": "and",
+   "start": 5.56,
+   "end": 5.68
+  },
+  {
+   "w": "verified",
+   "start": 5.733,
+   "end": 6.16
+  },
+  {
+   "w": "badges,",
+   "start": 6.24,
+   "end": 6.96
+  },
+  {
+   "w": "with",
+   "start": 6.992,
+   "end": 7.12
+  },
+  {
+   "w": "x",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "w": "four",
+   "start": 7.456,
+   "end": 7.52
+  },
+  {
+   "w": "oh",
+   "start": 7.627,
+   "end": 7.84
+  },
+  {
+   "w": "two",
+   "start": 7.86,
+   "end": 7.92
+  },
+  {
+   "w": "and",
+   "start": 7.98,
+   "end": 8.16
+  },
+  {
+   "w": "sponsored",
+   "start": 8.216,
+   "end": 8.72
+  },
+  {
+   "w": "transactions.",
+   "start": 8.782,
+   "end": 9.76
+  },
+  {
+   "w": "For",
+   "start": 9.8,
+   "end": 9.92
+  },
+  {
+   "w": "a",
+   "start": 9.96,
+   "end": 10
+  },
+  {
+   "w": "seller,",
+   "start": 10.057,
+   "end": 10.56
+  },
+  {
+   "w": "it's",
+   "start": 10.613,
+   "end": 10.8
+  },
+  {
+   "w": "one",
+   "start": 10.86,
+   "end": 11.04
+  },
+  {
+   "w": "middleware.",
+   "start": 11.098,
+   "end": 11.92
+  }
+ ]
+}

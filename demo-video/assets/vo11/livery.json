@@ -1,0 +1,149 @@
+{
+ "id": "livery",
+ "text": "That's why we built Livery. A gate for x four oh two APIs on Concordium. Sellers know which agent is calling. Owners get limits, and an off switch.",
+ "hash": "17caaad8a25c5507",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "That's",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "w": "why",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "w": "we",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "w": "built",
+   "start": 0.68,
+   "end": 0.88
+  },
+  {
+   "w": "Livery.",
+   "start": 0.92,
+   "end": 1.44
+  },
+  {
+   "w": "A",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "w": "gate",
+   "start": 1.584,
+   "end": 1.84
+  },
+  {
+   "w": "for",
+   "start": 1.88,
+   "end": 2
+  },
+  {
+   "w": "x",
+   "start": 2.2,
+   "end": 2.4
+  },
+  {
+   "w": "four",
+   "start": 2.448,
+   "end": 2.64
+  },
+  {
+   "w": "oh",
+   "start": 2.693,
+   "end": 2.8
+  },
+  {
+   "w": "two",
+   "start": 2.82,
+   "end": 2.88
+  },
+  {
+   "w": "APIs",
+   "start": 3.008,
+   "end": 3.52
+  },
+  {
+   "w": "on",
+   "start": 3.573,
+   "end": 3.68
+  },
+  {
+   "w": "Concordium.",
+   "start": 3.74,
+   "end": 4.48
+  },
+  {
+   "w": "Sellers",
+   "start": 4.54,
+   "end": 4.96
+  },
+  {
+   "w": "know",
+   "start": 4.992,
+   "end": 5.12
+  },
+  {
+   "w": "which",
+   "start": 5.173,
+   "end": 5.44
+  },
+  {
+   "w": "agent",
+   "start": 5.507,
+   "end": 5.84
+  },
+  {
+   "w": "is",
+   "start": 5.893,
+   "end": 6
+  },
+  {
+   "w": "calling.",
+   "start": 6.05,
+   "end": 6.56
+  },
+  {
+   "w": "Owners",
+   "start": 6.617,
+   "end": 6.96
+  },
+  {
+   "w": "get",
+   "start": 7,
+   "end": 7.12
+  },
+  {
+   "w": "limits,",
+   "start": 7.177,
+   "end": 7.76
+  },
+  {
+   "w": "and",
+   "start": 7.82,
+   "end": 8
+  },
+  {
+   "w": "an",
+   "start": 8.053,
+   "end": 8.16
+  },
+  {
+   "w": "off",
+   "start": 8.22,
+   "end": 8.4
+  },
+  {
+   "w": "switch.",
+   "start": 8.469,
+   "end": 9.04
+  }
+ ]
+}

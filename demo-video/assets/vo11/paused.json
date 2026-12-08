@@ -1,0 +1,49 @@
+{
+ "id": "paused",
+ "text": "Scout's next call? Refused. Paused by its owner.",
+ "hash": "ee48ba6853c5884d",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Scout's",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "w": "next",
+   "start": 0.448,
+   "end": 0.64
+  },
+  {
+   "w": "call?",
+   "start": 0.736,
+   "end": 1.44
+  },
+  {
+   "w": "Refused.",
+   "start": 1.52,
+   "end": 2.4
+  },
+  {
+   "w": "Paused",
+   "start": 2.48,
+   "end": 2.8
+  },
+  {
+   "w": "by",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "w": "its",
+   "start": 3.1,
+   "end": 3.28
+  },
+  {
+   "w": "owner.",
+   "start": 3.347,
+   "end": 3.84
+  }
+ ]
+}

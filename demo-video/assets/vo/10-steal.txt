@@ -1,1 +1,0 @@
-The thief signs alone: the chain refuses. The thief asks the guard to co-sign a payment to itself: refused. Even a payment to a real seller, over the cap, is refused. The balance does not move.

@@ -1,0 +1,124 @@
+{
+ "id": "buy",
+ "text": "First, Scout's normal call. The gate sends a challenge. Scout signs it with the key behind its badge, and pays ten cents. Allowed.",
+ "hash": "8aae53c8d7df2053",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "First,",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "w": "Scout's",
+   "start": 0.613,
+   "end": 0.96
+  },
+  {
+   "w": "normal",
+   "start": 1.017,
+   "end": 1.36
+  },
+  {
+   "w": "call.",
+   "start": 1.424,
+   "end": 1.8
+  },
+  {
+   "w": "The",
+   "start": 1.83,
+   "end": 1.92
+  },
+  {
+   "w": "gate",
+   "start": 2,
+   "end": 2.32
+  },
+  {
+   "w": "sends",
+   "start": 2.373,
+   "end": 2.64
+  },
+  {
+   "w": "a",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "w": "challenge.",
+   "start": 2.784,
+   "end": 3.6
+  },
+  {
+   "w": "Scout",
+   "start": 3.64,
+   "end": 3.84
+  },
+  {
+   "w": "signs",
+   "start": 3.907,
+   "end": 4.24
+  },
+  {
+   "w": "it",
+   "start": 4.293,
+   "end": 4.4
+  },
+  {
+   "w": "with",
+   "start": 4.432,
+   "end": 4.56
+  },
+  {
+   "w": "the",
+   "start": 4.58,
+   "end": 4.64
+  },
+  {
+   "w": "key",
+   "start": 4.68,
+   "end": 4.8
+  },
+  {
+   "w": "behind",
+   "start": 4.857,
+   "end": 5.2
+  },
+  {
+   "w": "its",
+   "start": 5.26,
+   "end": 5.44
+  },
+  {
+   "w": "badge,",
+   "start": 5.507,
+   "end": 6
+  },
+  {
+   "w": "and",
+   "start": 6.04,
+   "end": 6.16
+  },
+  {
+   "w": "pays",
+   "start": 6.24,
+   "end": 6.56
+  },
+  {
+   "w": "ten",
+   "start": 6.62,
+   "end": 6.8
+  },
+  {
+   "w": "cents.",
+   "start": 6.893,
+   "end": 7.8
+  },
+  {
+   "w": "Allowed.",
+   "start": 7.855,
+   "end": 8.48
+  }
+ ]
+}

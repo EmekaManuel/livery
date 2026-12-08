@@ -1,0 +1,54 @@
+{
+ "id": "resumed",
+ "text": "One more click, and Scout is back to work.",
+ "hash": "1852fa16de34c844",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "One",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "more",
+   "start": 0.128,
+   "end": 0.32
+  },
+  {
+   "w": "click,",
+   "start": 0.387,
+   "end": 0.88
+  },
+  {
+   "w": "and",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "w": "Scout",
+   "start": 1.107,
+   "end": 1.44
+  },
+  {
+   "w": "is",
+   "start": 1.493,
+   "end": 1.6
+  },
+  {
+   "w": "back",
+   "start": 1.632,
+   "end": 1.76
+  },
+  {
+   "w": "to",
+   "start": 1.813,
+   "end": 1.92
+  },
+  {
+   "w": "work.",
+   "start": 2,
+   "end": 2.56
+  }
+ ]
+}

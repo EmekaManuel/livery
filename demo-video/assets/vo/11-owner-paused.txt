@@ -1,1 +1,0 @@
-Scout's next request is refused: paused. The gate reads the owner's pause from the chain.

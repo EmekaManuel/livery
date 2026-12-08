@@ -1,0 +1,89 @@
+{
+ "id": "story-2",
+ "text": "Scout is buying market data for him. Ten cents a call, paid from its own wallet.",
+ "hash": "d864e22a28ffcb1b",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Scout",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "w": "is",
+   "start": 0.453,
+   "end": 0.56
+  },
+  {
+   "w": "buying",
+   "start": 0.617,
+   "end": 0.96
+  },
+  {
+   "w": "market",
+   "start": 1.029,
+   "end": 1.44
+  },
+  {
+   "w": "data",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "w": "for",
+   "start": 1.88,
+   "end": 2
+  },
+  {
+   "w": "him.",
+   "start": 2.06,
+   "end": 2.32
+  },
+  {
+   "w": "Ten",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "w": "cents",
+   "start": 2.693,
+   "end": 2.96
+  },
+  {
+   "w": "a",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "w": "call,",
+   "start": 3.104,
+   "end": 3.6
+  },
+  {
+   "w": "paid",
+   "start": 3.664,
+   "end": 3.92
+  },
+  {
+   "w": "from",
+   "start": 3.968,
+   "end": 4.16
+  },
+  {
+   "w": "its",
+   "start": 4.22,
+   "end": 4.4
+  },
+  {
+   "w": "own",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "w": "wallet.",
+   "start": 4.8,
+   "end": 5.68
+  }
+ ]
+}

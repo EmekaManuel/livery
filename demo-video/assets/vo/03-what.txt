@@ -1,1 +1,0 @@
-Livery is a gate for x four oh two APIs on Concordium. It checks that the caller holds the key behind its badge, enforces the owner's spending mandate, and records every verdict.

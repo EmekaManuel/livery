@@ -1,0 +1,174 @@
+{
+ "id": "why",
+ "text": "This isn't one bad night. Agents now hold wallets, and pay for APIs on their own. But a payment only proves that money moved. Not who moved it. Not who answers for it.",
+ "hash": "738297b3949c95be",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "This",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "w": "isn't",
+   "start": 0.32,
+   "end": 0.64
+  },
+  {
+   "w": "one",
+   "start": 0.7,
+   "end": 0.88
+  },
+  {
+   "w": "bad",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "w": "night.",
+   "start": 1.267,
+   "end": 2
+  },
+  {
+   "w": "Agents",
+   "start": 2.057,
+   "end": 2.4
+  },
+  {
+   "w": "now",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "w": "hold",
+   "start": 2.624,
+   "end": 2.88
+  },
+  {
+   "w": "wallets,",
+   "start": 2.95,
+   "end": 3.52
+  },
+  {
+   "w": "and",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "w": "pay",
+   "start": 3.72,
+   "end": 3.84
+  },
+  {
+   "w": "for",
+   "start": 3.9,
+   "end": 4.08
+  },
+  {
+   "w": "APIs",
+   "start": 4.192,
+   "end": 4.64
+  },
+  {
+   "w": "on",
+   "start": 4.667,
+   "end": 4.72
+  },
+  {
+   "w": "their",
+   "start": 4.76,
+   "end": 4.96
+  },
+  {
+   "w": "own.",
+   "start": 5.02,
+   "end": 5.28
+  },
+  {
+   "w": "But",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "w": "a",
+   "start": 5.64,
+   "end": 5.68
+  },
+  {
+   "w": "payment",
+   "start": 5.73,
+   "end": 6.08
+  },
+  {
+   "w": "only",
+   "start": 6.144,
+   "end": 6.4
+  },
+  {
+   "w": "proves",
+   "start": 6.457,
+   "end": 6.8
+  },
+  {
+   "w": "that",
+   "start": 6.832,
+   "end": 6.96
+  },
+  {
+   "w": "money",
+   "start": 7.013,
+   "end": 7.28
+  },
+  {
+   "w": "moved.",
+   "start": 7.347,
+   "end": 7.76
+  },
+  {
+   "w": "Not",
+   "start": 7.84,
+   "end": 8.08
+  },
+  {
+   "w": "who",
+   "start": 8.12,
+   "end": 8.24
+  },
+  {
+   "w": "moved",
+   "start": 8.307,
+   "end": 8.64
+  },
+  {
+   "w": "it.",
+   "start": 8.693,
+   "end": 8.88
+  },
+  {
+   "w": "Not",
+   "start": 8.96,
+   "end": 9.2
+  },
+  {
+   "w": "who",
+   "start": 9.24,
+   "end": 9.36
+  },
+  {
+   "w": "answers",
+   "start": 9.44,
+   "end": 10
+  },
+  {
+   "w": "for",
+   "start": 10.04,
+   "end": 10.16
+  },
+  {
+   "w": "it.",
+   "start": 10.267,
+   "end": 10.64
+  }
+ ]
+}

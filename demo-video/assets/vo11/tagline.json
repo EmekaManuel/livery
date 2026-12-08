@@ -1,0 +1,39 @@
+{
+ "id": "tagline",
+ "text": "Livery. Every agent answers to someone.",
+ "hash": "3304243e66af37fc",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Livery.",
+   "start": 0,
+   "end": 0.8
+  },
+  {
+   "w": "Every",
+   "start": 0.853,
+   "end": 1.12
+  },
+  {
+   "w": "agent",
+   "start": 1.2,
+   "end": 1.6
+  },
+  {
+   "w": "answers",
+   "start": 1.66,
+   "end": 2.08
+  },
+  {
+   "w": "to",
+   "start": 2.133,
+   "end": 2.24
+  },
+  {
+   "w": "someone.",
+   "start": 2.29,
+   "end": 2.88
+  }
+ ]
+}

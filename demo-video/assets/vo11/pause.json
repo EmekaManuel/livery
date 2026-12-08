@@ -1,0 +1,94 @@
+{
+ "id": "pause",
+ "text": "And the off switch. Emmanuel pauses Scout from his console. One sponsored transaction. He pays no fee.",
+ "hash": "b90be4607c74b187",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "And",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "w": "the",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "w": "off",
+   "start": 0.46,
+   "end": 0.64
+  },
+  {
+   "w": "switch.",
+   "start": 0.709,
+   "end": 1.2
+  },
+  {
+   "w": "Emmanuel",
+   "start": 1.28,
+   "end": 1.92
+  },
+  {
+   "w": "pauses",
+   "start": 1.989,
+   "end": 2.4
+  },
+  {
+   "w": "Scout",
+   "start": 2.467,
+   "end": 2.8
+  },
+  {
+   "w": "from",
+   "start": 2.816,
+   "end": 2.88
+  },
+  {
+   "w": "his",
+   "start": 2.92,
+   "end": 3.04
+  },
+  {
+   "w": "console.",
+   "start": 3.1,
+   "end": 3.6
+  },
+  {
+   "w": "One",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "w": "sponsored",
+   "start": 3.968,
+   "end": 4.4
+  },
+  {
+   "w": "transaction.",
+   "start": 4.46,
+   "end": 5.121
+  },
+  {
+   "w": "He",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "w": "pays",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "w": "no",
+   "start": 5.84,
+   "end": 6
+  },
+  {
+   "w": "fee.",
+   "start": 6.08,
+   "end": 6.64
+  }
+ ]
+}

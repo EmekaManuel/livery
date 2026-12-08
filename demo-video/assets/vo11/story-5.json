@@ -1,0 +1,79 @@
+{
+ "id": "story-5",
+ "text": "Three oh four. A bug sends Scout after the two-C-C-D report. Again. And again.",
+ "hash": "1e040efc78c47f3c",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Three",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "w": "oh",
+   "start": 0.267,
+   "end": 0.48
+  },
+  {
+   "w": "four.",
+   "start": 0.544,
+   "end": 0.96
+  },
+  {
+   "w": "A",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "w": "bug",
+   "start": 1.14,
+   "end": 1.44
+  },
+  {
+   "w": "sends",
+   "start": 1.507,
+   "end": 1.84
+  },
+  {
+   "w": "Scout",
+   "start": 1.907,
+   "end": 2.24
+  },
+  {
+   "w": "after",
+   "start": 2.32,
+   "end": 2.72
+  },
+  {
+   "w": "the",
+   "start": 2.74,
+   "end": 2.8
+  },
+  {
+   "w": "two-C-C-D",
+   "start": 2.86,
+   "end": 3.52
+  },
+  {
+   "w": "report.",
+   "start": 3.6,
+   "end": 4.24
+  },
+  {
+   "w": "Again.",
+   "start": 4.32,
+   "end": 4.8
+  },
+  {
+   "w": "And",
+   "start": 4.9,
+   "end": 5.2
+  },
+  {
+   "w": "again.",
+   "start": 5.293,
+   "end": 6
+  }
+ ]
+}

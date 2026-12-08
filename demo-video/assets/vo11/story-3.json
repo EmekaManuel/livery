@@ -1,0 +1,59 @@
+{
+ "id": "story-3",
+ "text": "Two fifty-one. Scout's wallet key leaks into a log file.",
+ "hash": "7780eb76fc7cef81",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "fifty-one.",
+   "start": 0.133,
+   "end": 0.8
+  },
+  {
+   "w": "Scout's",
+   "start": 0.893,
+   "end": 1.44
+  },
+  {
+   "w": "wallet",
+   "start": 1.486,
+   "end": 1.76
+  },
+  {
+   "w": "key",
+   "start": 1.82,
+   "end": 2
+  },
+  {
+   "w": "leaks",
+   "start": 2.053,
+   "end": 2.32
+  },
+  {
+   "w": "into",
+   "start": 2.368,
+   "end": 2.56
+  },
+  {
+   "w": "a",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "w": "log",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "w": "file.",
+   "start": 3.04,
+   "end": 3.6
+  }
+ ]
+}

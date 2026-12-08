@@ -1,0 +1,164 @@
+{
+ "id": "steal",
+ "text": "Two fifty-one, the leaked key. Scout's wallet needs two of three keys. One key alone? The chain refuses it. And the guard won't co-sign outside the mandate. The balance doesn't move.",
+ "hash": "3f257bcce34171d1",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "Two",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "fifty-one,",
+   "start": 0.147,
+   "end": 1.04
+  },
+  {
+   "w": "the",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "w": "leaked",
+   "start": 1.246,
+   "end": 1.52
+  },
+  {
+   "w": "key.",
+   "start": 1.62,
+   "end": 2.16
+  },
+  {
+   "w": "Scout's",
+   "start": 2.213,
+   "end": 2.56
+  },
+  {
+   "w": "wallet",
+   "start": 2.606,
+   "end": 2.88
+  },
+  {
+   "w": "needs",
+   "start": 2.92,
+   "end": 3.12
+  },
+  {
+   "w": "two",
+   "start": 3.18,
+   "end": 3.36
+  },
+  {
+   "w": "of",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "w": "three",
+   "start": 3.64,
+   "end": 3.84
+  },
+  {
+   "w": "keys.",
+   "start": 3.952,
+   "end": 4.56
+  },
+  {
+   "w": "One",
+   "start": 4.62,
+   "end": 4.8
+  },
+  {
+   "w": "key",
+   "start": 4.86,
+   "end": 5.04
+  },
+  {
+   "w": "alone?",
+   "start": 5.12,
+   "end": 5.68
+  },
+  {
+   "w": "The",
+   "start": 5.72,
+   "end": 5.84
+  },
+  {
+   "w": "chain",
+   "start": 5.893,
+   "end": 6.16
+  },
+  {
+   "w": "refuses",
+   "start": 6.24,
+   "end": 6.8
+  },
+  {
+   "w": "it.",
+   "start": 6.88,
+   "end": 7.2
+  },
+  {
+   "w": "And",
+   "start": 7.24,
+   "end": 7.36
+  },
+  {
+   "w": "the",
+   "start": 7.38,
+   "end": 7.44
+  },
+  {
+   "w": "guard",
+   "start": 7.493,
+   "end": 7.76
+  },
+  {
+   "w": "won't",
+   "start": 7.8,
+   "end": 8.08
+  },
+  {
+   "w": "co-sign",
+   "start": 8.107,
+   "end": 8.64
+  },
+  {
+   "w": "outside",
+   "start": 8.7,
+   "end": 9.12
+  },
+  {
+   "w": "the",
+   "start": 9.14,
+   "end": 9.2
+  },
+  {
+   "w": "mandate.",
+   "start": 9.27,
+   "end": 9.92
+  },
+  {
+   "w": "The",
+   "start": 9.94,
+   "end": 10
+  },
+  {
+   "w": "balance",
+   "start": 10.07,
+   "end": 10.56
+  },
+  {
+   "w": "doesn't",
+   "start": 10.627,
+   "end": 11.04
+  },
+  {
+   "w": "move.",
+   "start": 11.12,
+   "end": 11.76
+  }
+ ]
+}

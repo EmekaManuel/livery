@@ -1,0 +1,248 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Motion graphics for the demo video. scripts/motion.mjs calls setup(scene, cues, data) once and render(t) per frame. -->
+<style>
+@font-face{font-family:Geist;src:url(../../site/public/fonts/geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../site/public/fonts/geist-mono.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#0A0A0A;--panel:#111;--raised:#171717;--line:#262626;--ink:#EDEDED;--muted:#A1A1AA;--faint:#8B8B93;--pass:#3DD68C;--reject:#FF7A6B;--warn:#F5B94B}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.mono{font-family:"Geist Mono",monospace}
+.ac{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.pill{display:inline-block;font-family:"Geist Mono",monospace;font-size:22px;padding:6px 14px;border-radius:10px;border:1px solid #333;color:var(--muted)}
+.pass{color:var(--pass);border-color:#1d5a3d}.rej{color:var(--reject);border-color:#6b2a22}.warn{color:var(--warn);border-color:#6b5320}
+.row{position:absolute;left:22px;right:22px;height:56px;display:flex;align-items:center;gap:18px;padding:0 18px;border-radius:12px;font-family:"Geist Mono",monospace;font-size:20px;color:var(--muted);background:#141414;border:1px solid #1f1f1f;white-space:nowrap}
+.row .tm{color:var(--faint);width:100px}.row .rt{color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis}.row .am{width:64px;text-align:right;color:var(--ink)}
+.row .bd{width:118px;color:var(--muted)}.row .ok{width:44px;text-align:right;color:var(--pass)}
+.row.bad{border-color:#6b2a22;background:#1a1110}
+.row .tm.imp{color:var(--reject);font-weight:600}
+.logo svg{fill:var(--ink)}
+svg.mark{clip-path:inset(0 round 21.9%)}
+.code{font-family:"Geist Mono",monospace;font-size:25px;line-height:1.7;white-space:pre;color:var(--ink)}
+.code .k{color:#c9a5ff}.code .s{color:#9fe0b8}.code .c{color:var(--faint)}
+.chip{display:flex;align-items:center;gap:14px;padding:22px 28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;font-size:32px;letter-spacing:-.02em}
+.chip small{font-family:"Geist Mono",monospace;font-size:20px;color:var(--faint);letter-spacing:.02em}
+.check{color:var(--pass);font-weight:600}
+</style></head><body><div id="stage"></div>
+<script>
+const LOGO = '<svg class="mark" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>';
+const $ = (html, style = "") => { const d = document.createElement("div"); d.className = "abs"; d.innerHTML = html; d.style.cssText = style; stage.append(d); return d; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const ramp = (t, t0, d = 0.45) => (t0 == null ? 0 : out((t - t0) / d));
+/** Fade and rise in at t0, optionally out at t1. */
+function show(el, t, t0, t1, rise = 18) {
+  const a = ramp(t, t0) * (t1 == null ? 1 : 1 - ramp(t, t1, 0.35));
+  el.style.opacity = a; el.style.transform = `translateY(${(1 - ramp(t, t0)) * rise}px)`;
+  return a;
+}
+const hhmm = (mins) => { const h = Math.floor(mins / 60) % 24, m = Math.floor(mins % 60); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; };
+let S = null;
+
+/* ---------------------------------------------------------------- the night ---- */
+function story(C) {
+  const bg = $("", "inset:0;background:radial-gradient(1200px 700px at 30% 20%, #0f1526 0%, #0A0A0A 65%)");
+  const morning = $("", "inset:0;background:radial-gradient(1400px 800px at 70% 0%, #241a10 0%, #0A0A0A 70%);opacity:0");
+  const label = $('<span class="mono" style="font-size:20px;letter-spacing:.12em;color:#6b6b73">A DRAMATIZATION</span>', "left:160px;bottom:70px");
+  const clock = $('<span class="mono" id="ck"></span><span class="mono" style="font-size:44px;color:var(--faint);margin-left:18px">AM</span>', "left:150px;top:210px;font-size:200px;font-weight:500;letter-spacing:-.04em;line-height:1");
+  const caps = ["Emmanuel is asleep.", "His AI agent, Scout, <span class='ac'>is not.</span>", "02:51 · Scout's wallet key leaks.", "02:52 · Someone else wears Scout's badge.", "03:04 · A bug. The 2.00 CCD report. <span class='ac'>Again.</span>"]
+    .map((h) => $(h, "left:160px;top:470px;width:780px;font-size:50px;line-height:1.15;letter-spacing:-.03em;font-weight:600;opacity:0"));
+  const panel = $(`<div style="display:flex;align-items:center;gap:20px;padding:26px 28px;border-bottom:1px solid var(--line)">
+      <div style="width:60px;height:60px;border-radius:50%;background:#1d2a44;display:grid;place-items:center;font-size:28px;font-weight:600">S</div>
+      <div style="flex:1"><div style="font-size:32px;font-weight:600;letter-spacing:-.02em">Scout</div><div class="mono" style="font-size:20px;color:var(--faint)">AI agent · owner: Emmanuel</div></div>
+      <div style="text-align:right"><div class="mono" style="font-size:18px;color:var(--faint);letter-spacing:.08em">WALLET</div><div class="mono" id="bal" style="font-size:40px">412.80</div></div></div>
+      <div class="mono" style="display:flex;gap:18px;padding:14px 40px 0;font-size:16px;letter-spacing:.1em;color:#6b6b73"><span style="width:100px">TIME</span><span style="flex:1">ROUTE</span><span style="width:64px;text-align:right">CCD</span><span style="width:118px">BADGE</span><span style="width:44px;text-align:right">API</span></div><div id="feed" style="position:relative;height:560px;overflow:hidden"></div>`, "left:960px;top:170px;width:820px;height:720px;opacity:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:visible");
+  const feed = panel.querySelector("#feed"), bal = panel.querySelector("#bal"), ck = clock.querySelector("#ck");
+  const leak = $(`<div class="mono" style="font-size:19px;color:var(--faint);padding:14px 22px;border-bottom:1px solid var(--line)">scout/app.log</div>
+     <div class="mono" style="padding:16px 22px;font-size:21px;line-height:1.75;color:var(--muted)">02:51:07  INFO   batch started<br>02:51:07  DEBUG  env dump:<br>
+     <span id="lk" style="color:var(--ink);background:#33150F;padding:2px 6px;border-radius:6px">02:51:07  DEBUG    SCOUT_WALLET_KEY=ed25519:9c1f…e0a4</span><br>02:51:08  INFO   uploaded to shared bucket</div>
+     <div class="pill rej" id="stamp" style="position:absolute;right:22px;top:10px;font-size:24px;font-weight:600;letter-spacing:.1em">LEAKED</div>`,
+    "left:160px;top:600px;width:780px;background:var(--panel);border:1px solid #6b2a22;border-radius:18px;opacity:0");
+  const facts = [["Wallet", "0.00 CCD"], ["Calls Scout never made", "37"], ["Ways Emmanuel could stop it", "none"]].map(([k, v]) =>
+    $(`<span style="color:var(--muted)">${k}</span><span class="mono" style="color:var(--reject);margin-left:22px">${v}</span>`, "left:160px;width:820px;font-size:42px;letter-spacing:-.02em;font-weight:600;opacity:0"));
+  facts.forEach((f, i) => (f.style.top = `${470 + i * 76}px`));
+
+  // the requests Scout's wallet pays for tonight
+  const rows = [];
+  const add = (at, tm, rt, am, kind) => rows.push({ at, tm, rt, am, kind });
+  const clockAt = (base, secs) => { const x = base + secs; return `${String(Math.floor(x / 3600)).padStart(2, "0")}:${String(Math.floor(x / 60) % 60).padStart(2, "0")}:${String(Math.floor(x % 60)).padStart(2, "0")}`; };
+  let s = 0;
+  for (let t = C.buying; t < C.t251 + 2.5; t += 0.75) add(t, clockAt(2 * 3600 + 47 * 60 + 5, s * 9), "/v1/market-brief", 0.1, "scout"), s++;
+  for (let k = 0, t = C.badge; t < C.t304 - 0.2; t += 0.62, k++) add(t, clockAt(2 * 3600 + 52 * 60 + 4, k * 7), "/v1/full-report", 2.0, "imp");
+  for (let k = 0, t = C.t304 + 0.6; t < C.morning; t += Math.max(0.16, 0.42 - k * 0.03), k++) add(t, clockAt(3 * 3600 + 4 * 60 + 2, k * 3), "/v1/full-report", 2.0, "bug");
+  rows.forEach((r) => {
+    r.el = document.createElement("div"); r.el.className = "row" + (r.kind === "imp" ? " bad" : "");
+    r.el.innerHTML = `<span class="tm">${r.tm.slice(0, 8)}</span><span class="rt">${r.rt}</span><span class="am">${r.am.toFixed(2)}</span><span class="bd">scout ✓</span><span class="ok">200</span>`;
+    r.el.style.opacity = 0; feed.append(r.el);
+  });
+  const start = 412.8;
+  return (t) => {
+    // clock
+    let mins = 167;
+    if (t >= C.t251) mins = 171; if (t >= C.t252) mins = 172; if (t >= C.t304) mins = 184;
+    if (t >= C.morning) mins = 184 + (420 - 184) * ease((t - C.morning) / 1.6);
+    ck.textContent = hhmm(mins).replace(":", Math.floor(t * 2) % 2 && t < C.morning ? " " : ":");
+    show(clock, t, C.clock, C.end - 0.5, 0);
+    morning.style.opacity = ramp(t, C.morning, 1.6) * 0.9;
+    bg.style.opacity = 1 - ramp(t, C.morning, 1.6) * 0.6;
+    label.style.opacity = 0.9 * ramp(t, 0.3) * (1 - ramp(t, C.end - 0.6));
+    // captions: one at a time
+    const capAt = [[C.asleep, C.scout], [C.scout, C.t251], [C.t251, C.t252], [C.t252, C.t304], [C.t304, C.morning]];
+    caps.forEach((c, i) => show(c, t, capAt[i][0], capAt[i][1] - 0.1));
+    caps[0].style.opacity = Math.min(caps[0].style.opacity, 1); // keep
+    // panel
+    show(panel, t, C.scout - 0.2, C.end - 0.5, 30);
+    panel.style.filter = t > C.morning ? `saturate(${1 - ramp(t, C.morning, 1)}) brightness(${1 - 0.45 * ramp(t, C.morning, 1)})` : "";
+    // rows: newest on top
+    const visible = rows.filter((r) => t >= r.at);
+    let spent = 0;
+    visible.forEach((r) => (spent += r.am));
+    visible.slice().reverse().forEach((r, i, newestFirst) => {
+      const a = ramp(t, r.at, 0.25);
+      const above = newestFirst.slice(0, i).reduce((n, q) => n + ramp(t, q.at, 0.25), 0);
+      r.el.style.top = `${14 + above * 66}px`;
+      r.el.style.opacity = above > 8.5 ? 0 : a;
+      r.el.style.transform = `scale(${0.97 + 0.03 * a})`;
+      if (r.kind === "imp") { const tm = r.el.querySelector(".tm"); const flag = t > C.badge + 0.4; tm.textContent = flag ? "NOT SCOUT" : r.tm.slice(0, 8); tm.className = flag ? "tm imp" : "tm"; }
+      r.el.querySelector(".ok").style.opacity = r.kind === "imp" ? ramp(t, C.serves) : 1;
+    });
+    rows.filter((r) => t < r.at).forEach((r) => (r.el.style.opacity = 0));
+    let b = Math.max(0, start - spent);
+    if (t > C.morning) b = b * (1 - ease((t - C.morning) / 1.8));
+    bal.textContent = b.toFixed(2);
+    bal.style.color = t > C.t304 ? "var(--reject)" : "var(--ink)";
+    // leak
+    show(leak, t, C.t251 + 0.15, C.t252 + 1.2, 40);
+    leak.querySelector("#stamp").style.opacity = ramp(t, C.leaks, 0.2);
+    leak.querySelector("#stamp").style.transform = `scale(${1.6 - 0.6 * ramp(t, C.leaks, 0.25)}) rotate(-4deg)`;
+    // morning facts
+    show(facts[0], t, C.empty, C.end - 0.4); show(facts[1], t, C.never, C.end - 0.4); show(facts[2], t, C.stop, C.end - 0.4);
+    stage.style.opacity = 1 - ramp(t, C.end - 0.45, 0.45);
+  };
+}
+
+/* ------------------------------------------------------------------- the why ---- */
+function why(C) {
+  const big = "left:0;right:0;text-align:center;font-weight:600;letter-spacing:-.04em;line-height:1.08;opacity:0";
+  const a = $("This isn't one bad night.", `${big};top:440px;font-size:96px`);
+  const b1 = $("Agents hold wallets.", `${big};top:360px;font-size:84px`);
+  const b2 = $("Agents pay for APIs <span class='ac'>on their own.</span>", `${big};top:480px;font-size:84px`);
+  const c = $("A payment proves <span id='mm' style='box-shadow:inset 0 -10px 0 #1d5a3d'>money moved.</span>", `${big};top:300px;font-size:92px`);
+  const d1 = $("Not <span class='ac'>who</span> moved it.", `${big};top:470px;font-size:84px;color:var(--reject)`);
+  const d2 = $("Not <span class='ac'>who</span> answers for it.", `${big};top:590px;font-size:84px;color:var(--reject)`);
+  return (t) => {
+    show(a, t, 0.15, C.agents - 0.1);
+    show(b1, t, C.agents, C.payment - 0.1); show(b2, t, C.pay, C.payment - 0.1);
+    show(c, t, C.payment, C.end - 0.4); show(d1, t, C.notwho, C.end - 0.4); show(d2, t, C.answers, C.end - 0.4);
+  };
+}
+
+/* --------------------------------------------------------------- the reveal ---- */
+function livery(C) {
+  const logo = $(`<div class="logo" style="display:flex;align-items:center;gap:30px;justify-content:center">${LOGO.replace("<svg", '<svg style="width:130px;height:130px"')}<span style="font-size:150px;font-weight:600;letter-spacing:-.05em">livery</span></div>`, "left:0;right:0;top:250px;opacity:0");
+  const sub = $("A gate for x402 APIs on Concordium.", "left:0;right:0;top:470px;text-align:center;font-size:52px;color:var(--muted);letter-spacing:-.02em;opacity:0");
+  const flow = $(`<div style="display:flex;align-items:center;justify-content:center;gap:26px;font-size:30px">
+     <div class="chip">Agent<small>badge + key</small></div><span class="mono" style="color:var(--faint)">→</span>
+     <div class="chip" style="border-color:#3a3a3a;background:#171717">${LOGO.replace("<svg", '<svg style="width:34px;height:34px;fill:#EDEDED"')} Livery gate</div><span class="mono" style="color:var(--faint)">→</span>
+     <div class="chip">Paid API<small>x402</small></div></div>`, "left:0;right:0;top:580px;opacity:0");
+  const s1 = $('<div class="chip" style="justify-content:space-between"><span style="color:var(--muted)">Sellers</span><span>know <span class="ac">which</span> agent is calling</span></div>', "left:260px;width:680px;top:780px;opacity:0");
+  const s2 = $('<div class="chip" style="justify-content:space-between"><span style="color:var(--muted)">Owners</span><span>get limits and an <span class="ac">off switch</span></span></div>', "left:980px;width:680px;top:780px;opacity:0");
+  return (t) => {
+    const a = ramp(t, C.livery, 0.7);
+    logo.style.opacity = a; logo.style.transform = `scale(${0.86 + 0.14 * a})`;
+    logo.style.top = `${250 - 120 * ramp(t, C.gate, 0.6)}px`;
+    show(sub, t, C.gate); sub.style.top = `${470 - 120 * ramp(t, C.gate, 0.6)}px`;
+    show(flow, t, C.gate + 0.4); flow.style.top = `${580 - 120 * ramp(t, C.gate, 0.6)}px`;
+    show(s1, t, C.sellers); show(s2, t, C.owners);
+    s1.style.top = s2.style.top = `${780 - 120 * ramp(t, C.gate, 0.6)}px`;
+  };
+}
+
+/* ------------------------------------------------------------------ rewind ---- */
+function replay(C) {
+  const clock = $('<span class="mono" id="ck"></span>', "left:0;right:0;top:300px;text-align:center;font-size:220px;font-weight:500;letter-spacing:-.04em;line-height:1");
+  const t1 = $("Replay the night.", "left:0;right:0;top:580px;text-align:center;font-size:72px;font-weight:600;letter-spacing:-.04em;opacity:0");
+  const live = $('<span class="pill pass" style="font-size:28px;padding:10px 20px"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pass);margin-right:12px;vertical-align:middle"></span>LIVE · CONCORDIUM TESTNET</span>', "left:0;right:0;top:720px;text-align:center;opacity:0");
+  const ck = clock.querySelector("#ck");
+  return (t) => {
+    const m = 420 - (420 - 167) * ease((t - 0.2) / 1.6);
+    ck.textContent = hhmm(m);
+    clock.style.filter = `blur(${(1 - ramp(t, 1.6, 0.4)) * 2.5}px)`;
+    show(t1, t, C.night - 0.6); show(live, t, C.live);
+  };
+}
+
+/* ---------------------------------------------------------------- built on ---- */
+function built(C, D) {
+  const h = $("Every result links to a <span class='ac'>real</span> transaction.", "left:160px;top:110px;font-size:58px;font-weight:600;letter-spacing:-.035em;opacity:0");
+  const tx = D.txs.map(([kind, hash], i) => $(`<span class="mono" style="color:var(--faint);width:320px;display:inline-block;white-space:nowrap">${kind}</span><span class="mono">${hash.slice(0, 16)}…</span><span class="mono" style="color:var(--faint);margin-left:24px">ccdexplorer ↗</span>`, `left:160px;top:${220 + i * 58}px;font-size:26px;opacity:0`));
+  const items = [["Agent Registry", "CIS-8004"], ["Verified badges", "CIS-8 key bindings"], ["x402 payments", "@x402/concordium"], ["Sponsored transactions", "owners pay no fee"]]
+    .map(([k, v], i) => $(`<div class="chip" style="flex-direction:column;align-items:flex-start;gap:4px">${k}<small>${v}</small></div>`, `left:${160 + (i % 2) * 400}px;top:${480 + Math.floor(i / 2) * 150}px;width:380px;opacity:0`));
+  const onc = $('<span class="mono" style="font-size:20px;letter-spacing:.12em;color:var(--faint)">BUILT ON CONCORDIUM</span>', "left:160px;top:440px;opacity:0");
+  const code = $(`<div class="mono" style="font-size:19px;letter-spacing:.12em;color:var(--faint);margin-bottom:18px">FOR A SELLER: ONE MIDDLEWARE</div><div class="code" id="code"></div>`, "left:1020px;top:440px;width:760px;padding:34px 36px;background:#0e0e0e;border:1px solid var(--line);border-radius:20px;opacity:0");
+  const src = [
+    ['<span class="c">$</span> npm i @manuelofthenorth/livery-gate', 36],
+    ["", 0],
+    ['<span class="k">const</span> gate = createPaywall({', 26],
+    ['  audience, payTo, facilitator });', 33],
+    ["", 0],
+    ['app.get(<span class="s">"/v1/report"</span>,', 21],
+    ['  gate.paid({ price: <span class="s">"0.10"</span> }),', 30],
+    ["  handler);", 10],
+  ];
+  const el = code.querySelector("#code");
+  const total = src.reduce((n, [, k]) => n + k, 0);
+  return (t) => {
+    show(h, t, 0.1); tx.forEach((e, i) => show(e, t, 0.5 + i * 0.25));
+    show(onc, t, C.registry - 0.3);
+    show(items[0], t, C.registry); show(items[1], t, C.badges); show(items[2], t, C.x402); show(items[3], t, C.sponsored);
+    show(code, t, C.seller - 0.3);
+    let n = Math.floor(total * clamp((t - C.seller) / 2.0)), html = [];
+    for (const [line, len] of src) {
+      if (n <= 0 && len) { html.push(""); continue; }
+      if (n >= len) { html.push(line); n -= len; } else { html.push(line.replace(/<[^>]+>/g, "").slice(0, n)); n = 0; }
+    }
+    el.innerHTML = html.join("\n") + (Math.floor(t * 2.5) % 2 ? "▍" : " ");
+  };
+}
+
+/* ----------------------------------------------------------------- honesty ---- */
+function honest(C) {
+  const h = $("What enforces what.", "left:160px;top:150px;font-size:76px;font-weight:600;letter-spacing:-.04em;opacity:0");
+  const chip = $('<span class="pill warn" style="font-size:26px">TESTNET · NOT AUDITED YET</span>', "left:160px;top:270px;opacity:0");
+  const col = (title, items) => `<div class="mono" style="font-size:22px;letter-spacing:.1em;color:var(--faint);margin-bottom:26px">${title}</div>` + items.map(([a, b]) => `<div style="font-size:38px;letter-spacing:-.02em;padding:18px 0;border-top:1px solid var(--line)">${a}<div style="font-size:24px;color:var(--muted);margin-top:6px">${b}</div></div>`).join("");
+  const c1 = $(col("THE CHAIN", [["The wallet: two of three keys", "a stolen agent key cannot pay alone"], ["Impersonation proofs", "the Ledger contract checks the signature"]]), "left:160px;top:380px;width:760px;padding:40px;background:var(--panel);border:1px solid var(--line);border-radius:22px;opacity:0");
+  const c2 = $(col("THE GATE AND THE GUARD", [["Spending limits", "stored on chain, checked off chain"], ["Pause and revoke", "written on chain, read by the gate"]]), "left:1000px;top:380px;width:760px;padding:40px;background:var(--panel);border:1px solid var(--line);border-radius:22px;opacity:0");
+  return (t) => { show(h, t, 0.1); show(chip, t, C.testnet); show(c1, t, C.chain); show(c2, t, C.gate); };
+}
+
+/* -------------------------------------------------------------- the morning ---- */
+function close(C) {
+  const clock = $('<span class="mono">02:47</span><span class="mono" style="font-size:44px;color:var(--faint);margin-left:18px">AM</span>', "left:160px;top:200px;font-size:180px;font-weight:500;letter-spacing:-.04em;line-height:1;opacity:0");
+  const tt = $("This time.", "left:160px;top:430px;font-size:64px;font-weight:600;letter-spacing:-.04em;opacity:0");
+  const items = [["Impostor refused", "proven on chain"], ["Overspend blocked", "incident filed"], ["Balance", "exactly where he left it"]]
+    .map(([a, b], i) => $(`<span class="check">✓</span><span style="margin-left:24px">${a}</span><span style="color:var(--muted);margin-left:20px;font-size:34px">${b}</span>`, `left:160px;top:${560 + i * 92}px;font-size:46px;letter-spacing:-.02em;font-weight:600;opacity:0`));
+  return (t) => {
+    show(clock, t, C.clock); show(tt, t, C.thistime);
+    show(items[0], t, C.impostor); show(items[1], t, C.overspend); show(items[2], t, C.money);
+    stage.style.opacity = 1 - ramp(t, C.end - 0.4, 0.4);
+  };
+}
+
+/* --------------------------------------------------------------------- end ---- */
+function end(C, D) {
+  const logo = $(`<div class="logo" style="display:flex;align-items:center;gap:26px;justify-content:center">${LOGO.replace("<svg", '<svg style="width:96px;height:96px"')}<span style="font-size:110px;font-weight:600;letter-spacing:-.05em">livery</span></div>`, "left:0;right:0;top:250px;opacity:0");
+  const tag = $("Every agent <span class='ac'>answers</span> to someone.", "left:0;right:0;top:440px;text-align:center;font-size:88px;font-weight:600;letter-spacing:-.045em;opacity:0");
+  const links = $(`<div class="mono" style="display:grid;gap:12px;font-size:32px;color:var(--muted);text-align:center"><div style="color:var(--ink)">livery-ccd.vercel.app</div><div>github.com/EmekaManuel/livery</div><div>npm i @manuelofthenorth/livery-gate</div></div>`, "left:0;right:0;top:620px;opacity:0");
+  const foot = $('<span class="mono" style="font-size:22px;color:var(--faint);letter-spacing:.06em">Concordium testnet · not audited · test CCD only</span>', "left:0;right:0;bottom:80px;text-align:center;opacity:0");
+  return (t) => { show(logo, t, 0.05); show(tag, t, C.every); show(links, t, C.every + 0.8); show(foot, t, C.every + 1.2); };
+}
+
+const SCENES = { story, why, livery, replay, built, honest, close, end };
+window.setup = (id, cues, data) => { stage.innerHTML = ""; stage.style.opacity = 1; S = SCENES[id](cues, data ?? {}); };
+window.render = (t) => S(t);
+</script></body></html>

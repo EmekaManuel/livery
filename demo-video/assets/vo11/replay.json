@@ -1,0 +1,54 @@
+{
+ "id": "replay",
+ "text": "So let's replay Emmanuel's night. Live, on Concordium testnet.",
+ "hash": "9769ea8adec5185b",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "So",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "w": "let's",
+   "start": 0.14,
+   "end": 0.4
+  },
+  {
+   "w": "replay",
+   "start": 0.469,
+   "end": 0.88
+  },
+  {
+   "w": "Emmanuel's",
+   "start": 0.951,
+   "end": 1.6
+  },
+  {
+   "w": "night.",
+   "start": 1.667,
+   "end": 2.36
+  },
+  {
+   "w": "Live,",
+   "start": 2.432,
+   "end": 2.721
+  },
+  {
+   "w": "on",
+   "start": 2.8,
+   "end": 2.96
+  },
+  {
+   "w": "Concordium",
+   "start": 3.03,
+   "end": 3.76
+  },
+  {
+   "w": "testnet.",
+   "start": 3.856,
+   "end": 4.88
+  }
+ ]
+}

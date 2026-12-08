@@ -1,0 +1,129 @@
+{
+ "id": "story-6",
+ "text": "By morning, the wallet is empty. Scout's name is on calls it never made. And Emmanuel had no way to stop any of it.",
+ "hash": "e7e532a76ba40622",
+ "voice": "J8nQooHdFHNtqTJhRnnF",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "w": "By",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "w": "morning,",
+   "start": 0.23,
+   "end": 0.96
+  },
+  {
+   "w": "the",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "w": "wallet",
+   "start": 1.166,
+   "end": 1.44
+  },
+  {
+   "w": "is",
+   "start": 1.467,
+   "end": 1.52
+  },
+  {
+   "w": "empty.",
+   "start": 1.587,
+   "end": 2.24
+  },
+  {
+   "w": "Scout's",
+   "start": 2.293,
+   "end": 2.64
+  },
+  {
+   "w": "name",
+   "start": 2.704,
+   "end": 2.96
+  },
+  {
+   "w": "is",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "w": "on",
+   "start": 3.253,
+   "end": 3.36
+  },
+  {
+   "w": "calls",
+   "start": 3.453,
+   "end": 3.92
+  },
+  {
+   "w": "it",
+   "start": 4,
+   "end": 4.16
+  },
+  {
+   "w": "never",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "w": "made.",
+   "start": 4.496,
+   "end": 5.08
+  },
+  {
+   "w": "And",
+   "start": 5.13,
+   "end": 5.28
+  },
+  {
+   "w": "Emmanuel",
+   "start": 5.351,
+   "end": 5.92
+  },
+  {
+   "w": "had",
+   "start": 6,
+   "end": 6.24
+  },
+  {
+   "w": "no",
+   "start": 6.32,
+   "end": 6.48
+  },
+  {
+   "w": "way",
+   "start": 6.58,
+   "end": 6.88
+  },
+  {
+   "w": "to",
+   "start": 6.96,
+   "end": 7.12
+  },
+  {
+   "w": "stop",
+   "start": 7.184,
+   "end": 7.44
+  },
+  {
+   "w": "any",
+   "start": 7.52,
+   "end": 7.76
+  },
+  {
+   "w": "of",
+   "start": 7.813,
+   "end": 7.92
+  },
+  {
+   "w": "it.",
+   "start": 8,
+   "end": 8.48
+  }
+ ]
+}
