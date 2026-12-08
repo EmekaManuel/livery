@@ -57,7 +57,7 @@ https://github.com/EmekaManuel/livery
 
 ## Link to demo video
 
-_To record._
+https://x.com/marrnueldev/status/2130396770211656142
 
 ## Testnet link
 

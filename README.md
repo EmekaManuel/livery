@@ -8,7 +8,7 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 |---|---|
 | Site | https://livery-ccd.vercel.app |
 | Playground | https://playground-production-b8e38d38.up.railway.app: run four scenes against a throwaway testnet agent (shared, rate limited) |
-| Demo video | TODO(link to the 3-minute video) |
+| Demo video | https://x.com/marrnueldev/status/2130396770211656142 |
 | Real transactions | [Evidence page](https://livery-ccd.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
 | Path to mainnet | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
