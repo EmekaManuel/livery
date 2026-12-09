@@ -10,6 +10,7 @@
     "create-account": "tsx create-account.ts",
     "datadesk": "tsx datadesk.ts",
     "scout": "tsx scout.ts",
+    "scout-ai": "tsx scout-ai.ts",
     "mallory": "tsx mallory.ts",
     "setup-mallory": "tsx setup-mallory.ts",
     "leash-scout": "tsx leash-scout.ts",
@@ -21,6 +22,7 @@
     "verify-receipt": "tsx verify-receipt.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@concordium/web-sdk": "^12.1.0",
     "@manuelofthenorth/livery-client": "workspace:*",
     "@manuelofthenorth/livery-gate": "workspace:*",

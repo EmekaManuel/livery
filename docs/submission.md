@@ -9,6 +9,9 @@ money, or how to stop it. Livery is a gate that answers all three, using Concord
 
 **What the agent does.** scout is a buyer agent. It buys a market brief from a paid API (datadesk) for 0.10 test CCD.
 It also tries to overspend, gets impersonated, has its wallet key stolen, and is paused and revoked by its owner.
+In `demo/scout-ai.ts` scout is an AI agent: Claude decides what to buy for its owner's task, and its only way to pay
+is `liveryFetch`, so the badge check, the mandate and the guard apply to whatever the model decides. The model never
+holds a key.
 
 **How it works.**
 

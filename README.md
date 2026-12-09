@@ -154,6 +154,7 @@ pnpm demo          # guard, seller and console on 127.0.0.1:4021-4023, then the 
 |---|---|
 | `pnpm demo --auto` | Scenes 1 to 7 run straight through, about 2 minutes |
 | `pnpm demo --revoke` | Adds scene 8: the owner revokes scout; its next request gets `REVOKED` |
+| `pnpm --filter @livery/demo scout-ai "<task>"` | scout as an AI agent: Claude (`claude-opus-5-5`) picks what to buy for the task, and every purchase goes through Livery. Ask for "the most detailed analysis, whatever it costs" and the mandate refuses the 2.00 report; the model reads the refusal and reports it. Needs `ANTHROPIC_API_KEY` and the guard and seller running |
 | Open http://127.0.0.1:4023 | The owner's console: agents, incidents, pause, revoke |
 
 Keys go in `demo/.keys/` (gitignored). Copy `.env.example` to `.env`; the quickstart fills it. `pnpm quickstart` depends on the testnet faucet, which returned `502` for some accounts on 5 Dec; it then stops and says which account to retry. See [Status](#status-what-is-real-and-what-is-not). Checks: `pnpm lint && pnpm typecheck && pnpm test`; the contract tests need Rust: `pnpm test:contract`.
