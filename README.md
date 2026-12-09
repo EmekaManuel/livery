@@ -3,6 +3,7 @@
 **A gate for paid APIs that proves which agent is calling, keeps it inside its owner's spending limits, and lets the owner stop it.**
 
 Livery sits in front of an API that sells to AI agents over x402 on Concordium. It checks that the caller holds the key behind its Concordium badge, enforces the owner's on-chain mandate, and records every verdict. The agent's wallet needs two of three keys, so a stolen agent key cannot empty it. 
+
 Status: **runs on Concordium testnet with test CCD.**
 
 | | |
