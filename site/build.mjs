@@ -25,7 +25,7 @@ const ic = (n) => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true">${ICONS
 const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>';
 const badge = (tone, word) => `<span class="badge ${tone}">${ic({ pass: "check", reject: "x", warn: "pause", neutral: "info" }[tone])}${word}</span>`;
 
-const PG = process.env.PLAYGROUND_URL ?? "";
+const PG = process.env.PLAYGROUND_URL ?? "https://playground-production-b8e38d38.up.railway.app";
 const page = ({ script = "", local = false, title, desc, body, current }) => `<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
@@ -66,7 +66,7 @@ const landing = `
 <a class="pill" href="/evidence.html"><span class="badge pass" style="height:18px">${ic("check")}Live</span>Running on Concordium testnet <span class="muted">· read the evidence ${ic("arrow")}</span></a>
 <h1 class="hero" style="margin-top:20px;max-width:880px">Every agent <span class="ac">answers</span> to someone.</h1>
 <p class="lead" style="margin-top:20px">Livery is a gate for paid APIs. It checks that a calling agent holds the key behind its Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it.</p>
-<div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn primary lg" href="${GH}#quickstart" target="_blank" rel="noreferrer">Run the demo<span class="kbd">↵</span></a><a class="btn lg" href="/evidence.html">Check it yourself</a></div>
+<div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn primary lg" href="${PG}" target="_blank" rel="noreferrer">Run the demo<span class="kbd">↵</span></a><a class="btn lg" href="/evidence.html">Check it yourself</a></div>
 <div class="proofs"><div><b>Impostors are proven</b>A smart contract checks the signature and records who signed.</div><div><b>Stolen keys get nothing</b>The agent's wallet needs two of three keys.</div><div><b>Owners can recall</b>Pause or revoke, and the next request fails.</div></div>
 </div>${FEED}</div></div>
 
