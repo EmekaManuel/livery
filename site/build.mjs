@@ -25,8 +25,9 @@ const ic = (n) => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true">${ICONS
 const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M0 44 32 20 64 44 64 60 32 36 0 60Z"/></svg>';
 const badge = (tone, word) => `<span class="badge ${tone}">${ic({ pass: "check", reject: "x", warn: "pause", neutral: "info" }[tone])}${word}</span>`;
 
+const SITE = "https://livery-ccd.vercel.app";
 const PG = process.env.PLAYGROUND_URL ?? "https://playground-production-b8e38d38.up.railway.app";
-const page = ({ script = "", local = false, title, desc, body, current }) => `<!doctype html>
+const page = ({ script = "", local = false, title, desc, body, current }) => { const S = local ? SITE : ""; return `<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
@@ -34,20 +35,20 @@ const page = ({ script = "", local = false, title, desc, body, current }) => `<!
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="Livery home">${MARK}livery</a>
-<nav aria-label="Main">${[["/", "Overview"], ["/evidence.html", "Evidence"], ...(local ? [["/", "Playground"]] : PG ? [[PG, "Playground ↗"]] : [])].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
-<div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light">${ic("moon")}</button><a class="btn gh" href="${GH}" target="_blank" rel="noreferrer">${ic("gh")}GitHub</a><a class="btn primary" href="/evidence.html">Check the evidence</a></div>
+<a class="logo" href="${S}/" aria-label="Livery home">${MARK}livery</a>
+<nav aria-label="Main">${[[`${S}/`, "Overview"], [`${S}/evidence.html`, "Evidence"], ...(local ? [["/", "Playground"]] : [["/playground", "Playground ↗"]])].map(([h, l]) => `<a href="${h}"${h === current ? " aria-current=page" : ""}>${l}</a>`).join("")}<a href="${GH}/blob/main/docs/PRODUCTION.md" target="_blank" rel="noreferrer">Path to mainnet</a></nav>
+<div class="cta"><button class="btn theme" id="theme" aria-label="Switch between dark and light">${ic("moon")}</button><a class="btn gh" href="${GH}" target="_blank" rel="noreferrer">${ic("gh")}GitHub</a><a class="btn primary" href="${S}/evidence.html">Check the evidence</a></div>
 </div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="grid">
-<div><a class="logo" href="/">${MARK}livery</a><p style="margin-top:12px;max-width:280px">Every agent answers to someone.</p><p style="margin-top:16px"><span class="pill"><span class="live" style="width:6px;height:6px;border-radius:50%;background:var(--pass)"></span>Concordium testnet, no real money</span></p></div>
-<div><h3>Product</h3><ul><li><a href="/">Overview</a></li><li><a href="/evidence.html">Evidence</a></li></ul></div>
+<div><a class="logo" href="${S}/">${MARK}livery</a><p style="margin-top:12px;max-width:280px">Every agent answers to someone.</p><p style="margin-top:16px"><span class="pill"><span class="live" style="width:6px;height:6px;border-radius:50%;background:var(--pass)"></span>Concordium testnet, no real money</span></p></div>
+<div><h3>Product</h3><ul><li><a href="${S}/">Overview</a></li><li><a href="${S}/evidence.html">Evidence</a></li></ul></div>
 <div><h3>Build</h3><ul><li><a href="${GH}">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/@manuelofthenorth/livery-gate">npm packages</a></li><li><a href="${GH}/blob/main/docs/PRODUCTION.md">Path to mainnet</a></li></ul></div>
 <div><h3>On chain</h3><ul><li><a href="${EXP}/instance/13248/0">Livery Ledger &lt;13248,0&gt;</a></li><li><a href="${EXP}/instance/12802/0">CIS-8004 registry</a></li><li><a href="${EXP}/instance/12801/0">CIS-8 key bindings</a></li></ul></div>
 </div><div class="fine"><span>Testnet only. Unaudited. Not financial software.</span><span>MIT licensed. Built for a Concordium hackathon, Dec 2026.</span></div></div></footer>
 <script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>
 ${script ? `<script>${script}</script>` : ""}
-</body></html>`;
+</body></html>`; };
 
 const feedRow = (v, tone, route, price, note) => `<tr><td>${badge(tone, v)}</td><td class="mono">${route}</td><td class="mono">${price}</td><td class="wrap-ok muted">${note}</td></tr>`;
 const FEED = `<div class="panel window"><div class="bar"><span class="mono">GET /v1/market-brief · seller datadesk</span><span class="badge neutral">${ic("info")}Recorded run</span></div>
