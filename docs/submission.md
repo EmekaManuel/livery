@@ -12,6 +12,9 @@ It also tries to overspend, gets impersonated, has its wallet key stolen, and is
 In `demo/scout-ai.ts` scout is an AI agent: Claude decides what to buy for its owner's task, and its only way to pay
 is `liveryFetch`, so the badge check, the mandate and the guard apply to whatever the model decides. The model never
 holds a key.
+In a real testnet run the model asked for the 2.00 CCD report, the gate refused it (MANDATE_EXCEEDED, cap 0.50), and
+the model bought the 0.10 brief instead and told its owner why:
+https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4
 
 **Works with the agent you already run.** scout keeps the Solana key it already has; Livery binds it to a verified
 owner instead of replacing it. A buyer swaps `fetch` for `liveryFetch` (Solana or Ethereum key); a seller adds one

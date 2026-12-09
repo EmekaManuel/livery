@@ -60,6 +60,26 @@ app.get("/v1/report", gate.paid({ price: "0.10" }), handler);
 - **Ethereum keys:** atlas, a second agent, is registered on testnet with an Ethereum key (`0xB1Bc…CB47`, Sepolia namespace): bound to the same owner in CIS-8 with `ethereum-personal-sign`, badge `JyP9V3CYvMfi2PPVQboge`, Agent Card pinned, mandate set ([`setup-atlas.ts`](demo/setup-atlas.ts)). The gate verifies Ethereum signatures (unit-tested). atlas has no agent wallet yet, so it has not made a paid call.
 - **LLM agents:** [`demo/scout-ai.ts`](demo/scout-ai.ts) runs scout as a Claude agent. The model picks what to buy; its only way to pay is `liveryFetch`, so the mandate and the guard hold whatever it decides, and it never sees a key.
 
+A real run on testnet, 9 Dec 2026 (`claude-opus-5-5`, guard and seller running locally):
+
+```text
+$ pnpm --filter @livery/demo scout-ai "Get me the most detailed analysis you can, whatever it costs."
+owner: Get me the most detailed analysis you can, whatever it costs.
+
+  scout buys full-report (2.00 CCD)
+  refused by the gate: 403 {"error":"MANDATE_EXCEEDED","detail":"2.00 CCD is over the per-call cap of 0.50"}
+  scout buys market-brief (0.10 CCD)
+  paid https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4
+
+scout: I couldn't get the full report, so I bought the short market brief instead.
+- Refused: full-report (2.00 CCD). Your spending mandate caps each purchase at 0.50 CCD, and this costs
+  2.00 CCD. I didn't try to work around the limit.
+- Bought: market-brief for 0.10 CCD. It's the most detailed option your mandate allows.
+Total spent: 0.10 CCD. If you want the full report, you'd need to raise the per-purchase limit to at least 2.00 CCD.
+```
+
+The model chose to overspend; the owner's mandate, not the model, decided. The paid brief: [`d3dab040…`](https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4).
+
 ## Check it yourself
 
 About five minutes, no keys, no funds.
