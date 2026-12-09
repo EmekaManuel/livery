@@ -15,7 +15,21 @@ Livery sits in front of an API that sells to AI agents over x402 on Concordium. 
 
 Hackathon: Concordium Trusted Agents Hackathon (Encode and Concordium), submissions close 9 December 2026, 23:59 UTC. Components used: Agent Registry and Verified by Concordium badge, x402 payments, sponsored transactions, Agent Registry MCP server.
 
-**Contents:** [Problem](#the-problem) · [Result](#the-headline-result) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Components used](#concordium-components-used) · [Proof](#proof) · [Quickstart](#quickstart) · [Status](#status-what-is-real-and-what-is-not) · [Limitations](#limitations) · [Costs](#costs-and-next) · [Layout](#layout) · [Disclosure](#disclosure)
+## What our agents do, and how this answers the brief
+
+**scout** is a buyer agent. Its owner gives it a task ("brief me on the market before my 9am meeting"); scout buys the data it needs from datadesk, a paid API, and pays for it itself in CCD over x402. scout runs as a scripted agent ([`scout.ts`](demo/scout.ts)) and as an AI agent ([`scout-ai.ts`](demo/scout-ai.ts)), where Claude decides what to buy. Its identity is a **Solana** key it already had. **atlas** does the same with an **Ethereum** key ([`atlas.ts`](demo/atlas.ts)). Neither agent ever holds more power than its owner gave it: every purchase is checked against the owner's mandate, and the owner can pause or revoke it.
+
+The brief asks to take an agent on Ethereum or Solana and make it accountable, so that it can do three things. Here is each, on testnet:
+
+| The brief asks that the agent… | How Livery does it | Seen on testnet |
+|---|---|---|
+| Proves a verified human stands behind it | Its own Solana or Ethereum key is bound to the owner's identity-backed Concordium account (CIS-8) and registered in the Agent Registry (ERC-8004) with a Verified by Concordium badge and an Agent Card. The seller checks key, badge and owner on every request | scout (Solana) and atlas (Ethereum), both badges valid |
+| Pays and gets paid on its own | scout and atlas pay over x402 in native CCD, fees sponsored. The seller is paid the same way. scout's wallet needs 2 of 3 keys, so its guard co-signs only what the owner's mandate allows | Paid calls by both agents; overspend refused with `MANDATE_EXCEEDED`, including when Claude chose to overspend |
+| Leaves a record | Every verdict is a receipt whose Merkle root is anchored on our Rust contract, the Ledger. Incidents and impersonation proofs name the offending account; the badge leads back to the accountable owner (EU AI Act Article 12 record keeping, as the brief suggests) | Anchors, incidents, impersonation proof, pause and revoke |
+
+What Livery adds to an agent you already run is two lines: the buyer swaps `fetch` for `liveryFetch`, and the seller puts `gate.paid({ price })` on a route. Details in [Add it to the agent you already run](#add-it-to-the-agent-you-already-run).
+
+**Contents:** [Our agents and the brief](#what-our-agents-do-and-how-this-answers-the-brief) · [Problem](#the-problem) · [Result](#the-headline-result) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Components used](#concordium-components-used) · [Proof](#proof) · [Quickstart](#quickstart) · [Status](#status-what-is-real-and-what-is-not) · [Limitations](#limitations) · [Costs](#costs-and-next) · [Layout](#layout) · [Disclosure](#disclosure)
 
 Judging? Start at [Check it yourself](#check-it-yourself), or open the [playground](https://playground-production-b8e38d38.up.railway.app) and press a button.
 

@@ -7,6 +7,11 @@
 APIs that sell to AI agents over x402 get paid, but cannot tell who is calling, whether that caller may spend this
 money, or how to stop it. Livery is a gate that answers all three, using Concordium.
 
+**How it answers the brief.** The brief asks for an agent on Ethereum or Solana that proves a verified human stands
+behind it, pays on its own, and leaves a record. Our agents keep their own keys (scout: Solana, atlas: Ethereum), are
+bound to a verified owner and registered with a badge; they pay over x402 within the owner's on-chain mandate; and
+every verdict is anchored on our Ledger contract, with incidents naming offenders.
+
 **What the agent does.** scout is a buyer agent. It buys a market brief from a paid API (datadesk) for 0.10 test CCD.
 It also tries to overspend, gets impersonated, has its wallet key stolen, and is paused and revoked by its owner.
 In `demo/scout-ai.ts` scout is an AI agent: Claude decides what to buy for its owner's task, and its only way to pay
