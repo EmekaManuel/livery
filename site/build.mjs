@@ -63,7 +63,7 @@ const CHECKS = [["Signature matches this request", "BAD_SIGNATURE"], ["Nonce is 
 
 const landing = `
 <div class="wrap hero-wrap"><div class="hero-grid"><div>
-<a class="pill" href="/evidence.html"><span class="badge pass" style="height:18px">${ic("check")}Live</span>Running on Concordium testnet <span class="muted">· read the evidence ${ic("arrow")}</span></a>
+<a class="pill" href="/evidence.html"><span class="badge pass">${ic("check")}Live</span><span>Running on Concordium testnet</span><span class="muted">· read the evidence${ic("arrow")}</span></a>
 <h1 class="hero" style="margin-top:20px;max-width:880px">Every agent <span class="ac">answers</span> to someone.</h1>
 <p class="lead" style="margin-top:20px">Livery is a gate for paid APIs. It checks that a calling agent holds the key behind its Concordium badge, keeps it inside its owner's spending limits, and lets the owner recall it.</p>
 <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn primary lg" href="${PG}" target="_blank" rel="noreferrer">Run the demo<span class="kbd">↵</span></a><a class="btn lg" href="/evidence.html">Check it yourself</a></div>
