@@ -13,6 +13,30 @@ Public identifiers for the demo. No secrets belong in this file.
 | Card hash pinned tx | [`3a3bc1d0…`](https://ccdexplorer.io/testnet/transaction/3a3bc1d0e20ebf52fcd570bb650a73c8903e156b3087b0f36c7915b24bd9e61d) |
 | Mandate tx | [`e504c88a…`](https://ccdexplorer.io/testnet/transaction/e504c88a5dcea10c80b061e512df5d748a9122c5a4fd0dfaa7c7116e1f29e931) |
 
+## atlas (Ethereum key)
+
+Registered 9 Dec 2026 by `demo/setup-atlas.ts`, same owner as scout.
+
+| | |
+|---|---|
+| atlas key (Ethereum, `eip155:11155111`) | `0xB1Bc05331f1995CC9725073E0c42cABd7794CB47` |
+| atlas token_id / badge | `2109` / `JyP9V3CYvMfi2PPVQboge` |
+| CIS-8 binding tx (`ethereum-personal-sign`) | [`c830c427…`](https://ccdexplorer.io/testnet/transaction/c830c42787e8843702c1725d51d2bc4183a4971652775102d584b8c249a9ba52) |
+| CIS-8004 register tx | [`e8558038…`](https://ccdexplorer.io/testnet/transaction/e85580387cbf93ae21f05c5c443da11f98f897837aba9871f1eafb828ea70d72) |
+| Agent Card | [secret gist](https://gist.github.com/EmekaManuel/a20aea75dd55d538ca4b8221c727c8fa) |
+| Card hash pinned tx | [`731e432c…`](https://ccdexplorer.io/testnet/transaction/731e432cbbc33ee0adbae943ea3d6f10e6ba16d3f299aabad66ddfb309f85ef6) |
+| Mandate tx | [`8de56b10…`](https://ccdexplorer.io/testnet/transaction/8de56b103b43809dbe3524199ddb5d55f5948cb82813b3074c4c019df3645e2f) |
+| Wallet account | [`3q3rbaZ5…`](https://ccdexplorer.io/testnet/account/3q3rbaZ5Ym2oNXkdhiffBqFRqEZWkUWAie6teqpydeUDjzQTCt) |
+| Wallet registered tx | [`1fc2545b…`](https://ccdexplorer.io/testnet/transaction/1fc2545bc75276a851452c2d9e586cb7eafe326fbbd5f883455bf416ae0e8e7c) |
+| Paid call (0.10, signed with the Ethereum key) | [`1b6cffba…`](https://ccdexplorer.io/testnet/transaction/1b6cffba26bf4db4633c32d78688dca045b1dde5d56e00decbcae4c723e60e9a) |
+
+The 2.00 CCD report, asked for by atlas, got `403 MANDATE_EXCEEDED`.
+
+## scout-ai (scout driven by Claude)
+
+9 Dec 2026, `claude-opus-5-5`. Asked for the most detailed analysis whatever it costs: the 2.00 report got
+`403 MANDATE_EXCEEDED`, then it bought the 0.10 brief: [`d3dab040…`](https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4).
+
 ## mallory (the impostor)
 
 A separate testnet account with its own bound key and no agent.
