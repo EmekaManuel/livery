@@ -168,6 +168,25 @@ if ((await stored())?.value_hex !== wanted) {
 }
 console.log(`  ${JSON.stringify(decodeMandate(wanted))}`);
 
+console.log("5. Register atlas's own wallet, the only account it may pay from");
+const atlasWalletPath = resolve(ROOT, "demo/.keys/atlas-wallet.export");
+if (!existsSync(atlasWalletPath)) {
+  console.log("  skipped: no wallet yet (pnpm --filter @livery/demo create-account atlas-wallet)");
+} else {
+  const atlasWallet = loadWallet(atlasWalletPath);
+  const registered = () => registry.call<{ agent_wallet: string | null }>("get_agent_wallet", { token_id: agent.token_id_u64 });
+  if ((await registered()).agent_wallet !== atlasWallet.account) {
+    const wanted = { token_id: agent.token_id_u64, new_wallet: atlasWallet.account, deadline_unix_ms: Date.now() + 10 * 60_000 };
+    // The wallet signs to say it agrees to act for this agent; the owner submits.
+    const canonical = await registry.call<{ bytes_hex: string }>("set_agent_wallet_canonical_bytes", wanted);
+    const signatureHex = (await atlasWallet.signer.sign(Uint8Array.from(Buffer.from(canonical.bytes_hex, "hex")).buffer))[0]?.[0];
+    if (!signatureHex) throw new Error("the wallet did not sign");
+    await apply(await registry.call<BuiltCall>("build_set_agent_wallet", { ...wanted, signature_hex: signatureHex, sender: owner.account }));
+    await eventually(async () => ((await registered()).agent_wallet === atlasWallet.account ? true : null));
+  }
+  console.log(`  ${atlasWallet.account}`);
+}
+
 const status = await registry.call<{ active: boolean; status: string }>("is_active", { token_id: agent.token_id_u64 });
 console.log(`\natlas is ${status.status}; Ethereum key ${evm.address} bound to ${bound.owner}`);
 console.log(`badge     ${agent.token_address}`);

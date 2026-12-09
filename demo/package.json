@@ -12,6 +12,7 @@
     "datadesk": "tsx datadesk.ts",
     "scout": "tsx scout.ts",
     "scout-ai": "tsx scout-ai.ts",
+    "atlas": "tsx atlas.ts",
     "mallory": "tsx mallory.ts",
     "setup-mallory": "tsx setup-mallory.ts",
     "leash-scout": "tsx leash-scout.ts",

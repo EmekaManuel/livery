@@ -19,7 +19,9 @@ https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f7
 **Works with the agent you already run.** scout keeps the Solana key it already has; Livery binds it to a verified
 owner instead of replacing it. A buyer swaps `fetch` for `liveryFetch` (Solana or Ethereum key); a seller adds one
 middleware. A second agent, atlas, is registered on testnet with an Ethereum key: bound with ethereum-personal-sign, badge
-JyP9V3CYvMfi2PPVQboge, card pinned, mandate set. It has no agent wallet yet, so it has not made a paid call.
+JyP9V3CYvMfi2PPVQboge, card pinned, mandate set, its own wallet registered. It made a paid call signed with its Ethereum key, and its
+2.00 CCD request was refused with MANDATE_EXCEEDED. It pays from a single-key wallet; only scout has the 2-of-3 leash.
+https://ccdexplorer.io/testnet/transaction/1b6cffba26bf4db4633c32d78688dca045b1dde5d56e00decbcae4c723e60e9a
 
 **How it works.**
 

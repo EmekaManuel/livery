@@ -2,7 +2,7 @@
 // which issues identities from fictional attributes. Safe to re-run: it resumes.
 //   pnpm --filter @livery/demo create-account             the owner account
 //   pnpm --filter @livery/demo create-account mallory     the impostor's own account
-//   also: scout-wallet (pays), datadesk (is paid, anchors receipts), facilitator (sponsors fees), leash-test
+//   also: scout-wallet (pays), datadesk (is paid, anchors receipts), facilitator (sponsors fees), leash-test, atlas-wallet
 // Secrets go to demo/.keys/ (gitignored): the 24-word seed and a wallet file for the setup scripts.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -32,6 +32,7 @@ const PROFILES = {
   datadesk: { files: "datadesk", firstName: "Datadesk", lastName: "Testseller", document: "TEST0000004" },
   facilitator: { files: "facilitator", firstName: "Livery", lastName: "Testfacilitator", document: "TEST0000005" },
   "leash-test": { files: "leash", firstName: "Leash", lastName: "Testwallet", document: "TEST0000006" },
+  "atlas-wallet": { files: "atlas-wallet", firstName: "Atlas", lastName: "Testwallet", document: "TEST0000007" },
 };
 const name = process.argv[2] ?? "owner";
 const profile = PROFILES[name as keyof typeof PROFILES];
