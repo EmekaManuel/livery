@@ -13,6 +13,11 @@ In `demo/scout-ai.ts` scout is an AI agent: Claude decides what to buy for its o
 is `liveryFetch`, so the badge check, the mandate and the guard apply to whatever the model decides. The model never
 holds a key.
 
+**Works with the agent you already run.** scout keeps the Solana key it already has; Livery binds it to a verified
+owner instead of replacing it. A buyer swaps `fetch` for `liveryFetch` (Solana or Ethereum key); a seller adds one
+middleware. EVM signatures are verified by the gate and unit-tested; an EVM-keyed agent has not been registered on
+testnet end to end.
+
 **How it works.**
 
 1. The owner binds scout's key to their Concordium account (CIS-8), registers scout in the Agent Registry (ERC-8004, Concordium's CIS-8004)

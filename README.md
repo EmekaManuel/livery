@@ -45,6 +45,21 @@ The stolen-key attack also failed in every run (see [Proof](#proof)). Reproduce 
 | Agent owner | Write a spending mandate, pause or revoke the agent, answer incidents, without paying fees (sponsored). |
 | Agent developer | Wrap `fetch` so the agent signs the gate's challenge and pays over x402. |
 
+## Add it to the agent you already run
+
+Livery does not replace your agent, its model or its key. scout keeps the Solana keypair it already has; Livery binds that key to a verified owner (CIS-8, Agent Registry ERC-8004) and leaves it where it is. Any agent, scripted or LLM-driven, makes the same change:
+
+```ts
+// buyer: swap fetch for liveryFetch (Solana key shown; evmSigner(privateKey) for an Ethereum key)
+const call = liveryFetch({ badge, signer: ed25519Signer(secretKey, "solana:devnet"), pay });
+// seller: one middleware per priced route
+app.get("/v1/report", gate.paid({ price: "0.10" }), handler);
+```
+
+- **Solana keys:** used by scout on testnet, end to end.
+- **Ethereum keys:** the client signs with Ethereum personal-sign and the gate verifies it (unit-tested); registering an EVM-keyed agent on testnet is not yet run end to end.
+- **LLM agents:** [`demo/scout-ai.ts`](demo/scout-ai.ts) runs scout as a Claude agent. The model picks what to buy; its only way to pay is `liveryFetch`, so the mandate and the guard hold whatever it decides, and it never sees a key.
+
 ## Check it yourself
 
 About five minutes, no keys, no funds.
