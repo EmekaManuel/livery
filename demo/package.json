@@ -7,6 +7,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check-rules": "tsx check-registry-rules.ts",
     "setup-scout": "tsx setup-scout.ts",
+    "setup-atlas": "tsx setup-atlas.ts",
     "create-account": "tsx create-account.ts",
     "datadesk": "tsx datadesk.ts",
     "scout": "tsx scout.ts",

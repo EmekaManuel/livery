@@ -57,7 +57,7 @@ app.get("/v1/report", gate.paid({ price: "0.10" }), handler);
 ```
 
 - **Solana keys:** used by scout on testnet, end to end.
-- **Ethereum keys:** the client signs with Ethereum personal-sign and the gate verifies it (unit-tested); registering an EVM-keyed agent on testnet is not yet run end to end.
+- **Ethereum keys:** atlas, a second agent, is registered on testnet with an Ethereum key (`0xB1Bc…CB47`, Sepolia namespace): bound to the same owner in CIS-8 with `ethereum-personal-sign`, badge `JyP9V3CYvMfi2PPVQboge`, Agent Card pinned, mandate set ([`setup-atlas.ts`](demo/setup-atlas.ts)). The gate verifies Ethereum signatures (unit-tested). atlas has no agent wallet yet, so it has not made a paid call.
 - **LLM agents:** [`demo/scout-ai.ts`](demo/scout-ai.ts) runs scout as a Claude agent. The model picks what to buy; its only way to pay is `liveryFetch`, so the mandate and the guard hold whatever it decides, and it never sees a key.
 
 ## Check it yourself
@@ -135,6 +135,8 @@ All on Concordium testnet, made by the team's own accounts.
 
 | What | Result | Check it |
 |---|---|---|
+| Ethereum agent (atlas): key bound in CIS-8 | `ethereum-personal-sign` binding to the owner | [`c830c427…`](https://ccdexplorer.io/testnet/transaction/c830c42787e8843702c1725d51d2bc4183a4971652775102d584b8c249a9ba52) |
+| Ethereum agent (atlas): registered | Token 2109, badge `JyP9V3CYvMfi2PPVQboge` | [`e8558038…`](https://ccdexplorer.io/testnet/transaction/e85580387cbf93ae21f05c5c443da11f98f897837aba9871f1eafb828ea70d72) |
 | Wallet changed to two of three keys | Agent key alone can no longer spend | [`8edc5957…`](https://ccdexplorer.io/testnet/transaction/8edc5957c1f15a4fa4183c00a94dac19854b61fba2902e645878481d74aec444) |
 | Paid call signed by agent and guard | 0.10 test CCD, fee paid by sponsor | [`e7864377…`](https://ccdexplorer.io/testnet/transaction/e786437733ab2dd6f940895ff248324769f7f6ad1b1b0afe3770656dcecb0281) |
 | Impersonation proven on chain | Signer's account recorded by the contract | [`e6e5469b…`](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9) |

@@ -15,8 +15,8 @@ holds a key.
 
 **Works with the agent you already run.** scout keeps the Solana key it already has; Livery binds it to a verified
 owner instead of replacing it. A buyer swaps `fetch` for `liveryFetch` (Solana or Ethereum key); a seller adds one
-middleware. EVM signatures are verified by the gate and unit-tested; an EVM-keyed agent has not been registered on
-testnet end to end.
+middleware. A second agent, atlas, is registered on testnet with an Ethereum key: bound with ethereum-personal-sign, badge
+JyP9V3CYvMfi2PPVQboge, card pinned, mandate set. It has no agent wallet yet, so it has not made a paid call.
 
 **How it works.**
 
@@ -48,6 +48,9 @@ contract, the Livery Ledger, testnet instance `<13248,0>`.
   https://ccdexplorer.io/testnet/transaction/e786437733ab2dd6f940895ff248324769f7f6ad1b1b0afe3770656dcecb0281
 - Impersonation proven by the contract:
   https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9
+- Ethereum-keyed agent atlas registered (CIS-8 binding, then CIS-8004):
+  https://ccdexplorer.io/testnet/transaction/c830c42787e8843702c1725d51d2bc4183a4971652775102d584b8c249a9ba52
+  https://ccdexplorer.io/testnet/transaction/e85580387cbf93ae21f05c5c443da11f98f897837aba9871f1eafb828ea70d72
 - Owner revokes an agent, sponsored:
   https://ccdexplorer.io/testnet/transaction/a7d2e4eaf5c7f7bbcfe12e859be4d0911dc95171d4569b49a0cf0cb338f71451
 
