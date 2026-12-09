@@ -8,16 +8,16 @@ Status: **runs on Concordium testnet with test CCD.**
 
 | | |
 |---|---|
-| Meet scout | Our buyer agent, on a **Solana** key. Its owner gives it a task; scout buys the market data it needs from a paid API and pays in CCD over x402, within the owner's limits. Its wallet needs 2 of 3 keys, so a stolen key moves nothing. Badge `JyP9YKdrEUh21X9FKbKgP` ([`scout.ts`](demo/scout.ts)) |
-| Meet scout-ai | scout driven by **Claude**: the model decides what to buy, Livery decides what it may spend. Told "whatever it costs", it asked for the 2.00 report, was refused with `MANDATE_EXCEEDED`, and bought the 0.10 brief instead ([run](https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4), [`scout-ai.ts`](demo/scout-ai.ts)) |
-| Meet atlas | Our second agent, on an **Ethereum** key. Same job as scout, signing with Ethereum personal-sign and paying from its own registered wallet. Badge `JyP9V3CYvMfi2PPVQboge` ([paid call](https://ccdexplorer.io/testnet/transaction/1b6cffba26bf4db4633c32d78688dca045b1dde5d56e00decbcae4c723e60e9a), [`atlas.ts`](demo/atlas.ts)) |
-| Meet mallory | The impostor we brought to attack them: presents scout's badge with its own key. Refused with `BADGE_MISMATCH`, and our contract names its account on chain ([proof](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9), [`mallory.ts`](demo/mallory.ts)) |
 | Site | https://livery-ccd.vercel.app |
 | Playground | https://playground-production-b8e38d38.up.railway.app: run four scenes against a throwaway testnet agent (shared, rate limited) |
 | Demo video | https://x.com/marrnueldev/status/2130396770211656142 |
 | Real transactions | [Evidence page](https://livery-ccd.vercel.app/evidence) and [docs/testnet.md](docs/testnet.md) |
 | Packages | [`@manuelofthenorth/livery-gate`](https://www.npmjs.com/package/@manuelofthenorth/livery-gate), `-client`, `-guard` (0.1.0) |
 | Path to mainnet | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
+| Meet scout | Our buyer agent, on a **Solana** key. Its owner gives it a task; scout buys the market data it needs from a paid API and pays in CCD over x402, within the owner's limits. Its wallet needs 2 of 3 keys, so a stolen key moves nothing. Badge `JyP9YKdrEUh21X9FKbKgP` ([`scout.ts`](demo/scout.ts)) |
+| Meet scout-ai | scout driven by **Claude**: the model decides what to buy, Livery decides what it may spend. Told "whatever it costs", it asked for the 2.00 report, was refused with `MANDATE_EXCEEDED`, and bought the 0.10 brief instead ([run](https://ccdexplorer.io/testnet/transaction/d3dab04090806615adfb1594a117af474e4f72eaa3140df2d31f03a66e2eddc4), [`scout-ai.ts`](demo/scout-ai.ts)) |
+| Meet atlas | Our second agent, on an **Ethereum** key. Same job as scout, signing with Ethereum personal-sign and paying from its own registered wallet. Badge `JyP9V3CYvMfi2PPVQboge` ([paid call](https://ccdexplorer.io/testnet/transaction/1b6cffba26bf4db4633c32d78688dca045b1dde5d56e00decbcae4c723e60e9a), [`atlas.ts`](demo/atlas.ts)) |
+| Meet mallory | The impostor we brought to attack them: presents scout's badge with its own key. Refused with `BADGE_MISMATCH`, and our contract names its account on chain ([proof](https://ccdexplorer.io/testnet/transaction/e6e5469bcfd1f0360a8d1c14fca246a6b4262271876494f48da5255ac46332e9), [`mallory.ts`](demo/mallory.ts)) |
 
 Hackathon: Concordium Trusted Agents Hackathon (Encode and Concordium), submissions close 9 December 2026, 23:59 UTC. Components used: Agent Registry and Verified by Concordium badge, x402 payments, sponsored transactions, Agent Registry MCP server.
 
